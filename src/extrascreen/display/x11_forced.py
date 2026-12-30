@@ -50,7 +50,7 @@ def _edid_len(p: Path) -> int:
 
 def physical_external() -> list[str]:
     """Monitores físicos externos (com EDID) ligados na GPU principal, fora o painel do
-    notebook e as saídas forçadas pelo TelaExtra.
+    notebook e as saídas forçadas pelo ExtraScreen.
 
     Medido em um Dell G3 3500 (monitor na USB-C/Thunderbolt = DP-1): ligar uma
     terceira saída na Intel força a reconfiguração das saídas ativas e o sinal
@@ -490,7 +490,7 @@ def _overlap(a, b) -> bool:
 
 def _state_file() -> Path:
     base = os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache")
-    return Path(base) / "telaextra" / "x11-telas.json"
+    return Path(base) / "extrascreen" / "x11-telas.json"
 
 
 def _save_state(out: str, entry: dict | None) -> None:
@@ -512,12 +512,13 @@ def _save_state(out: str, entry: dict | None) -> None:
 
 
 def _owner_alive(entry: dict) -> bool:
-    """A tela pertence a outro TelaExtra que ainda está em execução?"""
+    """A tela pertence a outro ExtraScreen que ainda está em execução?"""
     pid = entry.get("pid")
     if not isinstance(pid, int) or pid == os.getpid():
         return False
     try:
-        return b"telaextra" in Path(f"/proc/{pid}/cmdline").read_bytes()
+        cmdline = Path(f"/proc/{pid}/cmdline").read_bytes()
+        return b"extrascreen" in cmdline or b"telaextra" in cmdline   # nome até a 0.2.0
     except OSError:
         return False
 
@@ -536,7 +537,7 @@ def cleanup_stale() -> list[str]:
         if out in _active:
             continue
         if _owner_alive(entry):
-            log.info("tela %s em uso por outro TelaExtra; mantida", out)
+            log.info("tela %s em uso por outro ExtraScreen; mantida", out)
             continue
         sysfs = entry.get("sysfs", "")
         try:

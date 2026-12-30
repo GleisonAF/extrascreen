@@ -1,4 +1,4 @@
-"""Linha de comando: ``telaextra-server``."""
+"""Linha de comando: ``extrascreen-server``."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from .net.discovery import start_discovery
 from .net.netutil import local_ipv4_addresses
 from .net.server import DisplayServer, ServerOptions
 
-log = logging.getLogger("telaextra")
+log = logging.getLogger("extrascreen")
 
 
 def make_backend_factory(mode: str, monitor: str = ""):
@@ -45,7 +45,7 @@ async def run_server(args) -> int:
         from .net.usb import UsbAccessoryHost
         usb = UsbAccessoryHost(name, server.run_usb_session)
         usb.start()
-    print(f"TelaExtra {__version__} — " + tr("servidor '{nome}' na porta {porta}",
+    print(f"ExtraScreen {__version__} — " + tr("servidor '{nome}' na porta {porta}",
                                              nome=name, porta=args.port))
     for a in local_ipv4_addresses():
         print(f"  {a['kind']:<32} {a['address']}  ({a['interface']})")
@@ -66,7 +66,7 @@ async def run_server(args) -> int:
 def main(argv: list[str] | None = None) -> int:
     from .config import Config
     set_language(Config.load().language)
-    p = argparse.ArgumentParser(prog="telaextra-server",
+    p = argparse.ArgumentParser(prog="extrascreen-server",
                                 description=tr("Servidor de monitor remoto compatível com spacedesk"))
     p.add_argument("--mode", default="auto", help="auto | extend | mirror | BACKEND")
     p.add_argument("--monitor", default="", help=tr("monitor a espelhar (ex.: eDP-1)"))
@@ -87,7 +87,7 @@ def main(argv: list[str] | None = None) -> int:
                    help=tr("não usar o cabo USB com o app Android (modo acessório)"))
     p.add_argument("--list-backends", action="store_true")
     p.add_argument("--service", action="store_true",
-                   help=tr("modo serviço (API D-Bus br.telaextra.Server1, usado pela interface)"))
+                   help=tr("modo serviço (API D-Bus br.extrascreen.Server1, usado pela interface)"))
     p.add_argument("--self-test", action="store_true", help=tr("verifica dependências e sai"))
     p.add_argument("-v", "--verbose", action="store_true")
     args = p.parse_args(argv)

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>ExtraScreen</vendor>
+  <action id="br.extrascreen.helper">
+    <description>Create an additional screen and open the ExtraScreen port</description>
+    <description xml:lang="pt_BR">Criar tela adicional e liberar a porta do ExtraScreen</description>
+    <description xml:lang="es">Crear una pantalla adicional y abrir el puerto de ExtraScreen</description>
+    <description xml:lang="zh_CN">创建额外屏幕并放行 ExtraScreen 的端口</description>
+    <message>ExtraScreen needs to enable a free video output or adjust the firewall</message>
+    <message xml:lang="pt_BR">O ExtraScreen precisa ativar uma saída de vídeo livre ou ajustar o firewall</message>
+    <message xml:lang="es">ExtraScreen necesita activar una salida de vídeo libre o ajustar el cortafuegos</message>
+    <message xml:lang="zh_CN">ExtraScreen 需要启用空闲的视频输出或调整防火墙</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/extrascreen/vdisplay-helper</annotate>
+  </action>
+  <action id="br.extrascreen.install-codecs">
+    <description>Install H.264 video codecs for ExtraScreen</description>
+    <description xml:lang="pt_BR">Instalar codecs de vídeo H.264 para o ExtraScreen</description>
+    <description xml:lang="es">Instalar códecs de vídeo H.264 para ExtraScreen</description>
+    <description xml:lang="zh_CN">为 ExtraScreen 安装 H.264 视频编解码器</description>
+    <message>Authenticate to install the video codecs (gstreamer1.0-plugins-ugly and gstreamer1.0-vaapi)</message>
+    <message xml:lang="pt_BR">Autentique-se para instalar os codecs de vídeo (gstreamer1.0-plugins-ugly e gstreamer1.0-vaapi)</message>
+    <message xml:lang="es">Autentícate para instalar los códecs de vídeo (gstreamer1.0-plugins-ugly y gstreamer1.0-vaapi)</message>
+    <message xml:lang="zh_CN">需要验证身份才能安装视频编解码器（gstreamer1.0-plugins-ugly 和 gstreamer1.0-vaapi）</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/extrascreen/install-codecs</annotate>
+  </action>
+  <action id="br.extrascreen.install-update">
+    <description>Update ExtraScreen from a .deb file</description>
+    <description xml:lang="pt_BR">Atualizar o ExtraScreen a partir de um arquivo .deb</description>
+    <description xml:lang="es">Actualizar ExtraScreen desde un archivo .deb</description>
+    <description xml:lang="zh_CN">通过 .deb 文件更新 ExtraScreen</description>
+    <message>Authenticate to install the ExtraScreen update</message>
+    <message xml:lang="pt_BR">Autentique-se para instalar a atualização do ExtraScreen</message>
+    <message xml:lang="es">Autentícate para instalar la actualización de ExtraScreen</message>
+    <message xml:lang="zh_CN">需要验证身份才能安装 ExtraScreen 更新</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/extrascreen/install-update</annotate>
+  </action>
+</policyconfig>

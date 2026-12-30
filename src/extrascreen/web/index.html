@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>TelaExtra</title>
+<title>ExtraScreen</title>
 <style>
   :root { color-scheme: light dark; --bg: #f6f5f4; --fg: #1e1e1e; --accent: #3584e4; --card: #ffffff; }
   @media (prefers-color-scheme: dark) { :root { --bg: #1e1e1e; --fg: #f6f5f4; --card: #2b2b2b; } }
@@ -27,7 +27,7 @@
 </head>
 <body>
 <div id="start"><div class="card">
-  <h1>TelaExtra</h1>
+  <h1>ExtraScreen</h1>
   <p data-t="Use esta tela como monitor do computador.">Use esta tela como monitor do computador.</p>
   <button id="go" data-t="Conectar">Conectar</button>
   <p id="status"></p>
@@ -70,9 +70,9 @@ let frames = 0, lastFps = performance.now(), fps = 0, wakeLock = null, retry = 0
 function status(t) { $("status").textContent = t; }
 function deviceId() {
   try {
-    let id = localStorage.getItem("telaextra-id");
+    let id = localStorage.getItem("extrascreen-id") || localStorage.getItem("telaextra-id");
     if (!id) { id = "{web-" + (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(16).slice(2)) + "}";
-      localStorage.setItem("telaextra-id", id); }
+      localStorage.setItem("extrascreen-id", id); }
     return id;
   } catch (e) { return "{web-sem-armazenamento}"; }
 }

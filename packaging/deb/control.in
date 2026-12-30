@@ -1,13 +1,15 @@
-Package: telaextra
+Package: extrascreen
 Version: @VERSION@
 Architecture: all
 Maintainer: GleisonAF <104165127+GleisonAF@users.noreply.github.com>
 Section: video
 Priority: optional
 Depends: python3 (>= 3.10), python3-gi, gir1.2-glib-2.0, gir1.2-gtk-4.0, gir1.2-adw-1 (>= 1.5), gir1.2-graphene-1.0, gir1.2-gstreamer-1.0, gstreamer1.0-plugins-base, gstreamer1.0-plugins-good, gstreamer1.0-pipewire, x11-xserver-utils, xcvt, libxtst6, libx11-6, libxrandr2, pkexec, iproute2
+Conflicts: telaextra
+Replaces: telaextra
 Recommends: gstreamer1.0-plugins-ugly, gstreamer1.0-vaapi, ufw
 Installed-Size: @SIZE@
-Homepage: https://github.com/GleisonAF/telaextra
+Homepage: https://github.com/GleisonAF/extrascreen
 Description: use a phone or tablet as an additional monitor (spacedesk compatible)
  Remote display server for Linux that works with the official spacedesk apps for
  Android and iOS/iPadOS, over Wi-Fi or USB cable. Interface in English, Spanish,

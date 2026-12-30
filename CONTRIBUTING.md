@@ -4,14 +4,14 @@ Relatos de teste, correções e melhorias na documentação são bem-vindos, em 
 
 ## Relatar um problema
 
-Abra uma [issue](https://github.com/GleisonAF/telaextra/issues/new/choose) com a versão do
-TelaExtra, o sistema, a sessão (Wayland ou X11), o aparelho e o tipo de conexão. Estes comandos
+Abra uma [issue](https://github.com/GleisonAF/extrascreen/issues/new/choose) com a versão do
+ExtraScreen, o sistema, a sessão (Wayland ou X11), o aparelho e o tipo de conexão. Estes comandos
 ajudam no diagnóstico:
 
 ```bash
-telaextra-server --self-test
-telaextra-server --list-backends
-journalctl --user -u telaextra -n 100
+extrascreen-server --self-test
+extrascreen-server --list-backends
+journalctl --user -u extrascreen -n 100
 ```
 
 O log pode mostrar o nome do computador e dos aparelhos e endereços da rede local. Revise antes
@@ -30,19 +30,19 @@ são em português.
 
 ## Traduções
 
-Os textos ficam em português no código, e as traduções em `src/telaextra/locale/<idioma>.json`, no
+Os textos ficam em português no código, e as traduções em `src/extrascreen/locale/<idioma>.json`, no
 formato `"texto em português": "tradução"`. As atuais ainda não foram revisadas por falantes
 nativos, então correções ajudam muito.
 
 - **Corrigir:** edite o arquivo do idioma e mantenha os campos (`{nome}`, `%s`) e as marcas
   (`<b>`) do original.
 - **Adicionar um idioma:** copie `en.json`, traduza e inclua o idioma em `LANGUAGES`, em
-  `src/telaextra/i18n.py`. A página web tem a própria tabela, em `src/telaextra/web/index.html`.
+  `src/extrascreen/i18n.py`. A página web tem a própria tabela, em `src/extrascreen/web/index.html`.
 - **Texto novo no código:** use `tr("...")` e inclua a tradução nos arquivos.
 
 Confira com `scripts/check-translations.py`.
 
-*In English: fix or add translations in `src/telaextra/locale/`, keep the placeholders and tags, and
+*In English: fix or add translations in `src/extrascreen/locale/`, keep the placeholders and tags, and
 run `scripts/check-translations.py`.*
 
 ## Arquivos do spacedesk

@@ -5,7 +5,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 export PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
 cd "$ROOT"
 echo "== verificação de dependências"
-python3 -m telaextra.cli --self-test
+python3 -m extrascreen.cli --self-test
 echo "== compilação"
 python3 -m compileall -q src tests helper/vdisplay-helper >/dev/null
 echo "== testes"

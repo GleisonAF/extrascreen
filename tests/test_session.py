@@ -11,12 +11,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from fake_client import session as fake_session  # noqa: E402
-from telaextra.display.base import Backend, Display  # noqa: E402
-from telaextra.input.router import map_point  # noqa: E402
-from telaextra.net.discovery import start_discovery  # noqa: E402
-from telaextra.net.netutil import is_allowed_peer  # noqa: E402
-from telaextra.net.server import DisplayServer, ServerOptions  # noqa: E402
-from telaextra.protocol import DISCOVERY_QUERY, parse_announce  # noqa: E402
+from extrascreen.display.base import Backend, Display  # noqa: E402
+from extrascreen.input.router import map_point  # noqa: E402
+from extrascreen.net.discovery import start_discovery  # noqa: E402
+from extrascreen.net.netutil import is_allowed_peer  # noqa: E402
+from extrascreen.net.server import DisplayServer, ServerOptions  # noqa: E402
+from extrascreen.protocol import DISCOVERY_QUERY, parse_announce  # noqa: E402
 
 
 class FakeBackend(Backend):
@@ -201,7 +201,7 @@ def test_stop_with_active_client(backend):
 
 def test_codec_choice(monkeypatch):
     """Sem encoder H.264 (Ubuntu sem plugins-ugly) o servidor cai para MJPEG."""
-    from telaextra.net import server as srv_mod
+    from extrascreen.net import server as srv_mod
     monkeypatch.setattr(srv_mod, "available_encoders", lambda: [])
     assert srv_mod.choose_codec("auto", True) == "mjpeg"
     monkeypatch.setattr(srv_mod, "available_encoders", lambda: ["x264"])
@@ -213,7 +213,7 @@ def test_codec_choice(monkeypatch):
 
 
 def test_resolution_presets():
-    from telaextra.net.server import output_size
+    from extrascreen.net.server import output_size
     o = ServerOptions()
     assert output_size(1792, 828, o) == (1792, 828)                 # auto = do aparelho
     o.resolution = "720p"
@@ -266,7 +266,7 @@ def test_display_moved_restarts_capture(backend):
 
 def test_cleanup_stale_without_state(tmp_path, monkeypatch):
     monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path))
-    from telaextra.display.x11_forced import cleanup_stale
+    from extrascreen.display.x11_forced import cleanup_stale
     assert cleanup_stale() == []
 
 
@@ -345,7 +345,7 @@ def test_wayland_display_not_reserved():
 
 def test_mutter_touch_argument_order():
     """O Mutter espera NotifyTouchDown/Motion(s stream, u slot, d x, d y)."""
-    from telaextra.display.mutter_virtual import MutterSession
+    from extrascreen.display.mutter_virtual import MutterSession
     s = MutterSession.__new__(MutterSession)
     s.stream_path = "/org/gnome/Mutter/ScreenCast/Stream/u1"
     calls = []
@@ -362,16 +362,16 @@ def test_mutter_touch_argument_order():
 
 
 def test_second_instance_keeps_screen_of_running_one(monkeypatch, tmp_path):
-    """Abrir outro TelaExtra não pode remover a tela de um que ainda está em uso."""
+    """Abrir outro ExtraScreen não pode remover a tela de um que ainda está em uso."""
     import json
     import subprocess
     import sys
-    from telaextra.display import x11_forced as x
+    from extrascreen.display import x11_forced as x
     monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path))
     cleaned = []
     monkeypatch.setattr(x.X11ForcedConnectorBackend, "_cleanup",
                         lambda _s, _sysfs, out, *_a: cleaned.append(out))
-    other = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)", "telaextra"])
+    other = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)", "extrascreen"])
     try:
         x._save_state("HDMI-9", {"sysfs": "card9-HDMI-A-9", "mode": "m", "layout": [], "pid": other.pid})
         assert x.cleanup_stale() == [] and cleaned == []

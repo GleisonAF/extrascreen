@@ -13,7 +13,7 @@ Python 3.12, GStreamer 1.24, GTK 4.14, libadwaita 1.5, Secure Boot ativo.
 scripts/test.sh
 ```
 
-São 74 testes, sem precisar de aparelho:
+São 81 testes, sem precisar de aparelho:
 
 | Arquivo | O que cobre |
 |---|---|
@@ -21,10 +21,13 @@ São 74 testes, sem precisar de aparelho:
 | `test_session.py` | sessão completa com cliente de teste, H.264 e JPEG, controle de fluxo, reconexão, política de endereços |
 | `test_usb.py` | modo acessório do Android com aparelho simulado: vídeo íntegro, app fechado e reaberto, cabo retirado e religado, falta de permissão |
 | `test_i18n.py` | traduções completas, escolha do idioma do sistema, orientações de erro em cada idioma |
+| `test_legacy.py` | passagem do nome antigo: configuração, serviço, telas e início automático |
 | `test_gestures.py` | toque convertido em clique, arrasto, clique direito e rolagem |
 | `test_registry.py` | escolha entre estender e espelhar |
 
 ## 2. Testes com aparelhos reais
+
+Feitos quando o programa ainda se chamava TelaExtra (até a 0.2.0).
 
 | Data | Versão | Aparelho e sessão | Resultado |
 |---|---|---|---|
@@ -70,5 +73,5 @@ Testou algum destes casos? Abra uma *issue* contando o resultado.
 | "Estender" recusava o aparelho sem saída livre | não caía no espelho | 0.1.10 |
 | Toque ignorado no Wayland | ordem errada dos parâmetros enviados ao GNOME | 0.1.11 |
 | Cursor invisível no Wayland | o GNOME esconde o cursor durante o toque nativo | 0.1.12 |
-| Um segundo TelaExtra removia a tela em uso do primeiro (X11) | a tela era tratada como sobra de uma execução antiga | 0.2.0 |
+| Um segundo ExtraScreen removia a tela em uso do primeiro (X11) | a tela era tratada como sobra de uma execução antiga | 0.2.0 |
 | Cabo USB do Android não conectava | modo acessório não implementado | 0.1.13 e 0.1.14 |

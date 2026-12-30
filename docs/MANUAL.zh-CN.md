@@ -1,10 +1,10 @@
-# TelaExtra — 使用手册
+# ExtraScreen — 使用手册
 
 [Português](MANUAL.pt-BR.md) · [English](MANUAL.en.md) · [Español](MANUAL.es.md) · **简体中文**
 
-**TelaExtra** 可将手机或平板变成 Linux 电脑的**额外屏幕**。它可与 Android 和 iPhone/iPad 上的 **spacedesk 官方应用**配合使用，也支持现代浏览器。
+**ExtraScreen** 可将手机或平板变成 Linux 电脑的**额外屏幕**。它可与 Android 和 iPhone/iPad 上的 **spacedesk 官方应用**配合使用，也支持现代浏览器。
 
-> TelaExtra 是独立项目，与 datronicsoft（spacedesk 的开发商）无关。spacedesk 应用仅用作显示端。
+> ExtraScreen 是独立项目，与 datronicsoft（spacedesk 的开发商）无关。spacedesk 应用仅用作显示端。
 
 ## 1. 系统要求
 
@@ -14,28 +14,36 @@
 
 ## 2. 安装
 
-从[版本页面](https://github.com/GleisonAF/telaextra/releases/latest)下载 `telaextra_版本号_all.deb`，然后**双击**该文件。应用中心打开后，点击**安装**并输入密码。也可以在终端中运行 `sudo apt install ./telaextra_版本号_all.deb`。
+从[版本页面](https://github.com/GleisonAF/extrascreen/releases/latest)下载 `extrascreen_版本号_all.deb`，然后**双击**该文件。应用中心打开后，点击**安装**并输入密码。也可以在终端中运行 `sudo apt install ./extrascreen_版本号_all.deb`。
 
 安装后即可使用：
 
 * 如果防火墙（ufw）已开启，端口 28252 **仅对本地网络**放行；
 * 在 X11 上创建额外屏幕的组件会获得当前登录用户的授权。
 
-卸载：`sudo apt remove telaextra`。
+卸载：`sudo apt remove extrascreen`。
+
+### 从 TelaExtra 升级
+
+在 0.2.0 及之前的版本中，ExtraScreen 名为 TelaExtra。请关闭 TelaExtra，然后在文件所在文件夹中使用终端安装新软件包；它会替换旧版本并保留您的设置：
+
+```bash
+sudo apt install ./extrascreen_*_all.deb
+```
 
 ## 3. 使用
 
-1. 从应用程序菜单打开 **TelaExtra**。服务器会**自动启动**。
-2. 在设备上打开 **spacedesk** 应用，点按电脑名称。如果没有出现，请点按 **+**，输入 TelaExtra 中显示的某个地址（例如 `192.168.0.10`）。
+1. 从应用程序菜单打开 **ExtraScreen**。服务器会**自动启动**。
+2. 在设备上打开 **spacedesk** 应用，点按电脑名称。如果没有出现，请点按 **+**，输入 ExtraScreen 中显示的某个地址（例如 `192.168.0.10`）。
 3. 首次使用时，电脑会显示“**有新设备想使用此屏幕**”：请选择**始终允许**。
 
-关闭窗口**不会关闭**服务器。如需关闭，请打开 TelaExtra 并点击**关闭**。
+关闭窗口**不会关闭**服务器。如需关闭，请打开 ExtraScreen 并点击**关闭**。
 
 ### Android 通过 USB 线连接
 
-spacedesk 应用没有“通过数据线连接”按钮：当电脑以“spacedesk”配件的身份出现在 Android 上时，会话会自动开始。TelaExtra 会完成这一步。
+spacedesk 应用没有“通过数据线连接”按钮：当电脑以“spacedesk”配件的身份出现在 Android 上时，会话会自动开始。ExtraScreen 会完成这一步。
 
-1. 保持 TelaExtra 开启，并启用**选项 → 通过 USB 线连接 Android**。
+1. 保持 ExtraScreen 开启，并启用**选项 → 通过 USB 线连接 Android**。
 2. **解锁**设备后插上数据线（必须支持数据传输，不能是仅充电线）。
 3. Android 会询问是否为该配件打开 **spacedesk**：请同意。屏幕会自动出现。
 
@@ -47,7 +55,7 @@ spacedesk 应用没有“通过数据线连接”按钮：当电脑以“spacede
 
 ### 语言
 
-TelaExtra 默认使用系统语言。如需更改，请前往**选项 → 语言**。更改立即生效。
+ExtraScreen 默认使用系统语言。如需更改，请前往**选项 → 语言**。更改立即生效。
 
 ## 4. 额外屏幕或镜像
 
@@ -64,7 +72,7 @@ TelaExtra 默认使用系统语言。如需更改，请前往**选项 → 语言
 
 ### 从 X11 切换到 Wayland
 
-在 X11 上，如果同一块显卡连接了物理显示器，创建额外屏幕可能导致该显示器无信号；此时 TelaExtra 会使用镜像。在 Wayland 上，GNOME 通过软件创建虚拟显示器。
+在 X11 上，如果同一块显卡连接了物理显示器，创建额外屏幕可能导致该显示器无信号；此时 ExtraScreen 会使用镜像。在 Wayland 上，GNOME 通过软件创建虚拟显示器。
 
 1. 保存工作，然后在右上角菜单中选择**注销**。
 2. 在登录界面点击您的用户名，**输入密码之前**点击右下角的齿轮图标。
@@ -123,14 +131,14 @@ sudo ufw allow from 192.168.0.0/24 to any port 28252 proto udp
 | 连接后断开 | 查看**帮助 → 最近的消息**。降低分辨率或帧率。 |
 | 画面延迟或卡顿 | 使用 720p 或 1080p、每秒 30 帧，以及 5 GHz Wi-Fi 或 USB 线。如果出现提示，请安装 H.264 编解码器。 |
 | X11 上无法使用扩展屏幕 | 显卡没有空闲输出：请使用 Wayland 会话或镜像模式。 |
-| 端口 28252 已被占用 | 关闭另一个 TelaExtra 或服务器。spacedesk 应用只使用此端口。 |
+| 端口 28252 已被占用 | 关闭另一个 ExtraScreen 或服务器。spacedesk 应用只使用此端口。 |
 
 常用命令：
 
 ```bash
-telaextra-server --self-test        # 检查依赖项
-telaextra-server --list-backends    # 当前会话中可用的屏幕创建方式
-journalctl --user -u telaextra -f   # 服务日志（葡萄牙语）
+extrascreen-server --self-test        # 检查依赖项
+extrascreen-server --list-backends    # 当前会话中可用的屏幕创建方式
+journalctl --user -u extrascreen -f   # 服务日志（葡萄牙语）
 ```
 
 ## 11. 已知限制

@@ -15,10 +15,10 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from telaextra.net import usb  # noqa: E402
-from telaextra.net.server import DisplayServer, ServerOptions  # noqa: E402
-from telaextra.net.usb import UsbAccessoryHost, UsbDevice, UsbInterface, scan_devices  # noqa: E402
-from telaextra.protocol import (  # noqa: E402
+from extrascreen.net import usb  # noqa: E402
+from extrascreen.net.server import DisplayServer, ServerOptions  # noqa: E402
+from extrascreen.net.usb import UsbAccessoryHost, UsbDevice, UsbInterface, scan_devices  # noqa: E402
+from extrascreen.protocol import (  # noqa: E402
     HEADER_SIZE, HeaderType, PingOption, build_disconnect, build_flow_control_ack,
     build_identification, parse_header,
 )

@@ -1,5 +1,5 @@
 #!/usr/bin/python3 -IE
-"""Helper privilegiado do TelaExtra (executado via pkexec).
+"""Helper privilegiado do ExtraScreen (executado via pkexec).
 
 Faz apenas três coisas, sempre com parâmetros validados:
   * forçar como "conectado" um conector DRM que está desconectado
@@ -18,7 +18,7 @@ import sys
 DRM = "/sys/class/drm"
 NAME_RE = re.compile(r"^card[0-9]{1,2}-(HDMI-A|HDMI-B|DP|DVI-D|DVI-I|VGA)-[0-9]{1,2}$")
 PORT = "28252"
-UFW_COMMENT = "telaextra"
+UFW_COMMENT = "extrascreen"
 
 
 def die(msg, code=2):

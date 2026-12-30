@@ -1,13 +1,13 @@
 <div align="center">
 
-<img src="data/icons/br.telaextra.TelaExtra.svg" width="112" alt="Ícone do TelaExtra">
+<img src="data/icons/br.extrascreen.ExtraScreen.svg" width="112" alt="Ícone do ExtraScreen">
 
-# TelaExtra
+# ExtraScreen
 
 **Use um celular ou tablet como segunda tela do seu Linux.**
 
-[![Testes](https://github.com/GleisonAF/telaextra/actions/workflows/ci.yml/badge.svg)](https://github.com/GleisonAF/telaextra/actions/workflows/ci.yml)
-[![Versão](https://img.shields.io/github/v/release/GleisonAF/telaextra?label=vers%C3%A3o)](https://github.com/GleisonAF/telaextra/releases/latest)
+[![Testes](https://github.com/GleisonAF/extrascreen/actions/workflows/ci.yml/badge.svg)](https://github.com/GleisonAF/extrascreen/actions/workflows/ci.yml)
+[![Versão](https://img.shields.io/github/v/release/GleisonAF/extrascreen?label=vers%C3%A3o)](https://github.com/GleisonAF/extrascreen/releases/latest)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](LICENSE)
 
 **Português** · [English](README.en.md) · [Español](README.es.md) · [简体中文](README.zh-CN.md)
@@ -15,8 +15,10 @@
 </div>
 
 O spacedesk transforma um aparelho em monitor, mas o servidor dele é feito para Windows. O
-TelaExtra é um servidor independente para Linux que conversa com os **apps oficiais do
+ExtraScreen é um servidor independente para Linux que conversa com os **apps oficiais do
 spacedesk** para Android e iPhone/iPad.
+
+> O ExtraScreen se chamava **TelaExtra** até a versão 0.2.0. Veja no [manual](docs/MANUAL.pt-BR.md#vindo-do-telaextra) como atualizar.
 
 <div align="center">
 <img src="docs/imagens/inicio-pt_BR.png" width="48%" alt="Aba Início, com o servidor ligado e um tablet conectado pelo cabo USB">
@@ -38,20 +40,20 @@ spacedesk** para Android e iPhone/iPad.
 
 Requer **Ubuntu 24.04** (ou derivado) com **GNOME**, em Wayland ou X11.
 
-1. Baixe o arquivo `.deb` da [versão mais recente](https://github.com/GleisonAF/telaextra/releases/latest).
+1. Baixe o arquivo `.deb` da [versão mais recente](https://github.com/GleisonAF/extrascreen/releases/latest).
 2. Dê dois cliques nele e escolha **Instalar**, ou use o terminal, na pasta do arquivo:
 
    ```bash
-   sudo apt install ./telaextra_*_all.deb
+   sudo apt install ./extrascreen_*_all.deb
    ```
 
 3. Instale o app **spacedesk** no aparelho, pela Google Play ou App Store.
 
 ## Como usar
 
-**Pela Wi-Fi:** abra o TelaExtra, abra o spacedesk no aparelho e toque no nome do computador.
+**Pela Wi-Fi:** abra o ExtraScreen, abra o spacedesk no aparelho e toque no nome do computador.
 
-**Android pelo cabo USB:** com o TelaExtra aberto e a tela do aparelho desbloqueada, ligue o
+**Android pelo cabo USB:** com o ExtraScreen aberto e a tela do aparelho desbloqueada, ligue o
 cabo. O Android pergunta se quer abrir o spacedesk; aceite. O app não tem um botão para isso.
 
 **iPhone pelo cabo:** ative o Acesso Pessoal, ligue o cabo e toque no nome do computador.
@@ -81,8 +83,8 @@ Veja o [relatório completo](docs/RELATORIO-COMPATIBILIDADE.md) e o que
 ## Desenvolvimento
 
 ```bash
-git clone https://github.com/GleisonAF/telaextra.git
-cd telaextra
+git clone https://github.com/GleisonAF/extrascreen.git
+cd extrascreen
 sudo scripts/install-deps.sh   # dependências
 scripts/run-dev.sh             # abre a interface sem instalar
 scripts/test.sh                # testes
@@ -91,7 +93,7 @@ scripts/build-deb.sh           # gera o pacote em dist/
 
 | Pasta | Conteúdo |
 |---|---|
-| `src/telaextra/` | servidor, vídeo, telas, entrada e interface |
+| `src/extrascreen/` | servidor, vídeo, telas, entrada e interface |
 | `helper/` | componentes com privilégio, chamados via polkit |
 | `data/` | atalho, ícones, serviço, regras udev e polkit |
 | `packaging/` | metadados do pacote Debian |

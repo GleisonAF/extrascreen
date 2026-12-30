@@ -10,9 +10,9 @@ from pathlib import Path
 
 from ..i18n import N_, tr
 
-INSTALLED = Path("/usr/libexec/telaextra/vdisplay-helper")
+INSTALLED = Path("/usr/libexec/extrascreen/vdisplay-helper")
 SOURCE = Path(__file__).resolve().parents[3] / "helper" / "vdisplay-helper"
-POLKIT_ACTION = Path("/usr/share/polkit-1/actions/br.telaextra.helper.policy")
+POLKIT_ACTION = Path("/usr/share/polkit-1/actions/br.extrascreen.helper.policy")
 
 
 class HelperError(Exception):

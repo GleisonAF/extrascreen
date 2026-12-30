@@ -1,8 +1,8 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: telaextra
-Source: https://github.com/GleisonAF/telaextra
+Upstream-Name: extrascreen
+Source: https://github.com/GleisonAF/extrascreen
 Comment:
- TelaExtra é uma implementação independente, escrita a partir da análise de
+ ExtraScreen é uma implementação independente, escrita a partir da análise de
  interoperabilidade do protocolo de rede dos clientes spacedesk (permitida
  pela EULA do spacedesk nos termos dos §§ 69d(3) e 69e UrhG). Nenhum código,
  binário ou recurso do spacedesk é distribuído neste pacote. "spacedesk" é

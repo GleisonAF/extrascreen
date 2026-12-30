@@ -28,5 +28,5 @@ jobs:
         run: PATH="/usr/bin:$PATH" scripts/build-deb.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: telaextra-deb
+          name: extrascreen-deb
           path: dist/*.deb

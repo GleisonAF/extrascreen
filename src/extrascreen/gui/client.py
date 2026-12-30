@@ -13,9 +13,9 @@ from gi.repository import Gio, GLib
 
 from ..i18n import tr
 
-BUS_NAME = "br.telaextra.Server1"
-OBJ_PATH = "/br/telaextra/Server1"
-IFACE = "br.telaextra.Server1"
+BUS_NAME = "br.extrascreen.Server1"
+OBJ_PATH = "/br/extrascreen/Server1"
+IFACE = "br.extrascreen.Server1"
 
 
 class ServiceClient:
@@ -36,7 +36,7 @@ class ServiceClient:
         """Sem ativação D-Bus (execução a partir do código-fonte): inicia o serviço."""
         src = Path(__file__).resolve().parents[2]
         env = {**os.environ, "PYTHONPATH": str(src) + os.pathsep + os.environ.get("PYTHONPATH", "")}
-        self._spawned = subprocess.Popen([sys.executable, "-m", "telaextra.cli", "--service"],
+        self._spawned = subprocess.Popen([sys.executable, "-m", "extrascreen.cli", "--service"],
                                          env=env, start_new_session=True)
         for _ in range(50):
             time.sleep(0.1)
@@ -45,7 +45,7 @@ class ServiceClient:
                 return
             except GLib.Error:
                 continue
-        raise RuntimeError(tr("não foi possível iniciar o serviço TelaExtra"))
+        raise RuntimeError(tr("não foi possível iniciar o serviço ExtraScreen"))
 
     def call(self, method: str, sig: str | None = None, *args, timeout: int = 15000):
         params = GLib.Variant(f"({sig})", args) if sig else None

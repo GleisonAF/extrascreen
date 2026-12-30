@@ -6,13 +6,13 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from telaextra.protocol import (  # noqa: E402
+from extrascreen.protocol import (  # noqa: E402
     ANNOUNCE_SIZE, DISCOVERY_QUERY, HEADER_SIZE, ClientType, Compression, HeaderType,
     Identification, OsType, PingOption, ProtocolError, ServerFlags, build_announce,
     build_disconnect, build_framebuffer_header, build_identification, build_ping,
     build_visibility, is_discovery_query, parse_announce, parse_header,
 )
-from telaextra.protocol.input import (  # noqa: E402
+from extrascreen.protocol.input import (  # noqa: E402
     KeyEvent, MouseEvent, PenEvent, TouchEvent, parse_input,
 )
 

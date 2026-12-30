@@ -10,7 +10,7 @@ body:
     validations: {required: true}
   - type: input
     id: versao
-    attributes: {label: "Versão do TelaExtra / TelaExtra version", placeholder: "0.2.0"}
+    attributes: {label: "Versão do ExtraScreen / ExtraScreen version", placeholder: "0.3.0"}
     validations: {required: true}
   - type: input
     id: sistema
@@ -32,5 +32,5 @@ body:
     id: log
     attributes:
       label: Log
-      description: "Saída de `journalctl --user -u telaextra -n 100`. Remova nomes e endereços que não queira publicar. / Remove names and addresses you do not want to publish."
+      description: "Saída de `journalctl --user -u extrascreen -n 100`. Remova nomes e endereços que não queira publicar. / Remove names and addresses you do not want to publish."
       render: text

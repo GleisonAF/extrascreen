@@ -1,12 +1,12 @@
-# TelaExtra — user manual
+# ExtraScreen — user manual
 
 [Português](MANUAL.pt-BR.md) · **English** · [Español](MANUAL.es.md) · [简体中文](MANUAL.zh-CN.md)
 
-**TelaExtra** turns a phone or tablet into an **additional screen** for your Linux computer. It
+**ExtraScreen** turns a phone or tablet into an **additional screen** for your Linux computer. It
 works with the **official spacedesk apps** for Android and iPhone/iPad, and also with a modern
 browser.
 
-> TelaExtra is an independent project, not affiliated with datronicsoft (the maker of
+> ExtraScreen is an independent project, not affiliated with datronicsoft (the maker of
 > spacedesk). The spacedesk app is used only as the viewer.
 
 ## 1. Requirements
@@ -18,36 +18,45 @@ browser.
 
 ## 2. Installation
 
-Download `telaextra_VERSION_all.deb` from the
-[releases page](https://github.com/GleisonAF/telaextra/releases/latest) and **double-click** it.
+Download `extrascreen_VERSION_all.deb` from the
+[releases page](https://github.com/GleisonAF/extrascreen/releases/latest) and **double-click** it.
 App Center opens; click **Install** and type your password. In the terminal, the equivalent is
-`sudo apt install ./telaextra_VERSION_all.deb`.
+`sudo apt install ./extrascreen_VERSION_all.deb`.
 
 The installation leaves everything ready:
 
 * if the firewall (ufw) is on, port 28252 is opened **for local networks only**;
 * the component that creates the additional screen on X11 is authorized for the logged-in user.
 
-To remove it: `sudo apt remove telaextra`.
+To remove it: `sudo apt remove extrascreen`.
+
+### Coming from TelaExtra
+
+ExtraScreen was called TelaExtra up to version 0.2.0. Close TelaExtra and install the new package in
+the terminal, in the folder of the file; it replaces the old one and keeps your settings:
+
+```bash
+sudo apt install ./extrascreen_*_all.deb
+```
 
 ## 3. Use
 
-1. Open **TelaExtra** from the applications menu. The server **starts by itself**.
+1. Open **ExtraScreen** from the applications menu. The server **starts by itself**.
 2. On the device, open the **spacedesk** app and tap the name of the computer. If it does not
-   appear, tap **+** and enter one of the addresses shown in TelaExtra (for example
+   appear, tap **+** and enter one of the addresses shown in ExtraScreen (for example
    `192.168.0.10`).
 3. The first time, the computer shows **"New device wants to use this screen"**: choose **Always
    allow**.
 
-Closing the window **does not turn off** the server. To stop it, open TelaExtra and click **Turn
+Closing the window **does not turn off** the server. To stop it, open ExtraScreen and click **Turn
 off**.
 
 ### Android over the USB cable
 
 The spacedesk app **has no "connect over cable" button**: the session opens by itself when the
-computer presents itself to Android as a "spacedesk" accessory. TelaExtra does that.
+computer presents itself to Android as a "spacedesk" accessory. ExtraScreen does that.
 
-1. Keep TelaExtra on and **Options → Connect Android over USB cable** enabled.
+1. Keep ExtraScreen on and **Options → Connect Android over USB cable** enabled.
 2. With the device **unlocked**, plug in the cable (a data cable, not a charge-only one).
 3. Android asks whether to open **spacedesk** for the accessory: accept. The screen appears by
    itself.
@@ -62,7 +71,7 @@ tap **Connect**. This mode is experimental.
 
 ### Language
 
-TelaExtra follows the system language. To choose another one, go to **Options → Language**. The
+ExtraScreen follows the system language. To choose another one, go to **Options → Language**. The
 change is immediate.
 
 ## 4. Additional screen or mirror
@@ -81,7 +90,7 @@ In **Options → Screen → Mode**:
 ### Switching from X11 to Wayland
 
 On X11, if a physical monitor is connected to the same graphics card, creating the additional
-screen can leave that monitor without signal; in this case TelaExtra mirrors. On Wayland, GNOME
+screen can leave that monitor without signal; in this case ExtraScreen mirrors. On Wayland, GNOME
 creates the virtual monitor in software.
 
 1. Save your work and choose **Log Out** in the top-right menu.
@@ -145,14 +154,14 @@ Turn on **Options → Start the server when you log in**.
 | It connects and drops | See **Help → Recent messages**. Lower the resolution or the frame rate. |
 | Delayed or stuttering image | Use 720p or 1080p, 30 frames per second, and 5 GHz Wi-Fi or the USB cable. Install the H.264 codecs if the notice appears. |
 | Extended screen unavailable on X11 | The card has no free output: use the Wayland session or Mirror mode. |
-| Port 28252 in use | Close the other TelaExtra or server. The spacedesk app only uses this port. |
+| Port 28252 in use | Close the other ExtraScreen or server. The spacedesk app only uses this port. |
 
 Useful commands:
 
 ```bash
-telaextra-server --self-test        # check dependencies
-telaextra-server --list-backends    # how the screen can be created in this session
-journalctl --user -u telaextra -f   # service log (in Portuguese)
+extrascreen-server --self-test        # check dependencies
+extrascreen-server --list-backends    # how the screen can be created in this session
+journalctl --user -u extrascreen -f   # service log (in Portuguese)
 ```
 
 ## 11. Known limitations

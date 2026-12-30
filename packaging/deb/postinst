@@ -9,7 +9,7 @@ if [ "$1" = "configure" ]; then
     if command -v update-desktop-database >/dev/null 2>&1; then
         update-desktop-database -q /usr/share/applications || true
     fi
-    python3 -m compileall -q /usr/lib/python3/dist-packages/telaextra >/dev/null 2>&1 || true
+    python3 -m compileall -q /usr/lib/python3/dist-packages/extrascreen >/dev/null 2>&1 || true
     # permissão para usar o aparelho Android em modo acessório pelo cabo USB
     if command -v udevadm >/dev/null 2>&1; then
         udevadm control --reload-rules >/dev/null 2>&1 || true
@@ -18,7 +18,7 @@ if [ "$1" = "configure" ]; then
     if command -v ufw >/dev/null 2>&1 && grep -qs '^ENABLED=yes' /etc/ufw/ufw.conf; then
         for net in $NETS; do
             for proto in tcp udp; do
-                ufw allow from "$net" to any port "$PORT" proto "$proto" comment telaextra >/dev/null 2>&1 || true
+                ufw allow from "$net" to any port "$PORT" proto "$proto" comment extrascreen >/dev/null 2>&1 || true
             done
         done
     fi

@@ -235,7 +235,7 @@ def start_accessory(handle, server_name: str) -> int:
         return 0
     # limite do Android: 255 bytes por texto
     name = server_name.encode()[:200].decode(errors="ignore")
-    texts = (MANUFACTURER, MODEL, name + DESCRIPTION_SUFFIX, VERSION, "", "telaextra")
+    texts = (MANUFACTURER, MODEL, name + DESCRIPTION_SUFFIX, VERSION, "", "extrascreen")
     for idx, text in enumerate(texts):
         if text:
             handle.control(0x40, AOA_SEND_STRING, index=idx, data=text.encode() + b"\0")
@@ -606,9 +606,9 @@ class UsbAccessoryHost:
 
     def _open_error(self, d: UsbDevice, e: OSError) -> None:
         if e.errno in (errno.EACCES, errno.EPERM):
-            text = tr("sem permissão para usar o aparelho. Reinstale o TelaExtra e religue o cabo.")
+            text = tr("sem permissão para usar o aparelho. Reinstale o ExtraScreen e religue o cabo.")
         elif e.errno == errno.EBUSY:
-            text = tr("o aparelho está em uso por outro programa (outro TelaExtra aberto?).")
+            text = tr("o aparelho está em uso por outro programa (outro ExtraScreen aberto?).")
         elif e.errno in (errno.ENODEV, errno.ENOENT):
             return             # retirado ou trocando de modo
         else:

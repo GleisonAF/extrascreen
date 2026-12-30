@@ -1,5 +1,5 @@
 #!/bin/sh
-# Instala os codecs H.264 recomendados para o TelaExtra (executado via pkexec).
+# Instala os codecs H.264 recomendados para o ExtraScreen (executado via pkexec).
 # A lista de pacotes é fixa: nenhum argumento é aceito.
 set -u
 PKGS="gstreamer1.0-plugins-ugly gstreamer1.0-vaapi"

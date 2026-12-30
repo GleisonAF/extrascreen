@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
-    # devolve à detecção automática as saídas de vídeo que o TelaExtra possa ter forçado
+    # devolve à detecção automática as saídas de vídeo que o ExtraScreen possa ter forçado
     for st in /sys/class/drm/card*-*/status; do
         [ -e "$st" ] || continue
         dir=$(dirname "$st")
@@ -9,6 +9,6 @@ if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
             echo detect > "$st" 2>/dev/null || true
         fi
     done
-    find /usr/lib/python3/dist-packages/telaextra -name '__pycache__' -type d -exec rm -rf {} + 2>/dev/null || true
+    find /usr/lib/python3/dist-packages/extrascreen -name '__pycache__' -type d -exec rm -rf {} + 2>/dev/null || true
 fi
 exit 0

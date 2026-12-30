@@ -12,7 +12,7 @@ aplicativos visualizadores do spacedesk. Ele foi reconstruído a partir de:
 
 A EULA do spacedesk permite a descompilação nos termos dos §§ 69d(3) e 69e da lei
 alemã de direitos autorais (interoperabilidade). Nenhum código do spacedesk foi
-copiado: o TelaExtra é uma implementação independente.
+copiado: o ExtraScreen é uma implementação independente.
 
 Convenções: todos os inteiros são **little-endian**; "i32" = inteiro de 32 bits com
 sinal, "u16" = 16 bits sem sinal. Offsets em bytes.
@@ -38,7 +38,7 @@ Bouncy Castle):
 * suíte oferecida: `TLS_CHACHA20_POLY1305_SHA256` (0x1303) em TLS 1.3, ou
   `TLS_ECDHE_PSK_WITH_CHACHA20_POLY1305_SHA256` (0xCCAC) no modo TLS 1.2.
 
-Sem o bit, a sessão é TCP puro. **O TelaExtra anuncia sem criptografia** (o tráfego
+Sem o bit, a sessão é TCP puro. **O ExtraScreen anuncia sem criptografia** (o tráfego
 fica na rede local; o acesso é controlado por aprovação de dispositivos).
 
 ## 2. Descoberta
@@ -196,7 +196,7 @@ procura um acessório e inicia a sessão sozinho.
 
 * O significado exato de alguns campos (formato de cor no offset 20, opções no offset
   46 da identificação, bit 0x08 do anúncio) foi inferido; os valores usados pelo
-  TelaExtra funcionam com os clientes testados.
+  ExtraScreen funcionam com os clientes testados.
 * O app iOS não pôde ser descompilado (distribuição criptografada da App Store); a
   compatibilidade foi verificada por teste real, e ele usa os mesmos valores (sistema = 4).
 * Áudio (conexão separada, cabeçalho tipo 14) não foi implementado.

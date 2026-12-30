@@ -1,4 +1,4 @@
-# Arquitetura do TelaExtra
+# Arquitetura do ExtraScreen
 
 ## Visão geral
 
@@ -11,12 +11,12 @@
  │  - FRAMEBUFFER (H.264)   │              │   ├─ display/*    (tela: estender/espelho)│
  │  - toque/teclado         │              │   ├─ video/pipeline.py (GStreamer H.264)  │
  └──────────────────────────┘              │   └─ input/*      (XTest / Mutter RD)     │
-                                            │ service.py (D-Bus br.telaextra.Server1)  │
+                                            │ service.py (D-Bus br.extrascreen.Server1)  │
                                             │ gui/app.py (GTK4/libadwaita)             │
                                             └──────────────────────────────────────────┘
 ```
 
-O protocolo está descrito em [`PROTOCOLO.md`](PROTOCOLO.md). O código do TelaExtra não
+O protocolo está descrito em [`PROTOCOLO.md`](PROTOCOLO.md). O código do ExtraScreen não
 contém nem depende de componentes do spacedesk.
 
 ## Módulos
@@ -38,7 +38,8 @@ contém nem depende de componentes do spacedesk.
 | `service.py` | Processo em segundo plano com API D‑Bus (`Start`, `Stop`, `GetStatus`, `SetConfig`, aprovação…), notificações de aprovação, log. |
 | `gui/` | Interface GTK4/libadwaita (Início, Opções, Ajuda). |
 | `i18n.py`, `locale/` | Idiomas. O texto em português é a chave; cada outro idioma tem um JSON em `locale/`. `scripts/check-translations.py` acusa o que falta. A página web tem a própria tabela em `web/index.html`. |
-| `config.py` | `~/.config/telaextra/config.json`, com validação. |
+| `legacy.py` | Passagem do nome antigo (TelaExtra) para ExtraScreen, ao iniciar o serviço. |
+| `config.py` | `~/.config/extrascreen/config.json`, com validação. |
 
 ## Escolhas e justificativas
 
@@ -56,8 +57,8 @@ contém nem depende de componentes do spacedesk.
 
 ## Processos e threads
 
-* `telaextra-server --service`: laço asyncio (rede, sessões) na thread principal;
+* `extrascreen-server --service`: laço asyncio (rede, sessões) na thread principal;
   laço GLib em uma thread auxiliar (D‑Bus, sinais do Mutter); GStreamer com threads
   próprias, que entregam quadros ao asyncio por `call_soon_threadsafe`.
-* `telaextra`: GTK4 na thread principal; fala com o serviço por D‑Bus. Instalado, o
-  serviço é ativado sob demanda (`br.telaextra.Server1.service` → `telaextra.service`).
+* `extrascreen`: GTK4 na thread principal; fala com o serviço por D‑Bus. Instalado, o
+  serviço é ativado sob demanda (`br.extrascreen.Server1.service` → `extrascreen.service`).

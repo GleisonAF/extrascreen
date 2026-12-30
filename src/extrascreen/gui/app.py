@@ -1,4 +1,4 @@
-"""Interface gráfica do TelaExtra (GTK4 + libadwaita)."""
+"""Interface gráfica do ExtraScreen (GTK4 + libadwaita)."""
 
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ APPROVALS = [("ask", N_("Perguntar a cada dispositivo novo")), ("auto", N_("Acei
              ("allowlist", N_("Só dispositivos permitidos"))]
 LANGUAGE_OPTIONS = [("auto", N_("Automático (idioma do sistema)")), *LANGUAGES.items()]
 TOUCH_MODES = [("mouse", N_("Como mouse")), ("touch", N_("Toque nativo"))]
-LINK_ICON = {"wifi": "network-wireless-symbolic", "usb": "telaextra-usb-symbolic",
+LINK_ICON = {"wifi": "network-wireless-symbolic", "usb": "extrascreen-usb-symbolic",
              "ethernet": "network-wired-symbolic", "local": "computer-symbolic"}
 LINK_LABEL = {"wifi": "Wi-Fi", "usb": "USB", "ethernet": N_("Cabo de rede"), "local": N_("Este computador")}
 
@@ -59,7 +59,7 @@ HELP_LINES = [
     N_('1. Instale o app <b>spacedesk</b> (Android ou iPhone/iPad) no aparelho.'),
     N_('2. Deixe o aparelho na mesma rede Wi-Fi do computador (ou ligue o Acesso Pessoal do iPhone pelo cabo USB).'),
     N_('   Android pelo <b>cabo USB</b>: basta ligar o cabo com a tela desbloqueada e aceitar o aviso para abrir o spacedesk. O app não tem botão para isso: a sessão começa sozinha. Enquanto “Conectar Android pelo cabo USB” (em Opções) estiver ligado, o aparelho não mostra os arquivos no computador.'),
-    N_('3. Abra o app no aparelho (o servidor do computador liga sozinho quando o TelaExtra abre): o computador aparece na lista. Se não aparecer, toque em “+” no app e digite um dos endereços mostrados na aba Início.'),
+    N_('3. Abra o app no aparelho (o servidor do computador liga sozinho quando o ExtraScreen abre): o computador aparece na lista. Se não aparecer, toque em “+” no app e digite um dos endereços mostrados na aba Início.'),
     N_('4. Na primeira conexão, aceite o aparelho no aviso que aparece no computador.'),
     "",
     N_('<b>Toque no aparelho</b>'),
@@ -74,7 +74,7 @@ HELP_LINES = [
     N_('• <i>Imagem travando ou atrasada</i>: em Opções escolha o perfil “Máxima fluidez” ou 30 quadros por segundo; no app do aparelho use 30 ou 60 quadros por segundo; prefira o cabo USB ou Wi-Fi de 5 GHz.'),
     "",
     N_('<b>Trocar do X11 para o Wayland</b>'),
-    N_('No X11 a tela adicional ocupa uma saída de vídeo da placa; com um monitor físico ligado na mesma placa (por exemplo pela USB-C) isso pode deixar o monitor sem sinal, e o TelaExtra passa a espelhar. No Wayland o próprio GNOME cria o monitor virtual por software, sem ocupar saída: funciona junto com monitores físicos em qualquer porta.'),
+    N_('No X11 a tela adicional ocupa uma saída de vídeo da placa; com um monitor físico ligado na mesma placa (por exemplo pela USB-C) isso pode deixar o monitor sem sinal, e o ExtraScreen passa a espelhar. No Wayland o próprio GNOME cria o monitor virtual por software, sem ocupar saída: funciona junto com monitores físicos em qualquer porta.'),
     N_('1. Salve seu trabalho e encerre a sessão: menu do canto superior direito → botão de desligar → <b>Encerrar sessão</b>.'),
     N_('2. Na tela de entrada, clique no seu nome. <b>Antes de digitar a senha</b>, clique na engrenagem no canto inferior direito.'),
     N_('3. Escolha <b>Ubuntu</b> (é o Wayland). “Ubuntu em Xorg” é o X11.'),
@@ -89,7 +89,7 @@ HELP_LINES = [
 ]
 
 # respostas dos componentes com privilégio (helper/), traduzidas ao mostrar
-HELPER_ERRORS = [N_("este arquivo não é um pacote do TelaExtra"), N_("não foi possível ler o arquivo"),
+HELPER_ERRORS = [N_("este arquivo não é um pacote do ExtraScreen"), N_("não foi possível ler o arquivo"),
                  N_("arquivo não encontrado"), N_("o arquivo precisa terminar em .deb"),
                  N_("precisa ser executado como root (pkexec)")]
 
@@ -102,8 +102,8 @@ def _idx(options, value) -> int:
 
 
 class MainWindow(Adw.ApplicationWindow):
-    def __init__(self, app: "TelaExtraApp"):
-        super().__init__(application=app, title="TelaExtra")
+    def __init__(self, app: "ExtraScreenApp"):
+        super().__init__(application=app, title="ExtraScreen")
         self.app = app
         self.svc: ServiceClient = app.svc
         self.set_default_size(680, 760)
@@ -381,7 +381,7 @@ class MainWindow(Adw.ApplicationWindow):
         page.add(lg)
         page.add(self._build_update_group())
         about = Adw.PreferencesGroup(
-            description=f"TelaExtra {__version__} — " + tr(
+            description=f"ExtraScreen {__version__} — " + tr(
                 "servidor Linux compatível com os apps spacedesk. "
                 "Projeto independente, sem vínculo com a datronicsoft."))
         page.add(about)
@@ -394,7 +394,7 @@ class MainWindow(Adw.ApplicationWindow):
             description=tr("A Central de Aplicativos só instala pacotes .deb; para atualizar, "
                         "escolha aqui o arquivo da versão nova."))
         row = Adw.ActionRow(title=tr("Versão instalada: {versao}", versao=__version__),
-                            subtitle=tr("Arquivo telaextra_VERSÃO_all.deb"))
+                            subtitle=tr("Arquivo extrascreen_VERSÃO_all.deb"))
         self.update_btn = Gtk.Button(label=tr("Instalar atualização…"), valign=Gtk.Align.CENTER,
                                      css_classes=["suggested-action"])
         self.update_btn.connect("clicked", self._on_update_clicked)
@@ -404,10 +404,10 @@ class MainWindow(Adw.ApplicationWindow):
 
     def _on_update_clicked(self, _btn) -> None:
         from pathlib import Path
-        dlg = Gtk.FileDialog(title=tr("Escolha o pacote do TelaExtra"), modal=True)
+        dlg = Gtk.FileDialog(title=tr("Escolha o pacote do ExtraScreen"), modal=True)
         flt = Gtk.FileFilter()
-        flt.set_name(tr("Pacote do TelaExtra (.deb)"))
-        flt.add_pattern("telaextra*.deb")
+        flt.set_name(tr("Pacote do ExtraScreen (.deb)"))
+        flt.add_pattern("extrascreen*.deb")
         filters = Gio.ListStore.new(Gtk.FileFilter)
         filters.append(flt)
         dlg.set_filters(filters)
@@ -428,7 +428,7 @@ class MainWindow(Adw.ApplicationWindow):
         path = chosen.get_path() if chosen else None
         if not path:
             return
-        installed = Path("/usr/libexec/telaextra/install-update")
+        installed = Path("/usr/libexec/extrascreen/install-update")
         helper = installed if installed.exists() else \
             Path(__file__).resolve().parents[3] / "helper" / "install-update"
         self.update_btn.set_sensitive(False)
@@ -472,10 +472,10 @@ class MainWindow(Adw.ApplicationWindow):
             except GLib.Error:
                 pass
             import os
-            exe = "/usr/bin/telaextra"
+            exe = "/usr/bin/extrascreen"
             if os.path.exists(exe):
                 os.execv(sys.executable, [sys.executable, exe])
-            os.execv(sys.executable, [sys.executable, "-m", "telaextra.gui.app"])
+            os.execv(sys.executable, [sys.executable, "-m", "extrascreen.gui.app"])
         GLib.timeout_add(1500, lambda: restart() or False)
 
     def refresh_config(self) -> None:
@@ -725,8 +725,8 @@ class MainWindow(Adw.ApplicationWindow):
 
     def _on_close(self, _win) -> bool:
         if self._status.get("running"):
-            n = Gio.Notification.new(tr("O TelaExtra continua ligado"))
-            n.set_body(tr("Os aparelhos podem continuar conectando. Abra o TelaExtra para desligar."))
+            n = Gio.Notification.new(tr("O ExtraScreen continua ligado"))
+            n.set_body(tr("Os aparelhos podem continuar conectando. Abra o ExtraScreen para desligar."))
             self.get_application().send_notification("segundo-plano", n)
         return False
 
@@ -811,12 +811,12 @@ class MainWindow(Adw.ApplicationWindow):
     def _set_autostart(self, enabled: bool) -> None:
         if not shutil.which("systemctl"):
             return
-        subprocess.run(["systemctl", "--user", "enable" if enabled else "disable", "telaextra.service"],
+        subprocess.run(["systemctl", "--user", "enable" if enabled else "disable", "extrascreen.service"],
                        capture_output=True, check=False)
 
     def _on_install_codecs(self, _banner) -> None:
         from pathlib import Path
-        installed = Path("/usr/libexec/telaextra/install-codecs")
+        installed = Path("/usr/libexec/extrascreen/install-codecs")
         source = Path(__file__).resolve().parents[3] / "helper" / "install-codecs"
         helper = installed if installed.exists() else source
         self.codec_banner.set_button_label(tr("Instalando…"))
@@ -873,7 +873,7 @@ class MainWindow(Adw.ApplicationWindow):
 
 
 def _save_screenshot(win: "MainWindow", path: str) -> bool:
-    """Depuração: TELAEXTRA_SCREENSHOT=arquivo.png [TELAEXTRA_PAGE=aba] salva a janela e sai."""
+    """Depuração: EXTRASCREEN_SCREENSHOT=arquivo.png [EXTRASCREEN_PAGE=aba] salva a janela e sai."""
     gi.require_version("Graphene", "1.0")
     from gi.repository import Graphene
     w, h = win.get_width(), win.get_height()
@@ -887,11 +887,11 @@ def _save_screenshot(win: "MainWindow", path: str) -> bool:
     return False
 
 
-class TelaExtraApp(Adw.Application):
+class ExtraScreenApp(Adw.Application):
     def __init__(self):
         import os
         flags = Gio.ApplicationFlags.DEFAULT_FLAGS
-        if os.environ.get("TELAEXTRA_SCREENSHOT"):
+        if os.environ.get("EXTRASCREEN_SCREENSHOT"):
             flags |= Gio.ApplicationFlags.NON_UNIQUE  # captura de depuração em paralelo
         super().__init__(application_id=APP_ID, flags=flags)
         self.svc = ServiceClient()
@@ -916,21 +916,21 @@ class TelaExtraApp(Adw.Application):
                 pass
             self.win = MainWindow(self)
             import os
-            if not os.environ.get("TELAEXTRA_SCREENSHOT"):
+            if not os.environ.get("EXTRASCREEN_SCREENSHOT"):
                 self.win.autostart()
         self.win.present()
         import os
-        page = os.environ.get("TELAEXTRA_PAGE")
+        page = os.environ.get("EXTRASCREEN_PAGE")
         if page:
             self.win.stack.set_visible_child_name(page)
-        shot = os.environ.get("TELAEXTRA_SCREENSHOT")
+        shot = os.environ.get("EXTRASCREEN_SCREENSHOT")
         if shot:
             GLib.timeout_add(1500, _save_screenshot, self.win, shot)
 
 
 def main() -> int:
     set_language()
-    return TelaExtraApp().run(sys.argv)
+    return ExtraScreenApp().run(sys.argv)
 
 
 if __name__ == "__main__":

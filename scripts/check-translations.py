@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Confere os arquivos de tradução em src/telaextra/locale/.
+"""Confere os arquivos de tradução em src/extrascreen/locale/.
 
 Acusa textos sem tradução, traduções que não são mais usadas e campos ({nome}, %s)
 que não batem com o texto em português. Com ``--list`` só mostra os textos-fonte.
@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = ROOT / "src" / "telaextra"
+SRC = ROOT / "src" / "extrascreen"
 # mensagens só técnicas, iguais em qualquer idioma
 SKIP = {"pipeline: %s", "gstreamer: %s%s (%s)"}
 PERCENT = re.compile(r"%[#0-9.]*[a-z]")

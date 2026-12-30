@@ -1,7 +1,7 @@
-"""Serviço em segundo plano (``telaextra-server --service``) com API D-Bus.
+"""Serviço em segundo plano (``extrascreen-server --service``) com API D-Bus.
 
 A interface gráfica e o applet conversam com este processo pelo barramento de
-sessão (``br.telaextra.Server1``). O servidor de vídeo roda no laço asyncio
+sessão (``br.extrascreen.Server1``). O servidor de vídeo roda no laço asyncio
 da thread principal; o D-Bus é atendido pelo laço GLib em outra thread.
 """
 
@@ -31,13 +31,13 @@ from .net.netutil import local_ipv4_addresses  # noqa: E402
 from .net.server import ClientInfo, DisplayServer, ServerOptions  # noqa: E402
 from .net.usb import UsbAccessoryHost  # noqa: E402
 
-log = logging.getLogger("telaextra.service")
+log = logging.getLogger("extrascreen.service")
 
-BUS_NAME = "br.telaextra.Server1"
-OBJ_PATH = "/br/telaextra/Server1"
+BUS_NAME = "br.extrascreen.Server1"
+OBJ_PATH = "/br/extrascreen/Server1"
 IFACE_XML = """
 <node>
-  <interface name="br.telaextra.Server1">
+  <interface name="br.extrascreen.Server1">
     <method name="Start"><arg type="b" direction="out"/><arg type="s" direction="out"/></method>
     <method name="Stop"/>
     <method name="GetStatus"><arg type="s" direction="out"/></method>
@@ -63,12 +63,12 @@ IFACE_XML = """
 # trechos que identificam o erro -> orientação mostrada na janela
 HINTS = [
     (["in use"],
-     N_("A porta 28252 já está em uso por outro programa (outro TelaExtra ou servidor "
+     N_("A porta 28252 já está em uso por outro programa (outro ExtraScreen ou servidor "
         "spacedesk). Feche-o e clique em Ligar; se não souber qual é, reinicie o computador.")),
     ([N_("helper de privilégio não instalado (instale o pacote .deb) ou sudo sem senha indisponível"),
       N_("helper falhou ({codigo}): {erro}")],
      N_("A tela estendida no X11 precisa do componente privilegiado do pacote .deb. "
-        "Reinstale o TelaExtra ou use o modo Espelhar.")),
+        "Reinstale o ExtraScreen ou use o modo Espelhar.")),
     ([N_("nenhum conector de vídeo livre na GPU principal"),
       N_("não há conector de vídeo livre para criar outra tela")],
      N_("Não há saída de vídeo livre para criar a tela estendida. Use o modo Espelhar "
@@ -194,7 +194,7 @@ class Service:
                 self.clients[data.session_id] = _client_dict(data)
         if event == "error":
             self.last_error = str(data)
-            self._notify_desktop("TelaExtra", str(data))
+            self._notify_desktop("ExtraScreen", str(data))
         if event != "stats" or self.clients:
             self.status_changed()
 
@@ -320,13 +320,13 @@ class Service:
             return 0
         try:
             hints = {"urgency": GLib.Variant("y", 2 if actions else 1),
-                     "desktop-entry": GLib.Variant("s", "br.telaextra.TelaExtra")}
+                     "desktop-entry": GLib.Variant("s", "br.extrascreen.ExtraScreen")}
             if actions:
                 hints["resident"] = GLib.Variant("b", True)
             r = self.conn.call_sync(
                 "org.freedesktop.Notifications", "/org/freedesktop/Notifications",
                 "org.freedesktop.Notifications", "Notify",
-                GLib.Variant("(susssasa{sv}i)", ("TelaExtra", 0, "video-display", summary, body,
+                GLib.Variant("(susssasa{sv}i)", ("ExtraScreen", 0, "video-display", summary, body,
                                                  actions or [], hints, 0 if actions else 8000)),
                 GLib.VariantType.new("(u)"), Gio.DBusCallFlags.NONE, 3000, None)
             nid = r.unpack()[0]
@@ -353,7 +353,7 @@ class Service:
                 sig, value = f.result()
                 invocation.return_value(GLib.Variant(sig, value) if sig else None)
             except Exception as e:  # noqa: BLE001
-                invocation.return_dbus_error("br.telaextra.Error", str(e))
+                invocation.return_dbus_error("br.extrascreen.Error", str(e))
         fut.add_done_callback(done)
 
     async def _dispatch(self, method: str, args: tuple):
@@ -463,7 +463,7 @@ class Service:
         self.loop = asyncio.get_running_loop()
         glib_loop.ensure_running()
         prepare_session()
-        logging.getLogger("telaextra").addHandler(_BusLogHandler(self))
+        logging.getLogger("extrascreen").addHandler(_BusLogHandler(self))
         self.conn = Gio.bus_get_sync(Gio.BusType.SESSION, None)
         node = Gio.DBusNodeInfo.new_for_xml(IFACE_XML)
         self.conn.register_object(OBJ_PATH, node.interfaces[0], self._on_method, None, None)
@@ -480,9 +480,9 @@ class Service:
                                       asyncio.create_task(lost.wait())],
                                      return_when=asyncio.FIRST_COMPLETED)
         if lost.is_set() and not owned.is_set():
-            log.error("outro serviço TelaExtra já está em execução nesta sessão")
+            log.error("outro serviço ExtraScreen já está em execução nesta sessão")
             return 1
-        log.info("serviço TelaExtra %s pronto (%s, %s)", __version__, session_type(),
+        log.info("serviço ExtraScreen %s pronto (%s, %s)", __version__, session_type(),
                  desktop_name() or "?")
         for sig in (signal.SIGINT, signal.SIGTERM):
             self.loop.add_signal_handler(sig, self._quit.set)
@@ -518,4 +518,6 @@ def _client_dict(info: ClientInfo) -> dict:
 def main() -> int:
     logging.basicConfig(level=logging.INFO,
                         format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    from .legacy import migrate
+    migrate()
     return asyncio.run(Service().run())

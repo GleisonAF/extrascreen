@@ -5,8 +5,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from telaextra.input.gestures import LEFT, RIGHT, Point, TouchMouse  # noqa: E402
-from telaextra.input.router import _X11Pointer  # noqa: E402
+from extrascreen.input.gestures import LEFT, RIGHT, Point, TouchMouse  # noqa: E402
+from extrascreen.input.router import _X11Pointer  # noqa: E402
 
 
 class Ptr:

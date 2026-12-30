@@ -1,12 +1,12 @@
-# TelaExtra — manual de usuario
+# ExtraScreen — manual de usuario
 
 [Português](MANUAL.pt-BR.md) · [English](MANUAL.en.md) · **Español** · [简体中文](MANUAL.zh-CN.md)
 
-**TelaExtra** convierte un móvil o una tableta en una **pantalla adicional** para tu ordenador
+**ExtraScreen** convierte un móvil o una tableta en una **pantalla adicional** para tu ordenador
 Linux. Funciona con las **apps oficiales de spacedesk** para Android y iPhone/iPad, y también con
 un navegador moderno.
 
-> TelaExtra es un proyecto independiente, sin relación con datronicsoft (fabricante de
+> ExtraScreen es un proyecto independiente, sin relación con datronicsoft (fabricante de
 > spacedesk). La app spacedesk se usa solo como visor.
 
 ## 1. Requisitos
@@ -18,10 +18,10 @@ un navegador moderno.
 
 ## 2. Instalación
 
-Descarga `telaextra_VERSIÓN_all.deb` de la
-[página de versiones](https://github.com/GleisonAF/telaextra/releases/latest) y haz **doble clic**
+Descarga `extrascreen_VERSIÓN_all.deb` de la
+[página de versiones](https://github.com/GleisonAF/extrascreen/releases/latest) y haz **doble clic**
 en él. Se abre el Centro de aplicaciones; haz clic en **Instalar** y escribe tu contraseña. En la
-terminal, el equivalente es `sudo apt install ./telaextra_VERSIÓN_all.deb`.
+terminal, el equivalente es `sudo apt install ./extrascreen_VERSIÓN_all.deb`.
 
 La instalación lo deja todo listo:
 
@@ -29,26 +29,35 @@ La instalación lo deja todo listo:
 * el componente que crea la pantalla adicional en X11 queda autorizado para el usuario de la
   sesión.
 
-Para desinstalarlo: `sudo apt remove telaextra`.
+Para desinstalarlo: `sudo apt remove extrascreen`.
+
+### Si vienes de TelaExtra
+
+ExtraScreen se llamaba TelaExtra hasta la versión 0.2.0. Cierra TelaExtra e instala el paquete nuevo
+en la terminal, en la carpeta del archivo; sustituye al anterior y conserva tu configuración:
+
+```bash
+sudo apt install ./extrascreen_*_all.deb
+```
 
 ## 3. Uso
 
-1. Abre **TelaExtra** desde el menú de aplicaciones. El servidor **se enciende solo**.
+1. Abre **ExtraScreen** desde el menú de aplicaciones. El servidor **se enciende solo**.
 2. En el dispositivo, abre la app **spacedesk** y toca el nombre del ordenador. Si no aparece,
-   toca **+** y escribe una de las direcciones que muestra TelaExtra (por ejemplo,
+   toca **+** y escribe una de las direcciones que muestra ExtraScreen (por ejemplo,
    `192.168.0.10`).
 3. La primera vez, el ordenador muestra **"Un dispositivo nuevo quiere usar esta pantalla"**:
    elige **Permitir siempre**.
 
-Cerrar la ventana **no apaga** el servidor. Para apagarlo, abre TelaExtra y haz clic en
+Cerrar la ventana **no apaga** el servidor. Para apagarlo, abre ExtraScreen y haz clic en
 **Apagar**.
 
 ### Android por cable USB
 
 La app spacedesk **no tiene un botón "conectar por cable"**: la sesión se abre sola cuando el
-ordenador se presenta a Android como un accesorio "spacedesk". TelaExtra se encarga de eso.
+ordenador se presenta a Android como un accesorio "spacedesk". ExtraScreen se encarga de eso.
 
-1. Deja TelaExtra encendido y la opción **Opciones → Conectar Android por cable USB** activada.
+1. Deja ExtraScreen encendido y la opción **Opciones → Conectar Android por cable USB** activada.
 2. Con el dispositivo **desbloqueado**, conecta el cable (de datos, no solo de carga).
 3. Android pregunta si quieres abrir **spacedesk** para el accesorio: acepta. La pantalla aparece
    sola.
@@ -64,7 +73,7 @@ la pestaña Inicio) y toca **Conectar**. Este modo es experimental.
 
 ### Idioma
 
-TelaExtra sigue el idioma del sistema. Para elegir otro, ve a **Opciones → Idioma**. El cambio es
+ExtraScreen sigue el idioma del sistema. Para elegir otro, ve a **Opciones → Idioma**. El cambio es
 inmediato.
 
 ## 4. Pantalla adicional o duplicada
@@ -83,7 +92,7 @@ En **Opciones → Pantalla → Modo**:
 ### Cambiar de X11 a Wayland
 
 En X11, si hay un monitor físico conectado a la misma tarjeta gráfica, crear la pantalla adicional
-puede dejarlo sin señal; en ese caso TelaExtra duplica. En Wayland, GNOME crea el monitor virtual
+puede dejarlo sin señal; en ese caso ExtraScreen duplica. En Wayland, GNOME crea el monitor virtual
 por software.
 
 1. Guarda tu trabajo y elige **Cerrar sesión** en el menú superior derecho.
@@ -148,14 +157,14 @@ Activa **Opciones → Encender el servidor al iniciar sesión**.
 | Se conecta y se cae | Mira **Ayuda → Mensajes recientes**. Baja la resolución o los fotogramas. |
 | Imagen con retraso o entrecortada | Usa 720p o 1080p, 30 fotogramas por segundo y Wi-Fi de 5 GHz o cable USB. Instala los códecs H.264 si aparece el aviso. |
 | Pantalla extendida no disponible en X11 | La tarjeta no tiene una salida libre: usa la sesión Wayland o el modo Duplicar. |
-| Puerto 28252 en uso | Cierra el otro TelaExtra o servidor. La app spacedesk solo usa este puerto. |
+| Puerto 28252 en uso | Cierra el otro ExtraScreen o servidor. La app spacedesk solo usa este puerto. |
 
 Comandos útiles:
 
 ```bash
-telaextra-server --self-test        # comprueba las dependencias
-telaextra-server --list-backends    # cómo se puede crear la pantalla en esta sesión
-journalctl --user -u telaextra -f   # registro del servicio (en portugués)
+extrascreen-server --self-test        # comprueba las dependencias
+extrascreen-server --list-backends    # cómo se puede crear la pantalla en esta sesión
+journalctl --user -u extrascreen -f   # registro del servicio (en portugués)
 ```
 
 ## 11. Limitaciones conocidas

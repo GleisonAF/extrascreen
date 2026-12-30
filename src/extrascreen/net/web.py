@@ -126,7 +126,7 @@ class WebSocketStream:
 
 
 def _page() -> bytes:
-    return resources.files("telaextra.web").joinpath("index.html").read_bytes()
+    return resources.files("extrascreen.web").joinpath("index.html").read_bytes()
 
 
 async def handle_http(reader: PrefixedReader, writer: asyncio.StreamWriter, on_websocket) -> None:

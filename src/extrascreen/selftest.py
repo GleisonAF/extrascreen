@@ -1,4 +1,4 @@
-"""Verificação rápida de dependências (``telaextra-server --self-test``)."""
+"""Verificação rápida de dependências (``extrascreen-server --self-test``)."""
 
 from __future__ import annotations
 

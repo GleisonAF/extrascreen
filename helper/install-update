@@ -1,6 +1,6 @@
 #!/bin/sh
-# Instala uma atualização do TelaExtra a partir de um arquivo .deb (executado via pkexec).
-# Só aceita pacotes cujo nome seja "telaextra"; o arquivo é copiado para um diretório
+# Instala uma atualização do ExtraScreen a partir de um arquivo .deb (executado via pkexec).
+# Só aceita pacotes cujo nome seja "extrascreen"; o arquivo é copiado para um diretório
 # do root antes da verificação, para que não possa ser trocado no meio do caminho.
 set -u
 fail() { printf '{"ok": false, "error": "%s"}\n' "$1"; exit "${2:-1}"; }
@@ -9,16 +9,16 @@ fail() { printf '{"ok": false, "error": "%s"}\n' "$1"; exit "${2:-1}"; }
 SRC="$1"
 case "$SRC" in *.deb) ;; *) fail "o arquivo precisa terminar em .deb" 2 ;; esac
 [ -f "$SRC" ] || fail "arquivo não encontrado" 2
-TMP=$(mktemp -d /tmp/telaextra-update.XXXXXX) || fail "sem diretório temporário"
+TMP=$(mktemp -d /tmp/extrascreen-update.XXXXXX) || fail "sem diretório temporário"
 trap 'rm -rf "$TMP"' EXIT
-cp -- "$SRC" "$TMP/telaextra.deb" || fail "não foi possível ler o arquivo"
-chmod 0644 "$TMP/telaextra.deb"
-PKG=$(dpkg-deb -f "$TMP/telaextra.deb" Package 2>/dev/null)
-VER=$(dpkg-deb -f "$TMP/telaextra.deb" Version 2>/dev/null)
-[ "$PKG" = "telaextra" ] || fail "este arquivo não é um pacote do TelaExtra"
+cp -- "$SRC" "$TMP/extrascreen.deb" || fail "não foi possível ler o arquivo"
+chmod 0644 "$TMP/extrascreen.deb"
+PKG=$(dpkg-deb -f "$TMP/extrascreen.deb" Package 2>/dev/null)
+VER=$(dpkg-deb -f "$TMP/extrascreen.deb" Version 2>/dev/null)
+[ "$PKG" = "extrascreen" ] || fail "este arquivo não é um pacote do ExtraScreen"
 export DEBIAN_FRONTEND=noninteractive
 LOG="$TMP/apt.log"
-if ! apt-get install -y --allow-downgrades "$TMP/telaextra.deb" >"$LOG" 2>&1; then
+if ! apt-get install -y --allow-downgrades "$TMP/extrascreen.deb" >"$LOG" 2>&1; then
     MSG=$(tail -n 3 "$LOG" | tr '\n"\\' '   ')
     fail "$MSG"
 fi

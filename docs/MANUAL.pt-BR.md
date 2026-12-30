@@ -1,13 +1,13 @@
-# TelaExtra — manual do usuário
+# ExtraScreen — manual do usuário
 
 **Português** · [English](MANUAL.en.md) · [Español](MANUAL.es.md) · [简体中文](MANUAL.zh-CN.md)
 
-O **TelaExtra** transforma um celular ou tablet em uma **tela adicional** do seu
+O **ExtraScreen** transforma um celular ou tablet em uma **tela adicional** do seu
 computador Linux, como o spacedesk faz no Windows. Ele funciona com os
 **aplicativos oficiais do spacedesk** para Android e iPhone/iPad (você não precisa
 instalar outro app no aparelho) e também com qualquer navegador moderno.
 
-> O TelaExtra é um projeto independente, sem vínculo com a datronicsoft
+> O ExtraScreen é um projeto independente, sem vínculo com a datronicsoft
 > (fabricante do spacedesk). O app spacedesk é usado apenas como visualizador.
 
 ## 1. Requisitos
@@ -20,12 +20,12 @@ instalar outro app no aparelho) e também com qualquer navegador moderno.
 
 ## 2. Instalação
 
-Baixe o arquivo `telaextra_VERSÃO_all.deb` na [página de versões](https://github.com/GleisonAF/telaextra/releases/latest) e
+Baixe o arquivo `extrascreen_VERSÃO_all.deb` na [página de versões](https://github.com/GleisonAF/extrascreen/releases/latest) e
 **dê dois cliques** nele. A Central de Aplicativos do
 Ubuntu abre; clique em **Instalar** e digite sua senha. As dependências (GStreamer,
 GTK, codecs) são baixadas automaticamente.
 
-Pelo terminal, o equivalente é `sudo apt install ./telaextra_VERSÃO_all.deb`.
+Pelo terminal, o equivalente é `sudo apt install ./extrascreen_VERSÃO_all.deb`.
 
 A instalação já deixa tudo pronto:
 
@@ -34,33 +34,42 @@ A instalação já deixa tudo pronto:
 * o componente que cria a tela adicional no X11 é autorizado para o usuário da sessão
   (não pede senha a cada uso).
 
-Para remover: `sudo apt remove telaextra` (as regras de firewall também são removidas).
+Para remover: `sudo apt remove extrascreen` (as regras de firewall também são removidas).
+
+### Vindo do TelaExtra
+
+O ExtraScreen se chamava TelaExtra até a versão 0.2.0. Feche o TelaExtra e instale o pacote novo
+pelo terminal, na pasta do arquivo; ele substitui o antigo e mantém suas configurações:
+
+```bash
+sudo apt install ./extrascreen_*_all.deb
+```
 
 ## 3. Uso
 
-1. Abra **TelaExtra** no menu de aplicativos. O servidor **liga automaticamente**.
+1. Abra **ExtraScreen** no menu de aplicativos. O servidor **liga automaticamente**.
 2. No aparelho, abra o app **spacedesk**. O nome do computador aparece na lista;
    toque nele.
    * Se não aparecer, toque em **+** (adicionar servidor) e digite um dos endereços
-     mostrados no TelaExtra (por exemplo `192.168.0.10`).
+     mostrados no ExtraScreen (por exemplo `192.168.0.10`).
 3. Na primeira vez de cada aparelho, o computador mostra o aviso **"Novo dispositivo
    quer usar esta tela"**: escolha **Sempre permitir**. Nas próximas vezes ele conecta
    direto.
 4. Pronto: o aparelho passa a mostrar a tela.
 
 Fechar a janela **não desliga** o servidor: ele continua em segundo plano (um aviso
-confirma isso) e os aparelhos podem reconectar. Para desligar, abra o TelaExtra e clique
+confirma isso) e os aparelhos podem reconectar. Para desligar, abra o ExtraScreen e clique
 em **Desligar**.
 
-Na lista do TelaExtra, cada aparelho mostra como está ligado: ícone de **Wi-Fi** ou de
+Na lista do ExtraScreen, cada aparelho mostra como está ligado: ícone de **Wi-Fi** ou de
 **USB** (iPhone com Acesso Pessoal ou Android pelo cabo).
 
 ### Android pelo cabo USB
 
 O app spacedesk **não tem um botão "conectar pelo cabo"**: a sessão abre sozinha quando o
-computador se apresenta ao Android como acessório "spacedesk". O TelaExtra faz isso.
+computador se apresenta ao Android como acessório "spacedesk". O ExtraScreen faz isso.
 
-1. Deixe o TelaExtra ligado e a opção **Opções → Conectar Android pelo cabo USB** ativa.
+1. Deixe o ExtraScreen ligado e a opção **Opções → Conectar Android pelo cabo USB** ativa.
 2. Com a tela do aparelho **desbloqueada**, ligue o cabo (um cabo de dados, não só de carga).
 3. O Android pergunta se quer abrir o **spacedesk** para o acessório: aceite (marque
    "sempre" para não perguntar de novo). A tela aparece sozinha.
@@ -75,7 +84,7 @@ aba Início) e toque em **Conectar**.
 
 ### Idioma
 
-O TelaExtra segue o idioma do sistema (português, inglês, espanhol ou chinês simplificado). Para
+O ExtraScreen segue o idioma do sistema (português, inglês, espanhol ou chinês simplificado). Para
 escolher outro, vá em **Opções → Idioma**. A troca é imediata.
 
 ## 4. Tela adicional ou espelho
@@ -102,7 +111,7 @@ A posição da tela adicional (direita, esquerda, acima, abaixo) é escolhida em
 
 No X11 a tela adicional usa uma saída de vídeo da placa. Se houver um monitor físico
 ligado na mesma placa (por exemplo, pela porta USB-C), criar a tela adicional pode
-deixar esse monitor sem sinal — nesse caso o TelaExtra espelha em vez de estender. No
+deixar esse monitor sem sinal — nesse caso o ExtraScreen espelha em vez de estender. No
 Wayland o GNOME cria o monitor virtual por software, sem ocupar saída da placa.
 
 1. Salve seu trabalho e encerre a sessão (menu do canto superior direito → botão de
@@ -175,7 +184,7 @@ sudo ufw allow from 192.168.0.0/24 to any port 28252 proto udp
 ## 9. Iniciar automaticamente
 
 Ligue **Opções → Ligar o servidor ao entrar na sessão**. O servidor roda em segundo
-plano (serviço `telaextra.service` do usuário) mesmo com a janela fechada.
+plano (serviço `extrascreen.service` do usuário) mesmo com a janela fechada.
 
 ## 10. Solução de problemas
 
@@ -187,14 +196,14 @@ plano (serviço `telaextra.service` do usuário) mesmo com a janela fechada.
 | Conecta e cai | Veja a aba **Ajuda → Mensagens recentes**. Reduza resolução/quadros. |
 | Imagem atrasada ou travando | Resolução 720p ou 1080p, 30 quadros por segundo, Wi-Fi de 5 GHz ou cabo USB. Instale os codecs H.264 se aparecer o aviso. |
 | "Tela estendida indisponível" no X11 | A placa não tem saída livre ou o helper não foi autorizado: use a sessão Wayland ou o modo Espelhar. |
-| Porta 28252 em uso | Feche outro TelaExtra/servidor; ou mude a porta (o app spacedesk só usa 28252, então prefira liberar a porta). |
+| Porta 28252 em uso | Feche outro ExtraScreen/servidor; ou mude a porta (o app spacedesk só usa 28252, então prefira liberar a porta). |
 
 Comandos úteis no terminal:
 
 ```bash
-telaextra-server --self-test        # verifica dependências
-telaextra-server --list-backends    # mostra como a tela pode ser criada nesta sessão
-journalctl --user -u telaextra -f   # log do serviço em segundo plano
+extrascreen-server --self-test        # verifica dependências
+extrascreen-server --list-backends    # mostra como a tela pode ser criada nesta sessão
+journalctl --user -u extrascreen -f   # log do serviço em segundo plano
 ```
 
 ## 11. Limitações conhecidas

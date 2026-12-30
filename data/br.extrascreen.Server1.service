@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=br.extrascreen.Server1
+Exec=/usr/bin/extrascreen-server --service
+SystemdService=extrascreen.service

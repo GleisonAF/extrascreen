@@ -3,6 +3,19 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 As versões anteriores à 0.1.15 não foram publicadas; o resumo delas fica aqui como registro.
 
+## [0.3.0] - 2026-12-30
+
+### Alterado
+- O programa passa a se chamar **ExtraScreen**; até a 0.2.0, o nome era TelaExtra. Mudam também o
+  pacote (`extrascreen`), os comandos (`extrascreen`, `extrascreen-server`), o serviço
+  (`extrascreen.service`) e o endereço do repositório.
+- O pacote novo substitui o antigo. Na primeira abertura, o ExtraScreen traz a configuração, os
+  aparelhos permitidos e o início automático, e encerra o serviço antigo.
+
+**Para atualizar a partir do TelaExtra**, feche o programa e instale pelo terminal
+(`sudo apt install ./extrascreen_0.3.0_all.deb`). O botão "Instalar atualização…" do TelaExtra só
+aceita pacotes com o nome antigo.
+
 ## [0.2.0] - 2026-12-30
 
 ### Adicionado
@@ -74,5 +87,6 @@ Primeira versão pública.
 
 - Primeira versão: servidor compatível com os apps spacedesk, interface GTK 4 e pacote `.deb`.
 
-[0.2.0]: https://github.com/GleisonAF/telaextra/releases/tag/v0.2.0
-[0.1.15]: https://github.com/GleisonAF/telaextra/releases/tag/v0.1.15
+[0.3.0]: https://github.com/GleisonAF/extrascreen/releases/tag/v0.3.0
+[0.2.0]: https://github.com/GleisonAF/extrascreen/releases/tag/v0.2.0
+[0.1.15]: https://github.com/GleisonAF/extrascreen/releases/tag/v0.1.15

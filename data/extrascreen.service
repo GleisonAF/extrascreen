@@ -1,0 +1,15 @@
+[Unit]
+Description=ExtraScreen - servidor de monitor remoto
+Documentation=file:///usr/share/doc/extrascreen/MANUAL.pt-BR.md
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=dbus
+BusName=br.extrascreen.Server1
+ExecStart=/usr/bin/extrascreen-server --service
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=graphical-session.target

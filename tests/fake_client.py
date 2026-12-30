@@ -15,7 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from telaextra.protocol import (  # noqa: E402
+from extrascreen.protocol import (  # noqa: E402
     DISCOVERY_QUERY, HEADER_SIZE, HeaderType, PingOption, build_flow_control_ack,
     build_identification, parse_announce, parse_header,
 )

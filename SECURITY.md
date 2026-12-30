@@ -2,7 +2,7 @@
 
 ## Relatar uma falha
 
-Use **[Report a vulnerability](https://github.com/GleisonAF/telaextra/security/advisories/new)**,
+Use **[Report a vulnerability](https://github.com/GleisonAF/extrascreen/security/advisories/new)**,
 na aba *Security*. O relato fica privado. Não abra uma issue pública antes da correção. Só a
 versão mais recente recebe correções.
 

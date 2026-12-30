@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from telaextra import i18n
-from telaextra.config import Config
+from extrascreen import i18n
+from extrascreen.config import Config
 
 ROOT = Path(__file__).resolve().parents[1]
 OTHERS = [code for code in i18n.LANGUAGES if code != i18n.SOURCE]
@@ -62,7 +62,7 @@ def test_config_language():
 @pytest.mark.parametrize("lang", list(i18n.LANGUAGES))
 def test_error_hints_in_every_language(lang):
     """A orientação aparece no idioma atual, mesmo com o erro criado em outro."""
-    from telaextra.service import hint_for
+    from extrascreen.service import hint_for
     i18n.set_language(lang)
     no_connector = i18n.tr("nenhum conector de vídeo livre na GPU principal")
     msg = i18n.tr("nenhum backend de tela disponível ({motivos})", motivos=f"x11-extend: {no_connector}")
@@ -77,7 +77,7 @@ def test_error_hints_in_every_language(lang):
 
 
 def test_log_for_interface_is_translated():
-    from telaextra.service import _BusLogHandler
+    from extrascreen.service import _BusLogHandler
 
     class Fake:
         lines: list = []
@@ -86,12 +86,12 @@ def test_log_for_interface_is_translated():
             self.lines.append(msg)
     i18n.set_language("es")
     h = _BusLogHandler(Fake())
-    h.emit(logging.LogRecord("telaextra", logging.INFO, "", 0, "servidor iniciado na porta %d", (28252,), None))
-    h.emit(logging.LogRecord("telaextra", logging.INFO, "", 0, "100% sem argumentos", None, None))
+    h.emit(logging.LogRecord("extrascreen", logging.INFO, "", 0, "servidor iniciado na porta %d", (28252,), None))
+    h.emit(logging.LogRecord("extrascreen", logging.INFO, "", 0, "100% sem argumentos", None, None))
     assert Fake.lines == ["servidor iniciado en el puerto 28252", "100% sem argumentos"]
 
 
 def test_language_files_are_readable_utf8():
     for lang in OTHERS:
-        raw = (ROOT / f"src/telaextra/locale/{lang}.json").read_text(encoding="utf-8")
+        raw = (ROOT / f"src/extrascreen/locale/{lang}.json").read_text(encoding="utf-8")
         assert "\\u" not in raw and json.loads(raw)

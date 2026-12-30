@@ -1,5 +1,5 @@
-from telaextra.display import registry
-from telaextra.display.base import Backend
+from extrascreen.display import registry
+from extrascreen.display.base import Backend
 
 
 class Fake(Backend):

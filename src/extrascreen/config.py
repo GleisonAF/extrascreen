@@ -1,4 +1,4 @@
-"""Configuração persistente em ~/.config/telaextra/config.json."""
+"""Configuração persistente em ~/.config/extrascreen/config.json."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from .i18n import LANGUAGES
 
 def config_dir() -> Path:
     base = os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config")
-    return Path(base) / "telaextra"
+    return Path(base) / "extrascreen"
 
 
 @dataclass
