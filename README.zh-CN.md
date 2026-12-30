@@ -16,7 +16,7 @@
 
 spacedesk 可以把设备变成显示器，但它的服务器是为 Windows 开发的。ExtraScreen 是一个独立的 Linux 服务器，可与 Android 和 iPhone/iPad 上的 **spacedesk 官方应用**配合使用。
 
-> 在 0.2.0 及之前的版本中，ExtraScreen 名为 **TelaExtra**。请参阅[升级方法](docs/MANUAL.zh-CN.md#从-telaextra-升级)。
+> ExtraScreen 原名 **TelaExtra**。请参阅[升级方法](docs/MANUAL.zh-CN.md#从-telaextra-升级)。
 
 <div align="center">
 <img src="docs/imagens/inicio-zh_CN.png" width="48%" alt="“主页”标签：服务器已开启，一台平板通过 USB 线连接">

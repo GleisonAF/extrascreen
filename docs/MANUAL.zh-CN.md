@@ -25,7 +25,7 @@
 
 ### 从 TelaExtra 升级
 
-在 0.2.0 及之前的版本中，ExtraScreen 名为 TelaExtra。请关闭 TelaExtra，然后在文件所在文件夹中使用终端安装新软件包；它会替换旧版本并保留您的设置：
+ExtraScreen 原名 TelaExtra。请关闭 TelaExtra，然后在文件所在文件夹中使用终端安装新软件包；它会替换旧版本并保留您的设置：
 
 ```bash
 sudo apt install ./extrascreen_*_all.deb

@@ -18,7 +18,7 @@ spacedesk turns a device into a monitor, but its server is made for Windows. Ext
 independent server for Linux that works with the **official spacedesk apps** for Android and
 iPhone/iPad.
 
-> ExtraScreen was called **TelaExtra** up to version 0.2.0. See [how to upgrade](docs/MANUAL.en.md#coming-from-telaextra).
+> ExtraScreen was previously called **TelaExtra**. See [how to upgrade](docs/MANUAL.en.md#coming-from-telaextra).
 
 <div align="center">
 <img src="docs/imagens/inicio-en.png" width="48%" alt="Home tab, with the server on and a tablet connected over the USB cable">

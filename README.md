@@ -18,7 +18,7 @@ O spacedesk transforma um aparelho em monitor, mas o servidor dele é feito para
 ExtraScreen é um servidor independente para Linux que conversa com os **apps oficiais do
 spacedesk** para Android e iPhone/iPad.
 
-> O ExtraScreen se chamava **TelaExtra** até a versão 0.2.0. Veja no [manual](docs/MANUAL.pt-BR.md#vindo-do-telaextra) como atualizar.
+> O ExtraScreen antes se chamava **TelaExtra**. Veja no [manual](docs/MANUAL.pt-BR.md#vindo-do-telaextra) como atualizar.
 
 <div align="center">
 <img src="docs/imagens/inicio-pt_BR.png" width="48%" alt="Aba Início, com o servidor ligado e um tablet conectado pelo cabo USB">

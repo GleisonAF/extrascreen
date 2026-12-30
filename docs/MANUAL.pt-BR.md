@@ -38,7 +38,7 @@ Para remover: `sudo apt remove extrascreen` (as regras de firewall também são 
 
 ### Vindo do TelaExtra
 
-O ExtraScreen se chamava TelaExtra até a versão 0.2.0. Feche o TelaExtra e instale o pacote novo
+O ExtraScreen antes se chamava TelaExtra. Feche o TelaExtra e instale o pacote novo
 pelo terminal, na pasta do arquivo; ele substitui o antigo e mantém suas configurações:
 
 ```bash

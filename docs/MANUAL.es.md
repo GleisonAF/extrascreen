@@ -33,7 +33,7 @@ Para desinstalarlo: `sudo apt remove extrascreen`.
 
 ### Si vienes de TelaExtra
 
-ExtraScreen se llamaba TelaExtra hasta la versión 0.2.0. Cierra TelaExtra e instala el paquete nuevo
+ExtraScreen antes se llamaba TelaExtra. Cierra TelaExtra e instala el paquete nuevo
 en la terminal, en la carpeta del archivo; sustituye al anterior y conserva tu configuración:
 
 ```bash

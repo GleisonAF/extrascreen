@@ -27,7 +27,9 @@ São 81 testes, sem precisar de aparelho:
 
 ## 2. Testes com aparelhos reais
 
-Feitos quando o programa ainda se chamava TelaExtra (até a 0.2.0).
+Feitos em versões de desenvolvimento, anteriores à 1.0.0, quando o programa ainda se chamava
+TelaExtra. Os números 0.x neste documento e nos relatórios são dessas versões, que não estão mais
+disponíveis para download.
 
 | Data | Versão | Aparelho e sessão | Resultado |
 |---|---|---|---|

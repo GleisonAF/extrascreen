@@ -32,7 +32,7 @@ To remove it: `sudo apt remove extrascreen`.
 
 ### Coming from TelaExtra
 
-ExtraScreen was called TelaExtra up to version 0.2.0. Close TelaExtra and install the new package in
+ExtraScreen was previously called TelaExtra. Close TelaExtra and install the new package in
 the terminal, in the folder of the file; it replaces the old one and keeps your settings:
 
 ```bash
