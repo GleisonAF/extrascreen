@@ -20,6 +20,8 @@ import gi
 gi.require_version("Gst", "1.0")
 from gi.repository import Gst  # noqa: E402
 
+from ..i18n import tr  # noqa: E402
+
 log = logging.getLogger(__name__)
 _gst_ready = False
 
@@ -119,7 +121,7 @@ def encoder_fragment(s: StreamSettings) -> tuple[str, str, str]:
             log.warning("encoder %s indisponível, usando o automático", enc)
         enc = encs[0] if encs else ""
     if not enc:
-        raise RuntimeError("nenhum encoder H.264 disponível (instale gstreamer1.0-plugins-ugly)")
+        raise RuntimeError(tr("nenhum encoder H.264 disponível (instale gstreamer1.0-plugins-ugly)"))
     gop = max(1, s.fps * s.keyframe_interval_s)
     if enc == "vaapi":
         frag = (f"videoconvert ! video/x-raw,format=NV12 ! "
@@ -214,7 +216,7 @@ class VideoStream:
         self._bus_thread.start()
         ret = self.pipeline.set_state(Gst.State.PLAYING)
         if ret == Gst.StateChangeReturn.FAILURE:
-            raise RuntimeError("não foi possível iniciar o pipeline de vídeo")
+            raise RuntimeError(tr("não foi possível iniciar o pipeline de vídeo"))
         self.started_at = time.monotonic()
 
     def _gate_probe(self, _pad, _info):
@@ -292,7 +294,7 @@ class VideoStream:
                 now = time.monotonic()
                 self._warn_count = getattr(self, "_warn_count", 0) + 1
                 if now - getattr(self, "_warn_last", 0.0) > 5:
-                    extra = f" (+{self._warn_count - 1} repetidos)" if self._warn_count > 1 else ""
+                    extra = f" (x{self._warn_count})" if self._warn_count > 1 else ""
                     log.warning("gstreamer: %s%s (%s)", w.message, extra, dbg)
                     self._warn_last, self._warn_count = now, 0
                 continue
@@ -300,7 +302,7 @@ class VideoStream:
                 err, dbg = msg.parse_error()
                 text = f"{err.message} ({dbg})"
             else:
-                text = "fim do fluxo de vídeo"
+                text = tr("fim do fluxo de vídeo")
             log.error("pipeline parou: %s", text)
             if self.on_error:
                 self.on_error(text)

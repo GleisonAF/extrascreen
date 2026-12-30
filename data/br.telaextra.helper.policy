@@ -4,10 +4,14 @@
 <policyconfig>
   <vendor>TelaExtra</vendor>
   <action id="br.telaextra.helper">
-    <description>Criar tela adicional e liberar a porta do TelaExtra</description>
+    <description>Create an additional screen and open the TelaExtra port</description>
     <description xml:lang="pt_BR">Criar tela adicional e liberar a porta do TelaExtra</description>
-    <message xml:lang="pt_BR">O TelaExtra precisa ativar uma saída de vídeo livre ou ajustar o firewall</message>
+    <description xml:lang="es">Crear una pantalla adicional y abrir el puerto de TelaExtra</description>
+    <description xml:lang="zh_CN">创建额外屏幕并放行 TelaExtra 的端口</description>
     <message>TelaExtra needs to enable a free video output or adjust the firewall</message>
+    <message xml:lang="pt_BR">O TelaExtra precisa ativar uma saída de vídeo livre ou ajustar o firewall</message>
+    <message xml:lang="es">TelaExtra necesita activar una salida de vídeo libre o ajustar el cortafuegos</message>
+    <message xml:lang="zh_CN">TelaExtra 需要启用空闲的视频输出或调整防火墙</message>
     <defaults>
       <allow_any>no</allow_any>
       <allow_inactive>no</allow_inactive>
@@ -16,10 +20,14 @@
     <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/telaextra/vdisplay-helper</annotate>
   </action>
   <action id="br.telaextra.install-codecs">
-    <description>Instalar codecs de vídeo H.264 para o TelaExtra</description>
+    <description>Install H.264 video codecs for TelaExtra</description>
     <description xml:lang="pt_BR">Instalar codecs de vídeo H.264 para o TelaExtra</description>
+    <description xml:lang="es">Instalar códecs de vídeo H.264 para TelaExtra</description>
+    <description xml:lang="zh_CN">为 TelaExtra 安装 H.264 视频编解码器</description>
+    <message>Authenticate to install the video codecs (gstreamer1.0-plugins-ugly and gstreamer1.0-vaapi)</message>
     <message xml:lang="pt_BR">Autentique-se para instalar os codecs de vídeo (gstreamer1.0-plugins-ugly e gstreamer1.0-vaapi)</message>
-    <message>Authenticate to install the H.264 video codecs</message>
+    <message xml:lang="es">Autentícate para instalar los códecs de vídeo (gstreamer1.0-plugins-ugly y gstreamer1.0-vaapi)</message>
+    <message xml:lang="zh_CN">需要验证身份才能安装视频编解码器（gstreamer1.0-plugins-ugly 和 gstreamer1.0-vaapi）</message>
     <defaults>
       <allow_any>auth_admin</allow_any>
       <allow_inactive>auth_admin</allow_inactive>
@@ -28,10 +36,14 @@
     <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/telaextra/install-codecs</annotate>
   </action>
   <action id="br.telaextra.install-update">
-    <description>Atualizar o TelaExtra a partir de um arquivo .deb</description>
+    <description>Update TelaExtra from a .deb file</description>
     <description xml:lang="pt_BR">Atualizar o TelaExtra a partir de um arquivo .deb</description>
-    <message xml:lang="pt_BR">Autentique-se para instalar a atualização do TelaExtra</message>
+    <description xml:lang="es">Actualizar TelaExtra desde un archivo .deb</description>
+    <description xml:lang="zh_CN">通过 .deb 文件更新 TelaExtra</description>
     <message>Authenticate to install the TelaExtra update</message>
+    <message xml:lang="pt_BR">Autentique-se para instalar a atualização do TelaExtra</message>
+    <message xml:lang="es">Autentícate para instalar la actualización de TelaExtra</message>
+    <message xml:lang="zh_CN">需要验证身份才能安装 TelaExtra 更新</message>
     <defaults>
       <allow_any>auth_admin</allow_any>
       <allow_inactive>auth_admin</allow_inactive>

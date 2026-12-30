@@ -16,25 +16,27 @@ from gi.repository import Adw, Gio, GLib, Gtk  # noqa: E402
 
 from .. import APP_ID, __version__  # noqa: E402
 from .. import profiles  # noqa: E402
+from ..i18n import LANGUAGES, N_, set_language, tr  # noqa: E402
 from .client import ServiceClient  # noqa: E402
 
-MODES = [("auto", "Automático (estender se possível)"), ("extend", "Estender (tela adicional)"),
-         ("mirror", "Espelhar (mesma imagem)")]
-POSITIONS = [("right", "À direita"), ("left", "À esquerda"), ("above", "Acima"), ("below", "Abaixo")]
-ENCODERS = [("auto", "Automático"), ("vaapi", "Placa de vídeo (VA-API)"), ("x264", "Processador (x264)")]
-RESOLUTIONS = [("auto", "Automática (a do aparelho)"), ("720p", "720p — HD"),
+MODES = [("auto", N_("Automático (estender se possível)")), ("extend", N_("Estender (tela adicional)")),
+         ("mirror", N_("Espelhar (mesma imagem)"))]
+POSITIONS = [("right", N_("À direita")), ("left", N_("À esquerda")), ("above", N_("Acima")), ("below", N_("Abaixo"))]
+ENCODERS = [("auto", N_("Automático")), ("vaapi", N_("Placa de vídeo (VA-API)")), ("x264", N_("Processador (x264)"))]
+RESOLUTIONS = [("auto", N_("Automática (a do aparelho)")), ("720p", "720p — HD"),
                ("1080p", "1080p — Full HD"), ("1440p", "1440p — QHD (2K)"), ("2160p", "2160p — 4K")]
-APPROVALS = [("ask", "Perguntar a cada dispositivo novo"), ("auto", "Aceitar qualquer dispositivo da rede local"),
-             ("allowlist", "Só dispositivos permitidos")]
-TOUCH_MODES = [("mouse", "Como mouse"), ("touch", "Toque nativo")]
+APPROVALS = [("ask", N_("Perguntar a cada dispositivo novo")), ("auto", N_("Aceitar qualquer dispositivo da rede local")),
+             ("allowlist", N_("Só dispositivos permitidos"))]
+LANGUAGE_OPTIONS = [("auto", N_("Automático (idioma do sistema)")), *LANGUAGES.items()]
+TOUCH_MODES = [("mouse", N_("Como mouse")), ("touch", N_("Toque nativo"))]
 LINK_ICON = {"wifi": "network-wireless-symbolic", "usb": "telaextra-usb-symbolic",
              "ethernet": "network-wired-symbolic", "local": "computer-symbolic"}
-LINK_LABEL = {"wifi": "Wi-Fi", "usb": "USB", "ethernet": "Cabo de rede", "local": "Este computador"}
+LINK_LABEL = {"wifi": "Wi-Fi", "usb": "USB", "ethernet": N_("Cabo de rede"), "local": N_("Este computador")}
 
 
 def link_icon(link: str) -> Gtk.Image:
     img = Gtk.Image.new_from_icon_name(LINK_ICON.get(link, "network-workgroup-symbolic"))
-    img.set_tooltip_text(LINK_LABEL.get(link, "Rede"))
+    img.set_tooltip_text(tr(LINK_LABEL.get(link, N_("Rede"))))
     return img
 
 
@@ -50,38 +52,46 @@ def _register_icons() -> None:
     if dev.is_dir():
         theme.add_search_path(str(dev))
 
-HELP_TEXT = """<b>Como usar</b>
-1. Instale o app <b>spacedesk</b> (Android ou iPhone/iPad) no aparelho.
-2. Deixe o aparelho na mesma rede Wi-Fi do computador (ou ligue o Acesso Pessoal do iPhone pelo cabo USB).
-   Android pelo <b>cabo USB</b>: basta ligar o cabo com a tela desbloqueada e aceitar o aviso para abrir o spacedesk. O app não tem botão para isso: a sessão começa sozinha. Enquanto “Conectar Android pelo cabo USB” (em Opções) estiver ligado, o aparelho não mostra os arquivos no computador.
-3. Abra o app no aparelho (o servidor do computador liga sozinho quando o TelaExtra abre): o computador aparece na lista. Se não aparecer, toque em “+” no app e digite um dos endereços mostrados na aba Início.
-4. Na primeira conexão, aceite o aparelho no aviso que aparece no computador.
 
-<b>Toque no aparelho</b>
-O toque funciona como mouse e o cursor aparece onde o dedo encosta: tocar = clique; dois toques rápidos = clique duplo; encostar e arrastar = arrastar; segurar parado = clique direito; dois dedos = rolar. Em Opções → “Toque do aparelho” há também o toque nativo do GNOME (só no Wayland, sem cursor).
+# uma entrada por linha: facilita traduzir e corrigir
+HELP_LINES = [
+    N_('<b>Como usar</b>'),
+    N_('1. Instale o app <b>spacedesk</b> (Android ou iPhone/iPad) no aparelho.'),
+    N_('2. Deixe o aparelho na mesma rede Wi-Fi do computador (ou ligue o Acesso Pessoal do iPhone pelo cabo USB).'),
+    N_('   Android pelo <b>cabo USB</b>: basta ligar o cabo com a tela desbloqueada e aceitar o aviso para abrir o spacedesk. O app não tem botão para isso: a sessão começa sozinha. Enquanto “Conectar Android pelo cabo USB” (em Opções) estiver ligado, o aparelho não mostra os arquivos no computador.'),
+    N_('3. Abra o app no aparelho (o servidor do computador liga sozinho quando o TelaExtra abre): o computador aparece na lista. Se não aparecer, toque em “+” no app e digite um dos endereços mostrados na aba Início.'),
+    N_('4. Na primeira conexão, aceite o aparelho no aviso que aparece no computador.'),
+    "",
+    N_('<b>Toque no aparelho</b>'),
+    N_('O toque funciona como mouse e o cursor aparece onde o dedo encosta: tocar = clique; dois toques rápidos = clique duplo; encostar e arrastar = arrastar; segurar parado = clique direito; dois dedos = rolar. Em Opções → “Toque do aparelho” há também o toque nativo do GNOME (só no Wayland, sem cursor).'),
+    "",
+    N_('<b>Tela adicional x espelho</b>'),
+    N_('• <b>Estender</b>: o aparelho vira um monitor a mais; arraste janelas para ele. No Ubuntu com Wayland (padrão) funciona sem configuração. No X11 é usada uma saída de vídeo livre da placa.'),
+    N_('• <b>Espelhar</b>: o aparelho mostra a mesma imagem de um monitor do computador.'),
+    "",
+    N_('<b>Problemas comuns</b>'),
+    N_('• <i>O computador não aparece no app</i>: confira se estão na mesma rede, se o firewall libera a porta 28252 (botão “Liberar no firewall” em Opções) e se a rede não isola os aparelhos (redes de visitantes costumam isolar).'),
+    N_('• <i>Imagem travando ou atrasada</i>: em Opções escolha o perfil “Máxima fluidez” ou 30 quadros por segundo; no app do aparelho use 30 ou 60 quadros por segundo; prefira o cabo USB ou Wi-Fi de 5 GHz.'),
+    "",
+    N_('<b>Trocar do X11 para o Wayland</b>'),
+    N_('No X11 a tela adicional ocupa uma saída de vídeo da placa; com um monitor físico ligado na mesma placa (por exemplo pela USB-C) isso pode deixar o monitor sem sinal, e o TelaExtra passa a espelhar. No Wayland o próprio GNOME cria o monitor virtual por software, sem ocupar saída: funciona junto com monitores físicos em qualquer porta.'),
+    N_('1. Salve seu trabalho e encerre a sessão: menu do canto superior direito → botão de desligar → <b>Encerrar sessão</b>.'),
+    N_('2. Na tela de entrada, clique no seu nome. <b>Antes de digitar a senha</b>, clique na engrenagem no canto inferior direito.'),
+    N_('3. Escolha <b>Ubuntu</b> (é o Wayland). “Ubuntu em Xorg” é o X11.'),
+    N_('4. Digite a senha. O Ubuntu lembra essa escolha nas próximas vezes.'),
+    N_('5. Para conferir: Configurações → Sistema → Sobre → <i>Sistema de janelas: Wayland</i>.'),
+    N_('No Wayland, enquanto um aparelho estiver conectado, o GNOME pode mostrar um ícone de compartilhamento de tela na barra superior: é normal. Para desconectar, use o app do aparelho.'),
+    N_('Para voltar ao X11, repita e escolha “Ubuntu em Xorg”. Se a engrenagem não aparecer, o Wayland está desativado neste computador (comum com placas NVIDIA antigas).'),
+    "",
+    N_('<b>Atualizar</b>'),
+    N_('Use o botão “Instalar atualização…” no fim desta página e escolha o arquivo .deb novo (a Central de Aplicativos só instala, não atualiza).'),
+    N_('• <i>Tela estendida indisponível no X11</i>: entre na sessão “Ubuntu” (Wayland) ou use Espelhar.'),
+]
 
-<b>Tela adicional x espelho</b>
-• <b>Estender</b>: o aparelho vira um monitor a mais; arraste janelas para ele. No Ubuntu com Wayland (padrão) funciona sem configuração. No X11 é usada uma saída de vídeo livre da placa.
-• <b>Espelhar</b>: o aparelho mostra a mesma imagem de um monitor do computador.
-
-<b>Problemas comuns</b>
-• <i>O computador não aparece no app</i>: confira se estão na mesma rede, se o firewall libera a porta 28252 (botão “Liberar no firewall” em Opções) e se a rede não isola os aparelhos (redes de visitantes costumam isolar).
-• <i>Imagem travando ou atrasada</i>: em Opções escolha o perfil “Máxima fluidez” ou 30 quadros por segundo; no app do aparelho use 30 ou 60 quadros por segundo; prefira o cabo USB ou Wi-Fi de 5 GHz.
-
-<b>Trocar do X11 para o Wayland</b>
-No X11 a tela adicional ocupa uma saída de vídeo da placa; com um monitor físico ligado na mesma placa (por exemplo pela USB-C) isso pode deixar o monitor sem sinal, e o TelaExtra passa a espelhar. No Wayland o próprio GNOME cria o monitor virtual por software, sem ocupar saída: funciona junto com monitores físicos em qualquer porta.
-1. Salve seu trabalho e encerre a sessão: menu do canto superior direito → botão de desligar → <b>Encerrar sessão</b>.
-2. Na tela de entrada, clique no seu nome. <b>Antes de digitar a senha</b>, clique na engrenagem no canto inferior direito.
-3. Escolha <b>Ubuntu</b> (é o Wayland). “Ubuntu em Xorg” é o X11.
-4. Digite a senha. O Ubuntu lembra essa escolha nas próximas vezes.
-5. Para conferir: Configurações → Sistema → Sobre → <i>Sistema de janelas: Wayland</i>.
-No Wayland, enquanto um aparelho estiver conectado, o GNOME pode mostrar um ícone de compartilhamento de tela na barra superior: é normal. Para desconectar, use o app do aparelho.
-Para voltar ao X11, repita e escolha “Ubuntu em Xorg”. Se a engrenagem não aparecer, o Wayland está desativado neste computador (comum com placas NVIDIA antigas).
-
-<b>Atualizar</b>
-Use o botão “Instalar atualização…” no fim desta página e escolha o arquivo .deb novo (a Central de Aplicativos só instala, não atualiza).
-• <i>Tela estendida indisponível no X11</i>: entre na sessão “Ubuntu” (Wayland) ou use Espelhar.
-"""
+# respostas dos componentes com privilégio (helper/), traduzidas ao mostrar
+HELPER_ERRORS = [N_("este arquivo não é um pacote do TelaExtra"), N_("não foi possível ler o arquivo"),
+                 N_("arquivo não encontrado"), N_("o arquivo precisa terminar em .deb"),
+                 N_("precisa ser executado como root (pkexec)")]
 
 
 def _idx(options, value) -> int:
@@ -100,11 +110,16 @@ class MainWindow(Adw.ApplicationWindow):
         self._loading = False
         self._cfg: dict = {}
         self._status: dict = {}
+        self._pending_dialogs: dict[str, Adw.AlertDialog] = {}
+        self._build_ui()
+        self.svc.on_signal(self._on_signal)
+        self._load_all()
+
+    def _build_ui(self) -> None:
         self._client_rows: list = []
         self._addr_rows: list = []
+        self._addr_key = None
         self._allowed_rows: list = []
-        self._pending_dialogs: dict[str, Adw.AlertDialog] = {}
-
         self.toasts = Adw.ToastOverlay()
         view = Adw.ToolbarView()
         header = Adw.HeaderBar()
@@ -113,27 +128,47 @@ class MainWindow(Adw.ApplicationWindow):
         header.set_title_widget(switcher)
         view.add_top_bar(header)
         self.banner = Adw.Banner()
-        self.banner.set_button_label("Ajuda")
+        self.banner.set_button_label(tr("Ajuda"))
         self.banner.connect("button-clicked", lambda *_: self.stack.set_visible_child_name("help"))
         view.add_top_bar(self.banner)
         self.codec_banner = Adw.Banner(
-            title="Sem codec H.264: a imagem vai em JPEG, que usa mais rede.",
-            button_label="Instalar codecs")
+            title=tr("Sem codec H.264: a imagem vai em JPEG, que usa mais rede."),
+            button_label=tr("Instalar codecs"))
         self.codec_banner.connect("button-clicked", self._on_install_codecs)
         view.add_top_bar(self.codec_banner)
         view.set_content(self.stack)
         self.toasts.set_child(view)
         self.set_content(self.toasts)
 
-        self.stack.add_titled_with_icon(self._build_home(), "home", "Início", "video-display-symbolic")
-        self.stack.add_titled_with_icon(self._build_settings(), "settings", "Opções",
+        self.stack.add_titled_with_icon(self._build_home(), "home", tr("Início"), "video-display-symbolic")
+        self.stack.add_titled_with_icon(self._build_settings(), "settings", tr("Opções"),
                                         "emblem-system-symbolic")
-        self.stack.add_titled_with_icon(self._build_help(), "help", "Ajuda", "help-about-symbolic")
+        self.stack.add_titled_with_icon(self._build_help(), "help", tr("Ajuda"), "help-about-symbolic")
 
-        self.svc.on_signal(self._on_signal)
+    def _load_all(self) -> None:
         self.refresh_config()
         self.refresh_status()
         self._load_log()
+
+    def _on_language_changed(self, *_args) -> None:
+        if self._loading:
+            return
+        code = LANGUAGE_OPTIONS[self.lang_row.get_selected()][0]
+
+        def rebuild() -> bool:
+            page = self.stack.get_visible_child_name()
+            set_language(code)
+            self._build_ui()
+            self._load_all()
+            self.stack.set_visible_child_name(page)
+            return False
+
+        def done(_result, err) -> None:
+            if err:
+                self._toast(err)
+            else:
+                GLib.idle_add(rebuild)   # fora do sinal da linha que será destruída
+        self.svc.set_config({"language": code}, done)
 
     # ------------------------------------------------------------------- início
     def _build_home(self) -> Gtk.Widget:
@@ -153,11 +188,11 @@ class MainWindow(Adw.ApplicationWindow):
         page.add(top)
 
         self.addr_group = Adw.PreferencesGroup(
-            title="Como conectar",
-            description="No app spacedesk, escolha este computador na lista ou adicione um destes endereços.")
+            title=tr("Como conectar"),
+            description=tr("No app spacedesk, escolha este computador na lista ou adicione um destes endereços."))
         page.add(self.addr_group)
-        self.clients_group = Adw.PreferencesGroup(title="Dispositivos conectados")
-        self.no_clients = Adw.ActionRow(title="Nenhum dispositivo conectado")
+        self.clients_group = Adw.PreferencesGroup(title=tr("Dispositivos conectados"))
+        self.no_clients = Adw.ActionRow(title=tr("Nenhum dispositivo conectado"))
         self.no_clients.add_css_class("dim-label")
         self.clients_group.add(self.no_clients)
         page.add(self.clients_group)
@@ -166,7 +201,7 @@ class MainWindow(Adw.ApplicationWindow):
     # ----------------------------------------------------------- configurações
     def _combo(self, title, options, subtitle="") -> Adw.ComboRow:
         row = Adw.ComboRow(title=title, subtitle=subtitle)
-        row.set_model(Gtk.StringList.new([label for _v, label in options]))
+        row.set_model(Gtk.StringList.new([tr(label) for _v, label in options]))
         row.connect("notify::selected", self._on_setting_changed)
         return row
 
@@ -185,18 +220,18 @@ class MainWindow(Adw.ApplicationWindow):
     def _build_profile_table(self) -> Adw.PreferencesGroup:
         """Tabela de perfis: escolher uma linha aplica resolução, quadros/s e qualidade."""
         g = Adw.PreferencesGroup(
-            title="Perfil de imagem",
-            description="Compare e escolha. As notas vêm de medições com o app do iPhone pelo "
-                        "cabo USB; variam com o aparelho, a rede e o conteúdo da tela.")
+            title=tr("Perfil de imagem"),
+            description=tr("Compare e escolha. As notas vêm de medições com o app do iPhone pelo "
+                        "cabo USB; variam com o aparelho, a rede e o conteúdo da tela."))
         grid = Gtk.Grid(column_spacing=14, row_spacing=4, margin_top=10, margin_bottom=10,
                         margin_start=12, margin_end=12)
-        heads = ["", "Perfil", "Resolução", "Quadros/s", "Imagem", "Fluidez", "Rede"]
+        heads = ["", tr("Perfil"), tr("Resolução"), tr("Quadros/s"), tr("Imagem"), tr("Fluidez"), tr("Rede")]
         for col, text in enumerate(heads):
             lbl = Gtk.Label(label=text, xalign=0, css_classes=["caption-heading", "dim-label"])
             grid.attach(lbl, col, 0, 1, 1)
         self._profile_checks: dict[str, Gtk.CheckButton] = {}
         group_btn = None
-        res_label = {"auto": "do aparelho", "720p": "720p HD", "1080p": "1080p Full HD",
+        res_label = {"auto": tr("do aparelho"), "720p": "720p HD", "1080p": "1080p Full HD",
                      "1440p": "1440p QHD", "2160p": "2160p 4K"}
         for row, p in enumerate(profiles.PROFILES, start=1):
             chk = Gtk.CheckButton(valign=Gtk.Align.CENTER)
@@ -207,13 +242,13 @@ class MainWindow(Adw.ApplicationWindow):
             chk.connect("toggled", self._on_profile_toggled, p.id)
             self._profile_checks[p.id] = chk
             name = Gtk.Label(xalign=0, use_markup=True, wrap=True, max_width_chars=26)
-            name.set_markup(f"<b>{GLib.markup_escape_text(p.name)}</b>\n"
-                            f"<small>{GLib.markup_escape_text(p.hint)}</small>")
+            name.set_markup(f"<b>{GLib.markup_escape_text(tr(p.name))}</b>\n"
+                            f"<small>{GLib.markup_escape_text(tr(p.hint))}</small>")
             cells = [chk, name,
                      Gtk.Label(label=res_label.get(p.resolution, p.resolution), xalign=0),
-                     Gtk.Label(label=f"até {p.fps}", xalign=0),
+                     Gtk.Label(label=tr("até {n}", n=p.fps), xalign=0),
                      self._dots(p.image), self._dots(p.fluidity),
-                     Gtk.Label(label=p.network, xalign=0)]
+                     Gtk.Label(label=tr(p.network), xalign=0)]
             for col, w in enumerate(cells):
                 if col == 1:
                     click = Gtk.GestureClick()
@@ -228,14 +263,14 @@ class MainWindow(Adw.ApplicationWindow):
         g.add(frame)
         self._custom_label = Gtk.Label(xalign=0, wrap=True, css_classes=["dim-label"],
                                        margin_top=6, visible=False,
-                                       label="Personalizado: os valores do ajuste manual abaixo "
-                                             "não correspondem a nenhum perfil.")
+                                       label=tr("Personalizado: os valores do ajuste manual abaixo "
+                                             "não correspondem a nenhum perfil."))
         g.add(self._custom_label)
         return g
 
     @staticmethod
     def _dots(n: int) -> Gtk.Label:
-        lbl = Gtk.Label(xalign=0, use_markup=True, tooltip_text=f"{n} de 5")
+        lbl = Gtk.Label(xalign=0, use_markup=True, tooltip_text=tr("{n} de 5", n=n))
         lbl.set_markup("●" * n + f'<span alpha="30%">{"●" * (5 - n)}</span>')
         return lbl
 
@@ -257,55 +292,61 @@ class MainWindow(Adw.ApplicationWindow):
             self._loading = False
         self._custom_label.set_visible(False)
         self._on_setting_changed()
-        self._toast(f"Perfil “{profiles.BY_ID[pid].name}” aplicado")
+        self._toast(tr("Perfil “{nome}” aplicado", nome=tr(profiles.BY_ID[pid].name)))
 
     def _build_settings(self) -> Gtk.Widget:
         page = Adw.PreferencesPage()
+        g = Adw.PreferencesGroup()
+        self.lang_row = Adw.ComboRow(title=tr("Idioma"), subtitle="Language · Idioma · 语言")
+        self.lang_row.set_model(Gtk.StringList.new([tr(label) for _v, label in LANGUAGE_OPTIONS]))
+        self.lang_row.connect("notify::selected", self._on_language_changed)
+        g.add(self.lang_row)
+        page.add(g)
         page.add(self._build_profile_table())
-        g = Adw.PreferencesGroup(title="Tela")
-        self.mode_row = self._combo("Modo", MODES)
-        self.pos_row = self._combo("Posição da tela adicional", POSITIONS)
-        self.mon_row = Adw.ComboRow(title="Monitor espelhado")
+        g = Adw.PreferencesGroup(title=tr("Tela"))
+        self.mode_row = self._combo(tr("Modo"), MODES)
+        self.pos_row = self._combo(tr("Posição da tela adicional"), POSITIONS)
+        self.mon_row = Adw.ComboRow(title=tr("Monitor espelhado"))
         self.mon_row.connect("notify::selected", self._on_setting_changed)
         self._monitors: list[str] = [""]
         for r in (self.mode_row, self.pos_row, self.mon_row):
             g.add(r)
         page.add(g)
 
-        g = Adw.PreferencesGroup(title="Ajuste manual da imagem",
-                                 description="Mudar estes valores troca o perfil para “Personalizado”.")
-        self.res_row = self._combo("Resolução", RESOLUTIONS,
-                                   "Mantém o formato da tela do aparelho. Acima da resolução dele: "
-                                   "mais área de trabalho e mais uso de rede")
-        self.fps_row = self._spin("Quadros por segundo", 5, 120, 5,
-                                  "O servidor mantém este ritmo; o app do aparelho também tem um "
-                                  "limite (use o menor dos dois)")
-        self.quality_row = self._spin("Qualidade", 10, 100, 5)
-        self.enc_row = self._combo("Codificador de vídeo", ENCODERS)
-        self.bitrate_row = self._spin("Taxa de bits (kbit/s)", 500, 50000, 500,
-                                      "Usada pelo codificador do processador")
+        g = Adw.PreferencesGroup(title=tr("Ajuste manual da imagem"),
+                                 description=tr("Mudar estes valores troca o perfil para “Personalizado”."))
+        self.res_row = self._combo(tr("Resolução"), RESOLUTIONS,
+                                   tr("Mantém o formato da tela do aparelho. Acima da resolução dele: "
+                                   "mais área de trabalho e mais uso de rede"))
+        self.fps_row = self._spin(tr("Quadros por segundo"), 5, 120, 5,
+                                  tr("O servidor mantém este ritmo; o app do aparelho também tem um "
+                                  "limite (use o menor dos dois)"))
+        self.quality_row = self._spin(tr("Qualidade"), 10, 100, 5)
+        self.enc_row = self._combo(tr("Codificador de vídeo"), ENCODERS)
+        self.bitrate_row = self._spin(tr("Taxa de bits (kbit/s)"), 500, 50000, 500,
+                                      tr("Usada pelo codificador do processador"))
         for r in (self.res_row, self.fps_row, self.quality_row, self.enc_row, self.bitrate_row):
             g.add(r)
         page.add(g)
 
-        g = Adw.PreferencesGroup(title="Conexão e segurança")
-        self.approval_row = self._combo("Novos dispositivos", APPROVALS)
-        self.input_row = self._switch("Usar toque e teclado do aparelho")
+        g = Adw.PreferencesGroup(title=tr("Conexão e segurança"))
+        self.approval_row = self._combo(tr("Novos dispositivos"), APPROVALS)
+        self.input_row = self._switch(tr("Usar toque e teclado do aparelho"))
         self.touch_row = self._combo(
-            "Toque do aparelho", TOUCH_MODES,
-            "Como mouse mostra o cursor (gestos na Ajuda); nativo só no Wayland")
+            tr("Toque do aparelho"), TOUCH_MODES,
+            tr("Como mouse mostra o cursor (gestos na Ajuda); nativo só no Wayland"))
         self.usb_row = self._switch(
-            "Conectar Android pelo cabo USB",
-            "O aparelho ligado no cabo vira tela em vez de mostrar os arquivos. Desligue para "
-            "copiar arquivos ou usar o adb")
-        self.login_row = self._switch("Ligar o servidor ao entrar na sessão")
-        self.public_row = self._switch("Aceitar endereços fora da rede local",
-                                       "Não recomendado: expõe o computador")
-        self.name_row = Adw.EntryRow(title="Nome mostrado no aparelho", show_apply_button=True)
+            tr("Conectar Android pelo cabo USB"),
+            tr("O aparelho ligado no cabo vira tela em vez de mostrar os arquivos. Desligue para "
+            "copiar arquivos ou usar o adb"))
+        self.login_row = self._switch(tr("Ligar o servidor ao entrar na sessão"))
+        self.public_row = self._switch(tr("Aceitar endereços fora da rede local"),
+                                       tr("Não recomendado: expõe o computador"))
+        self.name_row = Adw.EntryRow(title=tr("Nome mostrado no aparelho"), show_apply_button=True)
         self.name_row.connect("apply", self._on_setting_changed)
-        self.port_row = self._spin("Porta", 1024, 65535, 1, "O app spacedesk usa 28252")
-        fw = Adw.ActionRow(title="Firewall", subtitle="Libera a porta só para a rede local (ufw)")
-        fw_btn = Gtk.Button(label="Liberar no firewall", valign=Gtk.Align.CENTER)
+        self.port_row = self._spin(tr("Porta"), 1024, 65535, 1, tr("O app spacedesk usa 28252"))
+        fw = Adw.ActionRow(title="Firewall", subtitle=tr("Libera a porta só para a rede local (ufw)"))
+        fw_btn = Gtk.Button(label=tr("Liberar no firewall"), valign=Gtk.Align.CENTER)
         fw_btn.connect("clicked", self._on_firewall)
         fw.add_suffix(fw_btn)
         for r in (self.approval_row, self.input_row, self.touch_row, self.usb_row, self.login_row,
@@ -314,7 +355,7 @@ class MainWindow(Adw.ApplicationWindow):
             g.add(r)
         page.add(g)
 
-        self.allowed_group = Adw.PreferencesGroup(title="Dispositivos permitidos")
+        self.allowed_group = Adw.PreferencesGroup(title=tr("Dispositivos permitidos"))
         page.add(self.allowed_group)
         return page
 
@@ -323,13 +364,13 @@ class MainWindow(Adw.ApplicationWindow):
         page = Adw.PreferencesPage()
         g = Adw.PreferencesGroup()
         lbl = Gtk.Label(use_markup=True, wrap=True, xalign=0, margin_top=6, margin_bottom=6)
-        lbl.set_markup(HELP_TEXT)
+        lbl.set_markup("\n".join(tr(line) if line else "" for line in HELP_LINES))
         g.add(lbl)
         page.add(g)
-        self.backends_group = Adw.PreferencesGroup(title="Diagnóstico desta sessão")
+        self.backends_group = Adw.PreferencesGroup(title=tr("Diagnóstico desta sessão"))
         page.add(self.backends_group)
         self._backend_rows: list = []
-        lg = Adw.PreferencesGroup(title="Mensagens recentes")
+        lg = Adw.PreferencesGroup(title=tr("Mensagens recentes"))
         self.log_view = Gtk.TextView(editable=False, monospace=True, wrap_mode=Gtk.WrapMode.WORD_CHAR,
                                      cursor_visible=False, top_margin=8, bottom_margin=8,
                                      left_margin=8, right_margin=8)
@@ -340,20 +381,21 @@ class MainWindow(Adw.ApplicationWindow):
         page.add(lg)
         page.add(self._build_update_group())
         about = Adw.PreferencesGroup(
-            description=f"TelaExtra {__version__} — servidor Linux compatível com os apps spacedesk. "
-                        "Projeto independente, sem vínculo com a datronicsoft.")
+            description=f"TelaExtra {__version__} — " + tr(
+                "servidor Linux compatível com os apps spacedesk. "
+                "Projeto independente, sem vínculo com a datronicsoft."))
         page.add(about)
         return page
 
     # -------------------------------------------------------------- atualização
     def _build_update_group(self) -> Adw.PreferencesGroup:
         g = Adw.PreferencesGroup(
-            title="Atualização",
-            description="A Central de Aplicativos só instala pacotes .deb; para atualizar, "
-                        "escolha aqui o arquivo da versão nova.")
-        row = Adw.ActionRow(title=f"Versão instalada: {__version__}",
-                            subtitle="Arquivo telaextra_VERSÃO_all.deb")
-        self.update_btn = Gtk.Button(label="Instalar atualização…", valign=Gtk.Align.CENTER,
+            title=tr("Atualização"),
+            description=tr("A Central de Aplicativos só instala pacotes .deb; para atualizar, "
+                        "escolha aqui o arquivo da versão nova."))
+        row = Adw.ActionRow(title=tr("Versão instalada: {versao}", versao=__version__),
+                            subtitle=tr("Arquivo telaextra_VERSÃO_all.deb"))
+        self.update_btn = Gtk.Button(label=tr("Instalar atualização…"), valign=Gtk.Align.CENTER,
                                      css_classes=["suggested-action"])
         self.update_btn.connect("clicked", self._on_update_clicked)
         row.add_suffix(self.update_btn)
@@ -362,9 +404,9 @@ class MainWindow(Adw.ApplicationWindow):
 
     def _on_update_clicked(self, _btn) -> None:
         from pathlib import Path
-        dlg = Gtk.FileDialog(title="Escolha o pacote do TelaExtra", modal=True)
+        dlg = Gtk.FileDialog(title=tr("Escolha o pacote do TelaExtra"), modal=True)
         flt = Gtk.FileFilter()
-        flt.set_name("Pacote do TelaExtra (.deb)")
+        flt.set_name(tr("Pacote do TelaExtra (.deb)"))
         flt.add_pattern("telaextra*.deb")
         filters = Gio.ListStore.new(Gtk.FileFilter)
         filters.append(flt)
@@ -390,7 +432,7 @@ class MainWindow(Adw.ApplicationWindow):
         helper = installed if installed.exists() else \
             Path(__file__).resolve().parents[3] / "helper" / "install-update"
         self.update_btn.set_sensitive(False)
-        self.update_btn.set_label("Instalando…")
+        self.update_btn.set_label(tr("Instalando…"))
         try:
             proc = Gio.Subprocess.new(["pkexec", str(helper), path],
                                       Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_MERGE)
@@ -405,22 +447,23 @@ class MainWindow(Adw.ApplicationWindow):
                 self._update_done({"ok": False, "error": e.message})
                 return
             if p.get_exit_status() == 126:
-                self._update_done({"ok": False, "error": "instalação cancelada"})
+                self._update_done({"ok": False, "error": tr("instalação cancelada")})
                 return
             try:
                 data = json.loads((out or "").strip().splitlines()[-1])
             except (ValueError, IndexError):
-                data = {"ok": False, "error": (out or "falha desconhecida").strip()[-200:]}
+                data = {"ok": False, "error": (out or tr("falha desconhecida")).strip()[-200:]}
             self._update_done(data)
         proc.communicate_utf8_async(None, None, finished)
 
     def _update_done(self, data: dict) -> None:
         self.update_btn.set_sensitive(True)
-        self.update_btn.set_label("Instalar atualização…")
+        self.update_btn.set_label(tr("Instalar atualização…"))
         if not data.get("ok"):
-            self._toast(f"Atualização não instalada: {data.get('error', '')}")
+            self._toast(tr("Atualização não instalada: {erro}", erro=tr(data.get("error", ""))))
             return
-        self._toast(f"Atualizado para a versão {data.get('version', '')}. Reiniciando…")
+        self._toast(tr("Atualizado para a versão {versao}. Reiniciando…",
+                       versao=data.get("version", "")))
 
         def restart():
             # o serviço antigo sai; a versão nova é iniciada ao reabrir a janela
@@ -439,11 +482,12 @@ class MainWindow(Adw.ApplicationWindow):
         try:
             self._cfg = self.svc.config()
         except GLib.Error as e:
-            self._toast(f"Serviço indisponível: {e.message}")
+            self._toast(tr("Serviço indisponível: {erro}", erro=e.message))
             return
         c = self._cfg
         self._loading = True
         try:
+            self.lang_row.set_selected(_idx(LANGUAGE_OPTIONS, c.get("language", "auto")))
             self.mode_row.set_selected(_idx(MODES, c["mode"]))
             self.pos_row.set_selected(_idx(POSITIONS, c["position"]))
             self.res_row.set_selected(_idx(RESOLUTIONS, c.get("resolution", "auto")))
@@ -472,7 +516,7 @@ class MainWindow(Adw.ApplicationWindow):
         except GLib.Error:
             mons = []
         self._monitors = [""] + [m["name"] for m in mons]
-        labels = ["Principal"] + [f"{m['name']} ({m['width']}×{m['height']})" for m in mons]
+        labels = [tr("Principal")] + [f"{m['name']} ({m['width']}×{m['height']})" for m in mons]
         self.mon_row.set_model(Gtk.StringList.new(labels))
         self.mon_row.set_selected(self._monitors.index(current) if current in self._monitors else 0)
 
@@ -481,16 +525,16 @@ class MainWindow(Adw.ApplicationWindow):
             self.allowed_group.remove(r)
         self._allowed_rows = []
         if not allowed:
-            r = Adw.ActionRow(title="Nenhum dispositivo salvo")
+            r = Adw.ActionRow(title=tr("Nenhum dispositivo salvo"))
             r.add_css_class("dim-label")
             self.allowed_group.add(r)
             self._allowed_rows.append(r)
             return
         for iid, name in allowed.items():
-            r = Adw.ActionRow(title=GLib.markup_escape_text(name or "Dispositivo"),
+            r = Adw.ActionRow(title=GLib.markup_escape_text(name or tr("Dispositivo")),
                               subtitle=GLib.markup_escape_text(iid))
             b = Gtk.Button(icon_name="user-trash-symbolic", valign=Gtk.Align.CENTER,
-                           tooltip_text="Esquecer", css_classes=["flat"])
+                           tooltip_text=tr("Esquecer"), css_classes=["flat"])
             b.connect("clicked", lambda _b, i=iid: self._forget(i))
             r.add_suffix(b)
             self.allowed_group.add(r)
@@ -510,24 +554,25 @@ class MainWindow(Adw.ApplicationWindow):
             try:
                 status = self.svc.status()
             except GLib.Error as e:
-                self._toast(f"Serviço indisponível: {e.message}")
+                self._toast(tr("Serviço indisponível: {erro}", erro=e.message))
                 return
         self._status = status
         running = status["running"]
         b = status.get("backend", {})
         if running:
             self.state_icon.set_from_icon_name("video-joined-displays-symbolic")
-            self.state_title.set_label("Servidor ligado")
-            kind = "tela adicional" if b.get("kind") == "extend" else "espelho"
-            self.state_sub.set_label(f"Aguardando aparelhos como “{status['name']}” — modo: {kind}")
-            self.toggle_btn.set_label("Desligar")
+            self.state_title.set_label(tr("Servidor ligado"))
+            kind = tr("tela adicional") if b.get("kind") == "extend" else tr("espelho")
+            self.state_sub.set_label(tr("Aguardando aparelhos como “{nome}” — modo: {modo}",
+                                        nome=status["name"], modo=kind))
+            self.toggle_btn.set_label(tr("Desligar"))
             self.toggle_btn.remove_css_class("suggested-action")
             self.toggle_btn.add_css_class("destructive-action")
         else:
             self.state_icon.set_from_icon_name("video-display-symbolic")
-            self.state_title.set_label("Servidor desligado")
-            self.state_sub.set_label("Ligue para usar um celular ou tablet como tela.")
-            self.toggle_btn.set_label("Ligar")
+            self.state_title.set_label(tr("Servidor desligado"))
+            self.state_sub.set_label(tr("Ligue para usar um celular ou tablet como tela."))
+            self.toggle_btn.set_label(tr("Ligar"))
             self.toggle_btn.remove_css_class("destructive-action")
             self.toggle_btn.add_css_class("suggested-action")
         err = status.get("error") or b.get("error", "")
@@ -554,7 +599,7 @@ class MainWindow(Adw.ApplicationWindow):
         self._addr_rows = []
         addrs = st.get("addresses", [])
         if not addrs:
-            r = Adw.ActionRow(title="Sem rede", subtitle="Conecte o computador a uma rede Wi-Fi ou cabo")
+            r = Adw.ActionRow(title=tr("Sem rede"), subtitle=tr("Conecte o computador a uma rede Wi-Fi ou cabo"))
             self.addr_group.add(r)
             self._addr_rows.append(r)
         for a in addrs:
@@ -562,7 +607,7 @@ class MainWindow(Adw.ApplicationWindow):
             r.set_subtitle_selectable(True)
             r.add_prefix(link_icon(a.get("link", "")))
             copy = Gtk.Button(icon_name="edit-copy-symbolic", valign=Gtk.Align.CENTER,
-                              css_classes=["flat"], tooltip_text="Copiar")
+                              css_classes=["flat"], tooltip_text=tr("Copiar"))
             copy.connect("clicked", lambda _b, t=a["address"]: self._copy(t))
             r.add_suffix(copy)
             self.addr_group.add(r)
@@ -574,36 +619,37 @@ class MainWindow(Adw.ApplicationWindow):
             r.add_prefix(link_icon("usb"))
             self.addr_group.add(r)
             self._addr_rows.append(r)
-        info = Adw.ActionRow(title=f"Porta {st.get('port', 28252)}",
-                             subtitle=f"Sessão {st.get('session_type', '?')} — "
-                                      f"{(st.get('backend') or {}).get('description', 'sem backend')}")
+        info = Adw.ActionRow(title=tr("Porta {porta}", porta=st.get("port", 28252)),
+                             subtitle=tr("Sessão {tipo} — {tela}", tipo=st.get("session_type", "?"),
+                                         tela=(st.get("backend") or {}).get("description")
+                                         or tr("sem backend")))
         self.addr_group.add(info)
         self._addr_rows.append(info)
 
     @staticmethod
     def _usb_text(devices: list) -> tuple[str, str]:
         """Texto da linha do cabo USB (Android) na aba Início."""
-        title = "Cabo USB (Android)"
+        title = tr("Cabo USB (Android)")
         by_state = {d["state"]: d for d in devices}
         if "connected" in by_state:
-            return title, "Conectado pelo cabo"
+            return title, tr("Conectado pelo cabo")
         if "ready" in by_state:
-            return title, ("Aparelho pronto: abra o app spacedesk nele. Se a tela ficar preta depois de "
-                           "permitir o acesso USB, feche o app e abra de novo")
+            return title, (tr("Aparelho pronto: abra o app spacedesk nele. Se a tela ficar preta depois de "
+                           "permitir o acesso USB, feche o app e abra de novo"))
         if "starting" in by_state:
-            return title, "Preparando o aparelho… aceite o aviso para abrir o spacedesk"
+            return title, tr("Preparando o aparelho… aceite o aviso para abrir o spacedesk")
         if "error" in by_state:
-            return title, by_state["error"].get("detail", "Falha no cabo USB")
-        return title, ("Ligue o aparelho pelo cabo com a tela desbloqueada: o app spacedesk "
-                       "abre a sessão sozinho, sem botão")
+            return title, by_state["error"].get("detail", tr("Falha no cabo USB"))
+        return title, (tr("Ligue o aparelho pelo cabo com a tela desbloqueada: o app spacedesk "
+                       "abre a sessão sozinho, sem botão"))
 
     @staticmethod
     def _client_subtitle(c: dict) -> str:
         s = c.get("stats") or {}
-        parts = [LINK_LABEL.get(c.get("link", ""), ""), c.get("os", ""),
-                 f"{c['width']}×{c['height']}", c.get("state", "")]
+        parts = [tr(LINK_LABEL.get(c.get("link", ""), "")), c.get("os", ""),
+                 f"{c['width']}×{c['height']}", tr(c.get("state", ""))]
         if s.get("send_fps"):
-            parts.append(f"{s['send_fps']:.0f}/{s.get('target_fps', 0)} qps")
+            parts.append(tr("{atual:.0f}/{alvo} qps", atual=s["send_fps"], alvo=s.get("target_fps", 0)))
         if s.get("send_kbps"):
             parts.append(f"{s['send_kbps'] / 1000:.1f} Mbit/s")
         if s.get("rtt_ms") is not None:
@@ -628,7 +674,7 @@ class MainWindow(Adw.ApplicationWindow):
             r = Adw.ActionRow(title=GLib.markup_escape_text(c.get("device_name") or c["peer"]),
                               subtitle=self._client_subtitle(c))
             r.add_prefix(link_icon(c.get("link", "")))
-            b = Gtk.Button(label="Desconectar", valign=Gtk.Align.CENTER, css_classes=["flat"])
+            b = Gtk.Button(label=tr("Desconectar"), valign=Gtk.Align.CENTER, css_classes=["flat"])
             b.connect("clicked", lambda _b, sid=c["session_id"]: self.svc.call_async(
                 "DisconnectClient", "u", (sid,)))
             r.add_suffix(b)
@@ -645,7 +691,7 @@ class MainWindow(Adw.ApplicationWindow):
             items = []
         for it in items:
             r = Adw.ActionRow(title=GLib.markup_escape_text(it["description"]),
-                              subtitle=GLib.markup_escape_text("disponível" if it["ok"] else it["reason"]))
+                              subtitle=GLib.markup_escape_text(tr("disponível") if it["ok"] else it["reason"]))
             r.add_prefix(Gtk.Image.new_from_icon_name(
                 "emblem-ok-symbolic" if it["ok"] else "action-unavailable-symbolic"))
             self.backends_group.add(r)
@@ -679,8 +725,8 @@ class MainWindow(Adw.ApplicationWindow):
 
     def _on_close(self, _win) -> bool:
         if self._status.get("running"):
-            n = Gio.Notification.new("O TelaExtra continua ligado")
-            n.set_body("Os aparelhos podem continuar conectando. Abra o TelaExtra para desligar.")
+            n = Gio.Notification.new(tr("O TelaExtra continua ligado"))
+            n.set_body(tr("Os aparelhos podem continuar conectando. Abra o TelaExtra para desligar."))
             self.get_application().send_notification("segundo-plano", n)
         return False
 
@@ -694,12 +740,13 @@ class MainWindow(Adw.ApplicationWindow):
             self._append_log(args[0], args[1])
 
     def _ask_approval(self, req: str, info: dict) -> None:
-        d = Adw.AlertDialog.new("Permitir este dispositivo?",
-                                f"{info.get('device_name')} ({info.get('os')}, "
-                                f"{info.get('peer', '').split(':')[0]}) quer usar este computador como tela.")
-        d.add_response("deny", "Recusar")
-        d.add_response("allow", "Permitir uma vez")
-        d.add_response("always", "Sempre permitir")
+        d = Adw.AlertDialog.new(tr("Permitir este dispositivo?"),
+                                tr("{nome} ({sistema}, {endereco}) quer usar este computador como tela.",
+                                   nome=info.get("device_name"), sistema=info.get("os"),
+                                   endereco=info.get("peer", "").split(":")[0]))
+        d.add_response("deny", tr("Recusar"))
+        d.add_response("allow", tr("Permitir uma vez"))
+        d.add_response("always", tr("Sempre permitir"))
         d.set_response_appearance("deny", Adw.ResponseAppearance.DESTRUCTIVE)
         d.set_response_appearance("always", Adw.ResponseAppearance.SUGGESTED)
         d.set_default_response("always")
@@ -772,7 +819,7 @@ class MainWindow(Adw.ApplicationWindow):
         installed = Path("/usr/libexec/telaextra/install-codecs")
         source = Path(__file__).resolve().parents[3] / "helper" / "install-codecs"
         helper = installed if installed.exists() else source
-        self.codec_banner.set_button_label("Instalando…")
+        self.codec_banner.set_button_label(tr("Instalando…"))
         self.codec_banner.set_sensitive(False)
         try:
             proc = Gio.Subprocess.new(["pkexec", str(helper)],
@@ -788,32 +835,32 @@ class MainWindow(Adw.ApplicationWindow):
                 self._codecs_done(False, e.message)
                 return
             if p.get_exit_status() == 126:
-                self._codecs_done(False, "instalação cancelada")
+                self._codecs_done(False, tr("instalação cancelada"))
                 return
             try:
                 data = json.loads((out or "").strip().splitlines()[-1])
             except (ValueError, IndexError):
-                data = {"ok": False, "error": (out or "falha desconhecida").strip()[-200:]}
+                data = {"ok": False, "error": (out or tr("falha desconhecida")).strip()[-200:]}
             self._codecs_done(bool(data.get("ok")), data.get("error", ""))
         proc.communicate_utf8_async(None, None, finished)
 
     def _codecs_done(self, ok: bool, err: str) -> None:
-        self.codec_banner.set_button_label("Instalar codecs")
+        self.codec_banner.set_button_label(tr("Instalar codecs"))
         self.codec_banner.set_sensitive(True)
         if not ok:
-            self._toast(f"Não foi possível instalar os codecs: {err}")
+            self._toast(tr("Não foi possível instalar os codecs: {erro}", erro=tr(err)))
             return
         self.svc.call_async("RefreshCodecs", None, (), lambda *_: (
-            self._toast("Codecs instalados: as próximas conexões usam H.264"), self.refresh_status()))
+            self._toast(tr("Codecs instalados: as próximas conexões usam H.264")), self.refresh_status()))
 
     def _on_firewall(self, _btn) -> None:
-        self._toast("Liberando a porta no firewall…")
+        self._toast(tr("Liberando a porta no firewall…"))
         self.svc.call_async("OpenFirewall", None, (), lambda r, err: self._toast(err or (r[0] if r else "")),
                             timeout=120000)
 
     def _copy(self, text: str) -> None:
         self.get_clipboard().set(text)
-        self._toast(f"{text} copiado")
+        self._toast(tr("{texto} copiado", texto=text))
 
     def _toast(self, msg: str) -> None:
         if msg:
@@ -856,13 +903,17 @@ class TelaExtraApp(Adw.Application):
             try:
                 self.svc.connect()
             except Exception as e:  # noqa: BLE001
-                d = Adw.AlertDialog.new("Não foi possível iniciar o serviço", str(e))
-                d.add_response("ok", "Fechar")
+                d = Adw.AlertDialog.new(tr("Não foi possível iniciar o serviço"), str(e))
+                d.add_response("ok", tr("Fechar"))
                 w = Adw.ApplicationWindow(application=self)
                 d.connect("response", lambda *_: self.quit())
                 w.present()
                 d.present(w)
                 return
+            try:
+                set_language(self.svc.config().get("language", "auto"))
+            except GLib.Error:
+                pass
             self.win = MainWindow(self)
             import os
             if not os.environ.get("TELAEXTRA_SCREENSHOT"):
@@ -878,6 +929,7 @@ class TelaExtraApp(Adw.Application):
 
 
 def main() -> int:
+    set_language()
     return TelaExtraApp().run(sys.argv)
 
 

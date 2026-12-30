@@ -1,5 +1,7 @@
 # TelaExtra — manual do usuário
 
+**Português** · [English](MANUAL.en.md) · [Español](MANUAL.es.md) · [简体中文](MANUAL.zh-CN.md)
+
 O **TelaExtra** transforma um celular ou tablet em uma **tela adicional** do seu
 computador Linux, como o spacedesk faz no Windows. Ele funciona com os
 **aplicativos oficiais do spacedesk** para Android e iPhone/iPad (você não precisa
@@ -70,6 +72,11 @@ ativa, o aparelho não mostra os arquivos no computador; desligue-a para copiar 
 
 No navegador do aparelho, abra `http://ENDEREÇO-DO-PC:28252` (o endereço aparece na
 aba Início) e toque em **Conectar**.
+
+### Idioma
+
+O TelaExtra segue o idioma do sistema (português, inglês, espanhol ou chinês simplificado). Para
+escolher outro, vá em **Opções → Idioma**. A troca é imediata.
 
 ## 4. Tela adicional ou espelho
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from ..i18n import tr
 from .base import Backend, DisplayError
 from .mirror_x11 import MirrorX11Backend
 
@@ -41,9 +42,9 @@ def select(mode: str = "auto", monitor: str = "", position: str = "right") -> Ba
             if b.name == mode:
                 ok, why = b.probe()
                 if not ok:
-                    raise DisplayError(f"backend {b.name} indisponível: {why}")
+                    raise DisplayError(tr("backend {nome} indisponível: {motivo}", nome=b.name, motivo=why))
                 return b
-        raise DisplayError(f"backend desconhecido: {mode}")
+        raise DisplayError(tr("backend desconhecido: {nome}", nome=mode))
     reasons = []
     # "estender" também cai no espelho: sem tela adicional possível (ex.: monitor
     # físico na mesma placa no X11), o aparelho ao menos mostra a imagem.
@@ -55,7 +56,7 @@ def select(mode: str = "auto", monitor: str = "", position: str = "right") -> Ba
             if ok:
                 return b
             reasons.append(f"{b.name}: {why}")
-    raise DisplayError("nenhum backend de tela disponível (" + "; ".join(reasons) + ")")
+    raise DisplayError(tr("nenhum backend de tela disponível ({motivos})", motivos="; ".join(reasons)))
 
 
 def factory(mode: str = "auto", monitor: str = "", position: str = "right"):

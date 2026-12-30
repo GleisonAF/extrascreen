@@ -5,6 +5,8 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass, field
 
+from ..i18n import tr
+
 
 class DisplayError(Exception):
     """Falha ao criar ou controlar a tela; a mensagem é mostrada ao usuário."""
@@ -54,10 +56,10 @@ class Backend:
     description = ""
 
     def probe(self) -> tuple[bool, str]:
-        return False, "não implementado"
+        return False, tr("não implementado")
 
     async def create(self, width: int, height: int, label: str, fps: int) -> Display:
-        raise DisplayError("não implementado")
+        raise DisplayError(tr("não implementado"))
 
     async def release(self, display: Display) -> None:
         return None

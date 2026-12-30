@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 
+from ..i18n import N_, tr
 from .base import Backend, Display, DisplayError, session_type
 from .xrandr import list_monitors
 
@@ -11,22 +12,22 @@ from .xrandr import list_monitors
 class MirrorX11Backend(Backend):
     name = "mirror-x11"
     kind = "mirror"
-    description = "Espelhar um monitor (X11)"
+    description = N_("Espelhar um monitor (X11)")
 
     def __init__(self, monitor: str = ""):
         self.monitor = monitor
 
     def probe(self) -> tuple[bool, str]:
         if session_type() != "x11" or not os.environ.get("DISPLAY"):
-            return False, "requer uma sessão X11"
+            return False, tr("requer uma sessão X11")
         if not list_monitors():
-            return False, "xrandr não listou monitores"
+            return False, tr("xrandr não listou monitores")
         return True, "ok"
 
     def pick_monitor(self):
         mons = list_monitors()
         if not mons:
-            raise DisplayError("nenhum monitor encontrado pelo xrandr")
+            raise DisplayError(tr("nenhum monitor encontrado pelo xrandr"))
         for m in mons:
             if self.monitor and m.name == self.monitor:
                 return m

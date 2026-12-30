@@ -16,6 +16,7 @@ import re
 import time
 from pathlib import Path
 
+from ..i18n import N_, tr
 from . import helper
 from .base import Backend, Display, DisplayError, session_type
 from .xrandr import cvt_modeline, list_monitors, list_outputs, xrandr
@@ -72,10 +73,10 @@ def physical_external() -> list[str]:
     return found
 
 
-PHYSICAL_MSG = ("há um monitor físico ({mon}) ligado na mesma placa de vídeo; criar mais uma "
+PHYSICAL_MSG = (N_("há um monitor físico ({mon}) ligado na mesma placa de vídeo; criar mais uma "
                 "tela nela pode deixar esse monitor sem sinal. Para estender, ligue o monitor "
                 "na porta HDMI do notebook (placa NVIDIA) ou use a sessão Wayland; enquanto "
-                "isso, o aparelho espelha a tela")
+                "isso, o aparelho espelha a tela"))
 
 
 def free_crtcs() -> int | None:
@@ -147,23 +148,23 @@ def free_connectors() -> list[tuple[str, str]]:
 class X11ForcedConnectorBackend(Backend):
     name = "x11-extend"
     kind = "extend"
-    description = "Tela estendida (X11, conector de vídeo livre)"
+    description = N_("Tela estendida (X11, conector de vídeo livre)")
 
     def __init__(self, position: str = "right"):
         self.position = position
 
     def probe(self) -> tuple[bool, str]:
         if session_type() != "x11" or not os.environ.get("DISPLAY"):
-            return False, "requer uma sessão X11"
+            return False, tr("requer uma sessão X11")
         if not free_connectors():
-            return False, "nenhum conector de vídeo livre na GPU principal"
+            return False, tr("nenhum conector de vídeo livre na GPU principal")
         phys = physical_external()
         if phys:
-            return False, PHYSICAL_MSG.format(mon=", ".join(phys))
+            return False, tr(PHYSICAL_MSG, mon=", ".join(phys))
         free = free_crtcs()
         if free is not None and free <= 0:
-            return False, ("todas as saídas da placa de vídeo já estão em uso por monitores; "
-                           "desligue um monitor ou use o modo Espelhar")
+            return False, (tr("todas as saídas da placa de vídeo já estão em uso por monitores; "
+                           "desligue um monitor ou use o modo Espelhar"))
         return helper.available()
 
     def _reference_monitor(self):
@@ -181,14 +182,14 @@ class X11ForcedConnectorBackend(Backend):
         used = {d for d in _active}
         candidates = [c for c in free_connectors() if c[1] not in used]
         if not candidates:
-            raise DisplayError("não há conector de vídeo livre para criar outra tela")
+            raise DisplayError(tr("não há conector de vídeo livre para criar outra tela"))
         phys = physical_external()
         if phys:
-            raise DisplayError(PHYSICAL_MSG.format(mon=", ".join(phys)))
+            raise DisplayError(tr(PHYSICAL_MSG, mon=", ".join(phys)))
         free = free_crtcs()
         if free is not None and free <= 0:
-            raise DisplayError("todas as saídas da placa de vídeo já estão em uso por monitores "
-                               "(a Intel tem 3); desligue um monitor ou use o modo Espelhar")
+            raise DisplayError(tr("todas as saídas da placa de vídeo já estão em uso por monitores "
+                               "(a Intel tem 3); desligue um monitor ou use o modo Espelhar"))
         sysfs, out = candidates[0]
         # posições atuais dos monitores: o GNOME rearranja tudo quando a saída nova
         # aparece, então elas são restauradas depois e a tela nova vai para a ponta
@@ -200,7 +201,7 @@ class X11ForcedConnectorBackend(Backend):
         try:
             helper.run("on", sysfs)
         except helper.HelperError as e:
-            raise DisplayError(f"não foi possível ativar {sysfs}: {e}") from e
+            raise DisplayError(tr("não foi possível ativar {saida}: {erro}", saida=sysfs, erro=e)) from e
         self._wait_connected(out)
         mode = self._apply_mode(out, width, height)
         geom = None
@@ -208,17 +209,17 @@ class X11ForcedConnectorBackend(Backend):
             r = xrandr(*self._layout_args(out, mode, layout, width, height))
             if r.returncode != 0:
                 self._cleanup(sysfs, out, mode, layout)
-                raise DisplayError(f"xrandr recusou o modo {mode}: {r.stderr.strip()}")
+                raise DisplayError(tr("xrandr recusou o modo {modo}: {erro}", modo=mode, erro=r.stderr.strip()))
             time.sleep(0.6)  # dá tempo ao GNOME de processar a mudança
             geom = self._wait_geometry(out)
             if geom and self._layout_ok(out, layout, geom):
                 break
         if not geom:
             self._cleanup(sysfs, out, mode, layout)
-            raise DisplayError(f"a saída {out} não ficou ativa")
+            raise DisplayError(tr("a saída {saida} não ficou ativa", saida=out))
         x, y, w, h = geom
         _active[out] = sysfs
-        _save_state(out, {"sysfs": sysfs, "mode": mode, "layout": layout})
+        _save_state(out, {"sysfs": sysfs, "mode": mode, "layout": layout, "pid": os.getpid()})
         log.info("tela estendida %s criada em %dx%d+%d+%d (conector %s, modo %s)",
                  out, w, h, x, y, sysfs, mode)
         source = (f"ximagesrc display-name={os.environ.get('DISPLAY', ':0')} "
@@ -273,7 +274,7 @@ class X11ForcedConnectorBackend(Backend):
                 if o.name == out and o.connected:
                     return
             time.sleep(0.1)
-        raise DisplayError(f"o X não detectou a saída {out} após ativá-la")
+        raise DisplayError(tr("o X não detectou a saída {saida} após ativá-la", saida=out))
 
     def _prepare_mode(self, out: str, width: int, height: int) -> str | None:
         try:
@@ -302,7 +303,8 @@ class X11ForcedConnectorBackend(Backend):
                 xrandr("--delmode", out, name)
             else:
                 last_err = r.stderr.strip()
-        raise DisplayError(f"nenhum modo {width}x{height} aceito em {out}: {last_err}")
+        raise DisplayError(tr("nenhum modo {largura}x{altura} aceito em {saida}: {erro}",
+                              largura=width, altura=height, saida=out, erro=last_err))
 
     def _wait_geometry(self, out: str):
         import time
@@ -374,9 +376,9 @@ class X11ForcedConnectorBackend(Backend):
         if ours is None:
             problem = "desligada"
         elif (ours.width, ours.height) != (want_w, want_h):
-            problem = f"modo trocado para {ours.width}x{ours.height}"
+            problem = tr("modo trocado para {modo}", modo=f"{ours.width}x{ours.height}")
         elif any(_overlap(ours, m) for m in others):
-            problem = "sobreposta a outro monitor"
+            problem = tr("sobreposta a outro monitor")
         if problem is None:
             display.extra.pop("problem", None)
             return None
@@ -509,6 +511,17 @@ def _save_state(out: str, entry: dict | None) -> None:
         log.warning("não foi possível gravar %s: %s", f, e)
 
 
+def _owner_alive(entry: dict) -> bool:
+    """A tela pertence a outro TelaExtra que ainda está em execução?"""
+    pid = entry.get("pid")
+    if not isinstance(pid, int) or pid == os.getpid():
+        return False
+    try:
+        return b"telaextra" in Path(f"/proc/{pid}/cmdline").read_bytes()
+    except OSError:
+        return False
+
+
 def cleanup_stale() -> list[str]:
     """Remove telas criadas por uma execução anterior que terminou sem limpar
     (queda, desligamento forçado). Restaura a posição dos monitores do usuário."""
@@ -521,6 +534,9 @@ def cleanup_stale() -> list[str]:
     cleaned = []
     for out, entry in list(data.items()):
         if out in _active:
+            continue
+        if _owner_alive(entry):
+            log.info("tela %s em uso por outro TelaExtra; mantida", out)
             continue
         sysfs = entry.get("sysfs", "")
         try:

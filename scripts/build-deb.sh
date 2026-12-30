@@ -41,7 +41,7 @@ install -m 644 "$ROOT/data/telaextra.service" "$STAGE/usr/lib/systemd/user/"
 install -m 644 "$ROOT/data/br.telaextra.Server1.service" "$STAGE/usr/share/dbus-1/services/"
 install -m 644 "$ROOT/data/70-telaextra-usb.rules" "$STAGE/usr/lib/udev/rules.d/"
 install -m 644 "$ROOT/data/br.telaextra.helper.policy" "$STAGE/usr/share/polkit-1/actions/"
-for f in MANUAL.pt-BR.md RELATORIO-COMPATIBILIDADE.md RELATORIO-DESEMPENHO.md PROTOCOLO.md; do
+for f in MANUAL.pt-BR.md MANUAL.en.md MANUAL.es.md MANUAL.zh-CN.md RELATORIO-COMPATIBILIDADE.md RELATORIO-DESEMPENHO.md PROTOCOLO.md; do
     [ -f "$ROOT/docs/$f" ] && install -m 644 "$ROOT/docs/$f" "$STAGE/usr/share/doc/telaextra/"
 done
 install -m 644 "$ROOT/packaging/deb/copyright" "$STAGE/usr/share/doc/telaextra/copyright"

@@ -1,36 +1,36 @@
-name: Relatar um problema
-description: Algo não funciona como deveria
+name: Relatar um problema / Report a bug
+description: Algo não funciona como deveria / Something is not working
 labels: [bug]
 body:
   - type: textarea
     id: descricao
     attributes:
-      label: O que aconteceu?
-      description: Conte o que você fez, o que esperava e o que apareceu.
+      label: O que aconteceu? / What happened?
+      description: O que você fez, o que esperava e o que apareceu. / What you did, what you expected and what you saw.
     validations: {required: true}
   - type: input
     id: versao
-    attributes: {label: Versão do TelaExtra, placeholder: "0.1.15"}
+    attributes: {label: "Versão do TelaExtra / TelaExtra version", placeholder: "0.2.0"}
     validations: {required: true}
   - type: input
     id: sistema
-    attributes: {label: Sistema e placa de vídeo, placeholder: "Ubuntu 24.04, Intel UHD 630"}
+    attributes: {label: "Sistema e placa de vídeo / System and graphics card", placeholder: "Ubuntu 24.04, Intel UHD 630"}
     validations: {required: true}
   - type: dropdown
     id: sessao
-    attributes: {label: Sessão, options: [Wayland, X11, Não sei]}
+    attributes: {label: "Sessão / Session", options: [Wayland, X11, "Não sei / Not sure"]}
     validations: {required: true}
   - type: input
     id: aparelho
-    attributes: {label: Aparelho e versão do app spacedesk, placeholder: "Galaxy Tab A9+, Android 16, app 2.1.38"}
+    attributes: {label: "Aparelho e versão do app / Device and spacedesk app version", placeholder: "Galaxy Tab A9+, Android 16, app 2.1.38"}
     validations: {required: true}
   - type: dropdown
     id: conexao
-    attributes: {label: Conexão, options: [Wi-Fi, Cabo USB, Navegador]}
+    attributes: {label: "Conexão / Connection", options: [Wi-Fi, "Cabo USB / USB cable", "Navegador / Browser"]}
     validations: {required: true}
   - type: textarea
     id: log
     attributes:
       label: Log
-      description: "Saída de `journalctl --user -u telaextra -n 100`. Remova nomes e endereços que não queira publicar."
+      description: "Saída de `journalctl --user -u telaextra -n 100`. Remova nomes e endereços que não queira publicar. / Remove names and addresses you do not want to publish."
       render: text

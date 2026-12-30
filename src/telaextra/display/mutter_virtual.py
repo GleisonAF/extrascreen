@@ -22,6 +22,7 @@ gi.require_version("Gio", "2.0")
 from gi.repository import Gio, GLib  # noqa: E402
 
 from .. import glib_loop  # noqa: E402
+from ..i18n import N_, tr  # noqa: E402
 from .base import Backend, Display, DisplayError, session_type  # noqa: E402
 
 log = logging.getLogger(__name__)
@@ -85,7 +86,7 @@ class MutterSession:
         _call(self.bus, RD_BUS, self.rd_path, "org.gnome.Mutter.RemoteDesktop.Session", "Start")
         if not self._node_event.wait(timeout):
             self.stop()
-            raise DisplayError("o GNOME não entregou o stream do monitor virtual")
+            raise DisplayError(tr("o GNOME não entregou o stream do monitor virtual"))
         return self.node_id
 
     def _rd_prop(self, name: str):
@@ -157,20 +158,20 @@ class MutterSession:
 class MutterVirtualBackend(Backend):
     name = "mutter-virtual"
     kind = "extend"
-    description = "Monitor virtual do GNOME (Wayland)"
+    description = N_("Monitor virtual do GNOME (Wayland)")
 
     def probe(self) -> tuple[bool, str]:
         if session_type() != "wayland":
-            return False, "requer sessão Wayland do GNOME"
+            return False, tr("requer sessão Wayland do GNOME")
         if "GNOME" not in os.environ.get("XDG_CURRENT_DESKTOP", "").upper():
-            return False, "requer o GNOME (Mutter)"
+            return False, tr("requer o GNOME (Mutter)")
         try:
             v = _call(_bus(), SC_BUS, SC_PATH, "org.freedesktop.DBus.Properties", "Get",
                       GLib.Variant("(ss)", ("org.gnome.Mutter.ScreenCast", "Version")), "(v)")
             if v.unpack()[0] < 2:
-                return False, "versão da API ScreenCast do Mutter muito antiga"
+                return False, tr("versão da API ScreenCast do Mutter muito antiga")
         except GLib.Error as e:
-            return False, f"API ScreenCast do Mutter indisponível: {e.message}"
+            return False, tr("API ScreenCast do Mutter indisponível: {erro}", erro=e.message)
         return True, "ok"
 
     async def create(self, width: int, height: int, label: str, fps: int) -> Display:
@@ -220,7 +221,7 @@ def mutter_monitors() -> list[dict]:
 class MutterMirrorBackend(Backend):
     name = "mutter-mirror"
     kind = "mirror"
-    description = "Espelhar um monitor (GNOME Wayland)"
+    description = N_("Espelhar um monitor (GNOME Wayland)")
 
     def __init__(self, monitor: str = ""):
         self.monitor = monitor
@@ -232,7 +233,7 @@ class MutterMirrorBackend(Backend):
     async def create(self, width: int, height: int, label: str, fps: int) -> Display:
         mons = await asyncio.to_thread(mutter_monitors)
         if not mons:
-            raise DisplayError("o GNOME não informou nenhum monitor")
+            raise DisplayError(tr("o GNOME não informou nenhum monitor"))
         mon = next((m for m in mons if m["name"] == self.monitor), None) \
             or next((m for m in mons if m["primary"]), mons[0])
         sess = MutterSession()

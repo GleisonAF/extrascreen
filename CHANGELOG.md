@@ -3,6 +3,17 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 As versões anteriores à 0.1.15 não foram publicadas; o resumo delas fica aqui como registro.
 
+## [0.2.0] - 2026-12-30
+
+### Adicionado
+- Interface em inglês, espanhol e chinês simplificado, além do português. O idioma segue o do
+  sistema e pode ser trocado em Opções, sem reiniciar.
+- Página web, atalho do menu, avisos e pedidos de senha nos quatro idiomas.
+- README e manual em inglês, espanhol e chinês simplificado.
+
+### Corrigido
+- Abrir um segundo TelaExtra não remove mais a tela estendida de um que está em uso (X11).
+
 ## [0.1.15] - 2026-12-30
 
 Primeira versão pública.
@@ -63,4 +74,5 @@ Primeira versão pública.
 
 - Primeira versão: servidor compatível com os apps spacedesk, interface GTK 4 e pacote `.deb`.
 
+[0.2.0]: https://github.com/GleisonAF/telaextra/releases/tag/v0.2.0
 [0.1.15]: https://github.com/GleisonAF/telaextra/releases/tag/v0.1.15

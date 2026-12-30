@@ -7,6 +7,8 @@ import os
 from dataclasses import asdict, dataclass, field, fields
 from pathlib import Path
 
+from .i18n import LANGUAGES
+
 
 def config_dir() -> Path:
     base = os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config")
@@ -37,13 +39,15 @@ class Config:
     touch_mode: str = "mouse"          # mouse (cursor visível) | touch (toque nativo, Wayland)
     reconnect_grace_s: int = 30
     start_on_login: bool = False
+    language: str = "auto"             # auto (sistema) | pt_BR | en | es | zh_CN
 
     LIMITS = {"fps": (5, 120), "quality": (1, 100), "bitrate_kbps": (500, 100000),
               "port": (1024, 65535), "reconnect_grace_s": (0, 600)}
     CHOICES = {"mode": ("auto", "extend", "mirror"), "position": ("right", "left", "above", "below"),
                "encoder": ("auto", "vaapi", "x264"), "approval": ("ask", "auto", "allowlist"),
                "codec": ("auto", "h264", "mjpeg"), "touch_mode": ("mouse", "touch"),
-               "resolution": ("auto", "720p", "1080p", "1440p", "2160p")}
+               "resolution": ("auto", "720p", "1080p", "1440p", "2160p"),
+               "language": ("auto", *LANGUAGES)}
 
     def validate(self) -> "Config":
         for k, (lo, hi) in self.LIMITS.items():

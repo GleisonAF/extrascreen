@@ -37,6 +37,7 @@ contém nem depende de componentes do spacedesk.
 | `input/` | Converte toque/caneta/mouse/teclado: XTest (ctypes) no X11, RemoteDesktop do Mutter no Wayland. |
 | `service.py` | Processo em segundo plano com API D‑Bus (`Start`, `Stop`, `GetStatus`, `SetConfig`, aprovação…), notificações de aprovação, log. |
 | `gui/` | Interface GTK4/libadwaita (Início, Opções, Ajuda). |
+| `i18n.py`, `locale/` | Idiomas. O texto em português é a chave; cada outro idioma tem um JSON em `locale/`. `scripts/check-translations.py` acusa o que falta. A página web tem a própria tabela em `web/index.html`. |
 | `config.py` | `~/.config/telaextra/config.json`, com validação. |
 
 ## Escolhas e justificativas

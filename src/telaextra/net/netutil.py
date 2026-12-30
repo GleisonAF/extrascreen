@@ -8,6 +8,8 @@ import os
 import socket
 import subprocess
 
+from ..i18n import tr
+
 
 def is_allowed_peer(ip: str, allow_public: bool = False) -> bool:
     """Aceita só loopback, link-local e redes privadas (RFC 1918 / ULA) por padrão."""
@@ -83,10 +85,10 @@ def describe_interface(name: str, address: str) -> str:
         return "Wi-Fi"
     if kind == "usb":
         if address.startswith("172.20.10."):
-            return "Cabo USB (Acesso Pessoal do iPhone)"
-        return "Cabo USB (ancoragem do celular)"
+            return tr("Cabo USB (Acesso Pessoal do iPhone)")
+        return tr("Cabo USB (ancoragem do celular)")
     if kind == "ethernet":
-        return "Cabo de rede"
+        return tr("Cabo de rede")
     return name
 
 

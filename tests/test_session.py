@@ -359,3 +359,25 @@ def test_mutter_touch_argument_order():
     assert calls[0] == ("NotifyTouchDown", "(sudd)", (s.stream_path, 2, 10.0, 20.0))
     assert calls[1] == ("NotifyTouchMotion", "(sudd)", (s.stream_path, 2, 11.0, 21.0))
     assert calls[2] == ("NotifyTouchUp", "(u)", (2,))
+
+
+def test_second_instance_keeps_screen_of_running_one(monkeypatch, tmp_path):
+    """Abrir outro TelaExtra não pode remover a tela de um que ainda está em uso."""
+    import json
+    import subprocess
+    import sys
+    from telaextra.display import x11_forced as x
+    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path))
+    cleaned = []
+    monkeypatch.setattr(x.X11ForcedConnectorBackend, "_cleanup",
+                        lambda _s, _sysfs, out, *_a: cleaned.append(out))
+    other = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)", "telaextra"])
+    try:
+        x._save_state("HDMI-9", {"sysfs": "card9-HDMI-A-9", "mode": "m", "layout": [], "pid": other.pid})
+        assert x.cleanup_stale() == [] and cleaned == []
+        assert "HDMI-9" in json.loads(x._state_file().read_text())
+    finally:
+        other.kill()
+        other.wait()
+    assert x.cleanup_stale() == ["HDMI-9"] and cleaned == ["HDMI-9"]
+    assert not x._state_file().exists()

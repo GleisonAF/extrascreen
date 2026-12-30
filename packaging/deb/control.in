@@ -8,7 +8,11 @@ Depends: python3 (>= 3.10), python3-gi, gir1.2-glib-2.0, gir1.2-gtk-4.0, gir1.2-
 Recommends: gstreamer1.0-plugins-ugly, gstreamer1.0-vaapi, ufw
 Installed-Size: @SIZE@
 Homepage: https://github.com/GleisonAF/telaextra
-Description: use um celular ou tablet como monitor adicional (compatível com spacedesk)
+Description: use a phone or tablet as an additional monitor (spacedesk compatible)
+ Remote display server for Linux that works with the official spacedesk apps for
+ Android and iOS/iPadOS, over Wi-Fi or USB cable. Interface in English, Spanish,
+ Simplified Chinese and Portuguese.
+ .
  Servidor de monitor remoto para Linux que conversa com os aplicativos
  oficiais do spacedesk para Android e iOS/iPadOS. Cria uma tela adicional
  (monitor virtual do GNOME no Wayland, ou saída de vídeo livre no X11) ou

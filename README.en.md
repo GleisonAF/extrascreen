@@ -1,36 +1,101 @@
+<div align="center">
+
+<img src="data/icons/br.telaextra.TelaExtra.svg" width="112" alt="TelaExtra icon">
+
 # TelaExtra
 
-**Use a phone or tablet as a second screen for your Linux computer.** ([Português](README.md))
+**Use a phone or tablet as a second screen for your Linux computer.**
 
-TelaExtra is an independent Linux server that works with the **official spacedesk apps** for
-Android and iPhone/iPad. The interface and the full documentation are in Brazilian Portuguese.
+[![Tests](https://github.com/GleisonAF/telaextra/actions/workflows/ci.yml/badge.svg)](https://github.com/GleisonAF/telaextra/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/GleisonAF/telaextra?label=release)](https://github.com/GleisonAF/telaextra/releases/latest)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+[Português](README.md) · **English** · [Español](README.es.md) · [简体中文](README.zh-CN.md)
+
+</div>
+
+spacedesk turns a device into a monitor, but its server is made for Windows. TelaExtra is an
+independent server for Linux that works with the **official spacedesk apps** for Android and
+iPhone/iPad.
+
+<div align="center">
+<img src="docs/imagens/inicio-en.png" width="48%" alt="Home tab, with the server on and a tablet connected over the USB cable">
+<img src="docs/imagens/opcoes-en.png" width="48%" alt="Options tab, with the language setting and the image profiles">
+<br><sub>Real interface, with sample data.</sub>
+</div>
 
 ## Features
 
-- Extend or mirror the desktop, on GNOME Wayland or X11.
-- Wi-Fi or USB cable. Android connects over the cable with no network (Android Open
-  Accessory); iPhone uses Personal Hotspot.
-- Touch works as a mouse: click, drag, right click and two-finger scrolling.
-- H.264 (VA-API or x264) or JPEG video.
-- Every new device must be approved; only local networks are accepted.
+- **Extend or mirror** the desktop.
+- **Wi-Fi or USB cable.** Android connects over the cable with no network; iPhone uses Personal
+  Hotspot.
+- **Touch as a mouse**: click, drag, right click and two-finger scrolling.
+- **H.264 video**, by hardware (VA-API) or software (x264), or JPEG.
+- **Approval of each new device**, with access restricted to local networks.
+- **Interface in English, Spanish, Simplified Chinese and Portuguese.** It follows the system
+  language and can be changed in Options.
 
-## Install
+## Installation
 
-Requires Ubuntu 24.04 (or a derivative) with GNOME. Download the `.deb` from the
-[latest release](https://github.com/GleisonAF/telaextra/releases/latest), then run:
+Requires **Ubuntu 24.04** (or a derivative) with **GNOME**, on Wayland or X11.
+
+1. Download the `.deb` file from the [latest release](https://github.com/GleisonAF/telaextra/releases/latest).
+2. Double-click it and choose **Install**, or use the terminal in the folder of the file:
+
+   ```bash
+   sudo apt install ./telaextra_*_all.deb
+   ```
+
+3. Install the **spacedesk** app on the device, from Google Play or the App Store.
+
+## How to use
+
+**Over Wi-Fi:** open TelaExtra, open spacedesk on the device and tap the name of the computer.
+
+**Android over the USB cable:** with TelaExtra open and the device unlocked, plug in the cable.
+Android asks whether to open spacedesk; accept. The app has no button for this.
+
+**iPhone over the cable:** turn on Personal Hotspot, plug in the cable and tap the name of the
+computer.
+
+The first time, approve the device on the computer. The [manual](docs/MANUAL.en.md) covers the
+options and troubleshooting.
+
+> [!NOTE]
+> While **Connect Android over USB cable** is on, Android does not show its files on the
+> computer. Turn it off to copy files.
+
+## Compatibility
+
+| Scenario | Status |
+|---|---|
+| Android over Wi-Fi and USB cable | Tested on a Galaxy Tab A9+, with JPEG video |
+| iPhone over Wi-Fi and cable | Tested, with H.264 and JPEG |
+| Additional screen on Wayland (GNOME) | Tested |
+| Additional screen on X11 | Tested; needs a free video output on the graphics card |
+| Browser, without the app | Experimental |
+| Other distributions and desktop environments | Not tested |
+
+**Limitations:** there is no audio, and video is **not encrypted**, so avoid public networks.
+
+## Development
 
 ```bash
-sudo apt install ./telaextra_*_all.deb
+git clone https://github.com/GleisonAF/telaextra.git
+cd telaextra
+sudo scripts/install-deps.sh   # dependencies
+scripts/run-dev.sh             # open the interface without installing
+scripts/test.sh                # tests
+scripts/build-deb.sh           # build the package in dist/
 ```
 
-Open TelaExtra, open the spacedesk app on the device and tap your computer's name. For Android
-over USB, unlock the device, plug in the cable and accept the prompt to open spacedesk.
+The code comments and the technical documents
+([architecture](docs/ARQUITETURA.md), [protocol](docs/PROTOCOLO.md),
+[compatibility](docs/RELATORIO-COMPATIBILIDADE.md), [performance](docs/RELATORIO-DESEMPENHO.md),
+[tests](docs/TESTES.md)) are in Portuguese. Issues and pull requests in English are welcome.
 
-## Status
-
-Tested with a Galaxy Tab A9+ (JPEG video) and an iPhone (H.264 and JPEG) on Ubuntu 24.04. There
-is no audio, and video is **not encrypted**, so avoid public networks. On X11, extending needs
-a free video output. Issues in English are welcome.
+The translations have not been reviewed by native speakers yet. Corrections are welcome in
+[`src/telaextra/locale/`](src/telaextra/locale/).
 
 ## Disclaimer
 
@@ -38,5 +103,7 @@ A personal, independent project, not affiliated with datronicsoft or any other c
 institution. "spacedesk" is a trademark of datronicsoft, mentioned only to describe
 compatibility. The protocol was studied for interoperability, and this repository contains no
 spacedesk code, binaries or assets.
+
+## License
 
 [MIT](LICENSE) © 2026 [GleisonAF](https://github.com/GleisonAF)

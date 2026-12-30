@@ -37,6 +37,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Awaitable, Callable
 
+from ..i18n import tr
 from ..protocol import HEADER_SIZE, IDENT_PAYLOAD_SIZE, HeaderType, ProtocolError, parse_header
 
 log = logging.getLogger(__name__)
@@ -593,8 +594,8 @@ class UsbAccessoryHost:
         for port, (t, name) in list(self._asked.items()):
             if now - t > REAPPEAR_S:
                 del self._asked[port]
-                self._problem(port, f"{name} não entrou no modo acessório. Desbloqueie a tela do "
-                                    "aparelho, retire o cabo e ligue de novo.")
+                self._problem(port, tr("{nome} não entrou no modo acessório. Desbloqueie a tela do "
+                                       "aparelho, retire o cabo e ligue de novo.", nome=name))
         for d in devices:
             if d.key in self._handled or d.key in self.links:
                 continue
@@ -605,13 +606,13 @@ class UsbAccessoryHost:
 
     def _open_error(self, d: UsbDevice, e: OSError) -> None:
         if e.errno in (errno.EACCES, errno.EPERM):
-            text = "sem permissão para usar o aparelho. Reinstale o TelaExtra e religue o cabo."
+            text = tr("sem permissão para usar o aparelho. Reinstale o TelaExtra e religue o cabo.")
         elif e.errno == errno.EBUSY:
-            text = "o aparelho está em uso por outro programa (outro TelaExtra aberto?)."
+            text = tr("o aparelho está em uso por outro programa (outro TelaExtra aberto?).")
         elif e.errno in (errno.ENODEV, errno.ENOENT):
             return             # retirado ou trocando de modo
         else:
-            text = f"não foi possível abrir o aparelho: {e.strerror or e}"
+            text = tr("não foi possível abrir o aparelho: {erro}", erro=e.strerror or e)
         self._problem(d.port, text)
 
     def _open_link(self, d: UsbDevice) -> None:
@@ -644,8 +645,8 @@ class UsbAccessoryHost:
         n = self._attempts.get(d.port, 0)
         if n >= MAX_ATTEMPTS:
             self._handled.add(d.key)
-            self._problem(d.port, "o aparelho sai do modo acessório logo depois de entrar. Retire o "
-                                  "cabo, abra o app spacedesk e ligue o cabo de novo.")
+            self._problem(d.port, tr("o aparelho sai do modo acessório logo depois de entrar. Retire o "
+                                     "cabo, abra o app spacedesk e ligue o cabo de novo."))
             return
 
         def ask() -> int:

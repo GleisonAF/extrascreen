@@ -12,6 +12,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from .i18n import N_
+
 
 @dataclass(frozen=True)
 class Profile:
@@ -27,16 +29,16 @@ class Profile:
 
 
 PROFILES: list[Profile] = [
-    Profile("fluidez", "Máxima fluidez", "720p", 60, 60, 2, 5, "baixo",
-            "Resposta mais rápida; texto um pouco menos nítido"),
-    Profile("equilibrado", "Equilibrado (recomendado)", "auto", 60, 75, 4, 4, "médio",
-            "Resolução do aparelho; bom para o dia a dia"),
-    Profile("qualidade", "Máxima qualidade", "auto", 30, 95, 5, 3, "alto",
-            "Texto e imagens mais nítidos; mais rede e um pouco mais de atraso"),
-    Profile("area", "Mais área de trabalho", "1080p", 30, 80, 4, 2, "alto",
-            "Full HD: cabem mais janelas, letras menores; menos fluido em celulares"),
-    Profile("economia", "Economia de rede e bateria", "720p", 30, 50, 2, 3, "baixo",
-            "Para Wi-Fi fraco ou 2,4 GHz"),
+    Profile("fluidez", N_("Máxima fluidez"), "720p", 60, 60, 2, 5, N_("baixo"),
+            N_("Resposta mais rápida; texto um pouco menos nítido")),
+    Profile("equilibrado", N_("Equilibrado (recomendado)"), "auto", 60, 75, 4, 4, N_("médio"),
+            N_("Resolução do aparelho; bom para o dia a dia")),
+    Profile("qualidade", N_("Máxima qualidade"), "auto", 30, 95, 5, 3, N_("alto"),
+            N_("Texto e imagens mais nítidos; mais rede e um pouco mais de atraso")),
+    Profile("area", N_("Mais área de trabalho"), "1080p", 30, 80, 4, 2, N_("alto"),
+            N_("Full HD: cabem mais janelas, letras menores; menos fluido em celulares")),
+    Profile("economia", N_("Economia de rede e bateria"), "720p", 30, 50, 2, 3, N_("baixo"),
+            N_("Para Wi-Fi fraco ou 2,4 GHz")),
 ]
 
 BY_ID = {p.id: p for p in PROFILES}

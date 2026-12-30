@@ -10,6 +10,7 @@ import socket
 import sys
 
 from . import __version__
+from .i18n import set_language, tr
 from .net.discovery import start_discovery
 from .net.netutil import local_ipv4_addresses
 from .net.server import DisplayServer, ServerOptions
@@ -44,16 +45,17 @@ async def run_server(args) -> int:
         from .net.usb import UsbAccessoryHost
         usb = UsbAccessoryHost(name, server.run_usb_session)
         usb.start()
-    print(f"TelaExtra {__version__} — servidor '{name}' na porta {args.port}")
+    print(f"TelaExtra {__version__} — " + tr("servidor '{nome}' na porta {porta}",
+                                             nome=name, porta=args.port))
     for a in local_ipv4_addresses():
         print(f"  {a['kind']:<32} {a['address']}  ({a['interface']})")
-    print("Abra o app spacedesk no celular/tablet; Ctrl+C encerra.")
+    print(tr("Abra o app spacedesk no celular/tablet; Ctrl+C encerra."))
     stop = asyncio.Event()
     loop = asyncio.get_running_loop()
     for sig in (signal.SIGINT, signal.SIGTERM):
         loop.add_signal_handler(sig, stop.set)
     await stop.wait()
-    print("encerrando...")
+    print(tr("encerrando..."))
     transport.close()
     await server.stop()
     if usb:
@@ -62,29 +64,31 @@ async def run_server(args) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    from .config import Config
+    set_language(Config.load().language)
     p = argparse.ArgumentParser(prog="telaextra-server",
-                                description="Servidor de monitor remoto compatível com spacedesk")
-    p.add_argument("--mode", default="auto", help="auto | extend | mirror | <nome do backend>")
-    p.add_argument("--monitor", default="", help="monitor a espelhar (ex.: eDP-1)")
+                                description=tr("Servidor de monitor remoto compatível com spacedesk"))
+    p.add_argument("--mode", default="auto", help="auto | extend | mirror | BACKEND")
+    p.add_argument("--monitor", default="", help=tr("monitor a espelhar (ex.: eDP-1)"))
     p.add_argument("--port", type=int, default=28252)
     p.add_argument("--bind", default="0.0.0.0")
-    p.add_argument("--name", default="", help="nome anunciado na rede")
+    p.add_argument("--name", default="", help=tr("nome anunciado na rede"))
     p.add_argument("--fps", type=int, default=60)
     p.add_argument("--bitrate", type=int, default=8000, help="kbit/s (x264)")
     p.add_argument("--quality", type=int, default=75, help="1..100")
     p.add_argument("--encoder", default="auto", help="auto | vaapi | x264")
     p.add_argument("--codec", default="auto", help="auto | h264 | mjpeg")
-    p.add_argument("--window", type=int, default=0, help="quadros em voo sem confirmação (0 = automático)")
+    p.add_argument("--window", type=int, default=0, help=tr("quadros em voo sem confirmação (0 = automático)"))
     p.add_argument("--resolution", default="auto", help="auto | 720p | 1080p | 1440p | 2160p")
-    p.add_argument("--scale", type=float, default=1.0, help="fator sobre a resolução do cliente")
-    p.add_argument("--allow-public", action="store_true", help="aceitar IPs públicos (não recomendado)")
-    p.add_argument("--no-input", action="store_true", help="ignorar toque/teclado do cliente")
+    p.add_argument("--scale", type=float, default=1.0, help=tr("fator sobre a resolução do cliente"))
+    p.add_argument("--allow-public", action="store_true", help=tr("aceitar IPs públicos (não recomendado)"))
+    p.add_argument("--no-input", action="store_true", help=tr("ignorar toque/teclado do cliente"))
     p.add_argument("--no-usb", action="store_true",
-                   help="não usar o cabo USB com o app Android (modo acessório)")
+                   help=tr("não usar o cabo USB com o app Android (modo acessório)"))
     p.add_argument("--list-backends", action="store_true")
     p.add_argument("--service", action="store_true",
-                   help="modo serviço (API D-Bus br.telaextra.Server1, usado pela interface)")
-    p.add_argument("--self-test", action="store_true", help="verifica dependências e sai")
+                   help=tr("modo serviço (API D-Bus br.telaextra.Server1, usado pela interface)"))
+    p.add_argument("--self-test", action="store_true", help=tr("verifica dependências e sai"))
     p.add_argument("-v", "--verbose", action="store_true")
     args = p.parse_args(argv)
     if args.service:
@@ -98,12 +102,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.list_backends:
         from .display import registry
         for name, ok, why, desc in registry.probe_all():
-            print(f"{'OK ' if ok else '-- '} {name:<16} {desc} — {why}")
+            print(f"{'OK ' if ok else '-- '} {name:<16} {tr(desc)} — {why}")
         return 0
     try:
         return asyncio.run(run_server(args))
     except OSError as e:
-        print(f"erro: {e}", file=sys.stderr)
+        print(tr("erro: {erro}", erro=e), file=sys.stderr)
         return 1
 
 

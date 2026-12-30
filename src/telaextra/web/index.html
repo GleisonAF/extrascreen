@@ -28,8 +28,8 @@
 <body>
 <div id="start"><div class="card">
   <h1>TelaExtra</h1>
-  <p>Use esta tela como monitor do computador.</p>
-  <button id="go">Conectar</button>
+  <p data-t="Use esta tela como monitor do computador.">Use esta tela como monitor do computador.</p>
+  <button id="go" data-t="Conectar">Conectar</button>
   <p id="status"></p>
 </div></div>
 <canvas id="screen"></canvas>
@@ -37,6 +37,31 @@
 <script>
 "use strict";
 const HDR = 128, T = { IDENT: 0, PING: 1, FB: 2, VIS: 3, ACK: 7, DISC: 8, TOUCH: 12 };
+// idioma do navegador; o texto em português é a chave
+const LANG = (() => {
+  for (const l of navigator.languages || [navigator.language || ""]) {
+    const c = l.slice(0, 2).toLowerCase(); if (["pt", "en", "es", "zh"].includes(c)) return c; }
+  return "en"; })();
+const TEXTS = {
+  "Use esta tela como monitor do computador.": { en: "Use this screen as a computer monitor.",
+    es: "Usa esta pantalla como monitor del ordenador.", zh: "将此屏幕用作电脑显示器。" },
+  "Conectar": { en: "Connect", es: "Conectar", zh: "连接" },
+  "navegador": { en: "browser", es: "navegador", zh: "浏览器" },
+  "erro no vídeo: ": { en: "video error: ", es: "error de vídeo: ", zh: "视频错误：" },
+  "o computador encerrou a conexão": { en: "the computer closed the connection",
+    es: "el ordenador cerró la conexión", zh: "电脑已关闭连接" },
+  "conectando…": { en: "connecting…", es: "conectando…", zh: "正在连接…" },
+  "aguardando o computador (aceite o aparelho no aviso que aparece no PC)…": {
+    en: "waiting for the computer (accept the device in the prompt on the PC)…",
+    es: "esperando al ordenador (acepta el dispositivo en el aviso del PC)…",
+    zh: "正在等待电脑（请在电脑的提示中接受此设备）…" },
+  "conexão perdida; tentando de novo em {t} s…": { en: "connection lost; retrying in {t} s…",
+    es: "conexión perdida; nuevo intento en {t} s…", zh: "连接已断开；{t} 秒后重试…" },
+  " qps": { en: " fps", es: " fps", zh: " fps" },
+};
+const tr = (text) => (TEXTS[text] && TEXTS[text][LANG]) || text;
+document.documentElement.lang = { pt: "pt-BR", en: "en", es: "es", zh: "zh-CN" }[LANG];
+document.querySelectorAll("[data-t]").forEach((e) => { e.textContent = tr(e.dataset.t); });
 const $ = (id) => document.getElementById(id);
 const canvas = $("screen"), ctx = canvas.getContext("2d", { alpha: false, desynchronized: true });
 let ws = null, buf = new Uint8Array(0), decoder = null, codecStr = "", useH264 = false;
@@ -53,10 +78,10 @@ function deviceId() {
 }
 function deviceName() {
   const ua = navigator.userAgent;
-  if (/iPad/.test(ua)) return "iPad (navegador)";
-  if (/iPhone/.test(ua)) return "iPhone (navegador)";
-  if (/Android/.test(ua)) return "Android (navegador)";
-  return "Navegador";
+  if (/iPad/.test(ua)) return "iPad (" + tr("navegador") + ")";
+  if (/iPhone/.test(ua)) return "iPhone (" + tr("navegador") + ")";
+  if (/Android/.test(ua)) return "Android (" + tr("navegador") + ")";
+  { const n = tr("navegador"); return n[0].toUpperCase() + n.slice(1); };
 }
 function screenSize() {
   const dpr = Math.min(window.devicePixelRatio || 1, 3);
@@ -109,7 +134,7 @@ function handleH264(d, w, h) {
     const c = "avc1." + [sps[1], sps[2], sps[3]].map((x) => x.toString(16).padStart(2, "0")).join("");
     if (c !== codecStr || !decoder || decoder.state === "closed") {
       if (decoder && decoder.state !== "closed") decoder.close();
-      decoder = new VideoDecoder({ output: drawFrame, error: (e) => { status("erro no vídeo: " + e.message); decoder = null; } });
+      decoder = new VideoDecoder({ output: drawFrame, error: (e) => { status(tr("erro no vídeo: ") + e.message); decoder = null; } });
       decoder.configure({ codec: c, codedWidth: w, codedHeight: h, optimizeForLatency: true });
       codecStr = c;
     }
@@ -128,7 +153,7 @@ async function handleJpeg(d) {
 function tick() {
   frames++; const now = performance.now();
   if (now - lastFps > 1000) { fps = frames * 1000 / (now - lastFps); frames = 0; lastFps = now;
-    $("hud").textContent = fps.toFixed(0) + " qps"; }
+    $("hud").textContent = fps.toFixed(0) + tr(" qps"); }
 }
 function onData(chunk) {
   const n = new Uint8Array(buf.length + chunk.length); n.set(buf); n.set(chunk, buf.length); buf = n;
@@ -145,7 +170,7 @@ function onData(chunk) {
     } else if (type === T.VIS) {
       showScreen(v.getInt32(8, true) === 1);
     } else if (type === T.DISC) {
-      status("o computador encerrou a conexão");
+      status(tr("o computador encerrou a conexão"));
     }
     buf = buf.slice(HDR + len);
   }
@@ -161,14 +186,14 @@ async function connect() {
     try { const r = await VideoDecoder.isConfigSupported({ codec: "avc1.42e01f", codedWidth: 1280, codedHeight: 720 });
       useH264 = !!r.supported; } catch (e) { useH264 = false; }
   }
-  status("conectando…");
+  status(tr("conectando…"));
   ws = new WebSocket((location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws");
   ws.binaryType = "arraybuffer";
   ws.onopen = () => { retry = 0; buf = new Uint8Array(0); sendIdent();
-    status("aguardando o computador (aceite o aparelho no aviso que aparece no PC)…"); };
+    status(tr("aguardando o computador (aceite o aparelho no aviso que aparece no PC)…")); };
   ws.onmessage = (e) => onData(new Uint8Array(e.data));
   ws.onclose = () => { showScreen(false); if (decoder && decoder.state !== "closed") decoder.close(); decoder = null; codecStr = "";
-    if (wanted) { const t = Math.min(10, 1 + retry++); status("conexão perdida; tentando de novo em " + t + " s…"); setTimeout(connect, t * 1000); } };
+    if (wanted) { const t = Math.min(10, 1 + retry++); status(tr("conexão perdida; tentando de novo em {t} s…").replace("{t}", t)); setTimeout(connect, t * 1000); } };
 }
 function sendTouch(e, flags) {
   if (!ws || ws.readyState !== 1) return;

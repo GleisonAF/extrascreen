@@ -10,7 +10,7 @@
 [![Versão](https://img.shields.io/github/v/release/GleisonAF/telaextra?label=vers%C3%A3o)](https://github.com/GleisonAF/telaextra/releases/latest)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](LICENSE)
 
-[Instalar](#instalação) · [Manual](docs/MANUAL.pt-BR.md) · [Compatibilidade](#compatibilidade) · [Contribuir](CONTRIBUTING.md) · [English](README.en.md)
+**Português** · [English](README.en.md) · [Español](README.es.md) · [简体中文](README.zh-CN.md)
 
 </div>
 
@@ -19,8 +19,8 @@ TelaExtra é um servidor independente para Linux que conversa com os **apps ofic
 spacedesk** para Android e iPhone/iPad.
 
 <div align="center">
-<img src="docs/imagens/inicio.png" width="48%" alt="Aba Início, com o servidor ligado e um tablet conectado pelo cabo USB">
-<img src="docs/imagens/opcoes.png" width="48%" alt="Aba Opções, com a comparação dos perfis de imagem">
+<img src="docs/imagens/inicio-pt_BR.png" width="48%" alt="Aba Início, com o servidor ligado e um tablet conectado pelo cabo USB">
+<img src="docs/imagens/opcoes-pt_BR.png" width="48%" alt="Aba Opções, com a comparação dos perfis de imagem">
 <br><sub>Interface real, com dados de exemplo.</sub>
 </div>
 
@@ -31,7 +31,8 @@ spacedesk** para Android e iPhone/iPad.
 - **Toque como mouse**: clique, arrasto, clique direito e rolagem com dois dedos.
 - **Vídeo H.264**, por hardware (VA-API) ou software (x264), ou JPEG.
 - **Aprovação de cada aparelho novo** e acesso restrito a redes locais.
-- **Interface em português**, com o servidor em segundo plano.
+- **Interface em português, inglês, espanhol e chinês simplificado.** Segue o idioma do sistema e
+  pode ser trocada em Opções.
 
 ## Instalação
 

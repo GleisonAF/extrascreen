@@ -28,6 +28,23 @@ de publicar. Falhas de segurança seguem o [SECURITY.md](SECURITY.md).
 Leia a [arquitetura](docs/ARQUITETURA.md) antes de mudanças grandes. O código e os comentários
 são em português.
 
+## Traduções
+
+Os textos ficam em português no código, e as traduções em `src/telaextra/locale/<idioma>.json`, no
+formato `"texto em português": "tradução"`. As atuais ainda não foram revisadas por falantes
+nativos, então correções ajudam muito.
+
+- **Corrigir:** edite o arquivo do idioma e mantenha os campos (`{nome}`, `%s`) e as marcas
+  (`<b>`) do original.
+- **Adicionar um idioma:** copie `en.json`, traduza e inclua o idioma em `LANGUAGES`, em
+  `src/telaextra/i18n.py`. A página web tem a própria tabela, em `src/telaextra/web/index.html`.
+- **Texto novo no código:** use `tr("...")` e inclua a tradução nos arquivos.
+
+Confira com `scripts/check-translations.py`.
+
+*In English: fix or add translations in `src/telaextra/locale/`, keep the placeholders and tags, and
+run `scripts/check-translations.py`.*
+
 ## Arquivos do spacedesk
 
 Não envie APK, instaladores, código descompilado, imagens ou qualquer outro arquivo do

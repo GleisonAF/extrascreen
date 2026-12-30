@@ -25,6 +25,7 @@ from . import __version__, glib_loop  # noqa: E402
 from .config import Config  # noqa: E402
 from .display import registry  # noqa: E402
 from .display.base import desktop_name, session_type  # noqa: E402
+from .i18n import N_, set_language, tr, variants  # noqa: E402
 from .net.discovery import start_discovery  # noqa: E402
 from .net.netutil import local_ipv4_addresses  # noqa: E402
 from .net.server import ClientInfo, DisplayServer, ServerOptions  # noqa: E402
@@ -59,22 +60,31 @@ IFACE_XML = """
 </node>
 """
 
-HINTS = {
-    "in use": "A porta 28252 já está em uso por outro programa (outro TelaExtra ou servidor "
-              "spacedesk). Feche-o e clique em Ligar; se não souber qual é, reinicie o computador.",
-    "helper": "A tela estendida no X11 precisa do componente privilegiado do pacote .deb. "
-              "Reinstale o TelaExtra ou use o modo Espelhar.",
-    "conector": "Não há saída de vídeo livre para criar a tela estendida. Use o modo Espelhar "
-                "ou entre na sessão 'Ubuntu' (Wayland), que cria monitores virtuais sem hardware.",
-    "nenhum encoder": "Instale os codecs: sudo apt install gstreamer1.0-plugins-ugly gstreamer1.0-vaapi",
-}
+# trechos que identificam o erro -> orientação mostrada na janela
+HINTS = [
+    (["in use"],
+     N_("A porta 28252 já está em uso por outro programa (outro TelaExtra ou servidor "
+        "spacedesk). Feche-o e clique em Ligar; se não souber qual é, reinicie o computador.")),
+    ([N_("helper de privilégio não instalado (instale o pacote .deb) ou sudo sem senha indisponível"),
+      N_("helper falhou ({codigo}): {erro}")],
+     N_("A tela estendida no X11 precisa do componente privilegiado do pacote .deb. "
+        "Reinstale o TelaExtra ou use o modo Espelhar.")),
+    ([N_("nenhum conector de vídeo livre na GPU principal"),
+      N_("não há conector de vídeo livre para criar outra tela")],
+     N_("Não há saída de vídeo livre para criar a tela estendida. Use o modo Espelhar "
+        "ou entre na sessão 'Ubuntu' (Wayland), que cria monitores virtuais sem hardware.")),
+    ([N_("nenhum encoder H.264 disponível (instale gstreamer1.0-plugins-ugly)")],
+     N_("Instale os codecs: sudo apt install gstreamer1.0-plugins-ugly gstreamer1.0-vaapi")),
+]
 
 
 def hint_for(message: str) -> str:
     m = message.lower()
-    for key, text in HINTS.items():
-        if key in m:
-            return text
+    for keys, text in HINTS:
+        for key in keys:
+            # a mensagem pode ter sido criada em outro idioma; campos {…} ficam de fora
+            if any(v.split("{")[0].lower() in m for v in variants(key)):
+                return tr(text)
     return ""
 
 
@@ -85,7 +95,9 @@ class _BusLogHandler(logging.Handler):
 
     def emit(self, record):
         try:
-            msg = record.getMessage()
+            # na interface, no idioma escolhido; o journal fica em português
+            msg = tr(str(record.msg))
+            msg = msg % record.args if record.args else msg
         except Exception:  # noqa: BLE001
             return
         self.service.add_log(record.levelname, msg)
@@ -94,6 +106,7 @@ class _BusLogHandler(logging.Handler):
 class Service:
     def __init__(self):
         self.cfg = Config.load()
+        set_language(self.cfg.language)
         self.loop: asyncio.AbstractEventLoop | None = None
         self.server: DisplayServer | None = None
         self.discovery = None
@@ -131,7 +144,7 @@ class Service:
         info = {"name": "", "kind": "", "error": ""}
         try:
             b = registry.select(*key)
-            info = {"name": b.name, "kind": b.kind, "description": b.description, "error": ""}
+            info = {"name": b.name, "kind": b.kind, "description": tr(b.description), "error": ""}
         except Exception as e:  # noqa: BLE001
             info["error"] = str(e)
         self._backend_cache = (key, time.monotonic(), info)
@@ -188,7 +201,7 @@ class Service:
     async def start_server(self) -> tuple[bool, str]:
         self._want_running = True
         if self.running:
-            return True, "já em execução"
+            return True, tr("já em execução")
         c = self.cfg
         opts = ServerOptions(port=c.port, fps=c.fps, bitrate_kbps=c.bitrate_kbps,
                              quality=c.quality, encoder=c.encoder, scale=c.scale,
@@ -208,7 +221,8 @@ class Service:
                                                       allow_public=c.allow_public)
         except OSError as e:
             await srv.stop()
-            self.last_error = f"Não foi possível abrir a porta {c.port}: {e.strerror or e}"
+            self.last_error = tr("Não foi possível abrir a porta {porta}: {erro}",
+                                 porta=c.port, erro=e.strerror or e)
             log.error(self.last_error)
             self.status_changed()
             # porta ocupada (ex.: outro servidor ainda encerrando): tenta de novo sozinho
@@ -275,9 +289,10 @@ class Service:
         req = uuid.uuid4().hex[:8]
         fut = self.loop.create_future()
         nid = self._notify_desktop(
-            "Novo dispositivo quer usar esta tela",
-            f"{info.device_name} ({info.os_name}, {info.peer.split(':')[0]}) quer se conectar.",
-            actions=["allow", "Permitir", "always", "Sempre permitir", "deny", "Recusar"],
+            tr("Novo dispositivo quer usar esta tela"),
+            tr("{nome} ({sistema}, {endereco}) quer se conectar.", nome=info.device_name,
+               sistema=info.os_name, endereco=info.peer.split(":")[0]),
+            actions=["allow", tr("Permitir"), "always", tr("Sempre permitir"), "deny", tr("Recusar")],
             request=req)
         self.approvals[req] = (fut, info, nid)
         self._emit("ApprovalRequested", GLib.Variant("(ss)", (req, json.dumps(_client_dict(info)))))
@@ -366,6 +381,9 @@ class Service:
                 else:
                     await self.stop_server(restarting=True)
                     await self.start_server()
+            if before["language"] != self.cfg.language:
+                set_language(self.cfg.language)
+                self._backend_cache = None
             if before["usb_android"] != self.cfg.usb_android:
                 await self._sync_usb()
             self.status_changed()
@@ -388,7 +406,7 @@ class Service:
         if method == "GetLog":
             return "(s)", (json.dumps(list(self.logs)),)
         if method == "ListBackends":
-            items = [{"name": n, "ok": ok, "reason": why, "description": d}
+            items = [{"name": n, "ok": ok, "reason": why, "description": tr(d)}
                      for n, ok, why, d in registry.probe_all(self.cfg.monitor)]
             return "(s)", (json.dumps(items),)
         if method == "ListMonitors":
@@ -402,7 +420,7 @@ class Service:
         if method == "RefreshCodecs":
             from .video.pipeline import refresh_encoders
             encs = await asyncio.to_thread(refresh_encoders)
-            log.info("codecs disponíveis: %s", ", ".join(encs) or "nenhum H.264 (usando JPEG)")
+            log.info("codecs disponíveis: %s", ", ".join(encs) or tr("nenhum H.264 (usando JPEG)"))
             self.status_changed()
             return "(s)", (json.dumps(encs),)
         if method == "Quit":
@@ -430,12 +448,12 @@ class Service:
             if net.is_private:
                 nets.add(str(net))
         if not nets:
-            return "Nenhuma rede local privada encontrada."
+            return tr("Nenhuma rede local privada encontrada.")
         msgs = []
         for n in sorted(nets):
             try:
                 helper.run("firewall-open", n)
-                msgs.append(f"liberado para {n}")
+                msgs.append(tr("liberado para {rede}", rede=n))
             except helper.HelperError as e:
                 msgs.append(f"{n}: {e}")
         return "; ".join(msgs)

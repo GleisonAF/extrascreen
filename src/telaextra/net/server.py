@@ -27,6 +27,7 @@ from ..protocol import (
     build_framebuffer_header, build_ping, build_visibility, parse_header,
 )
 from ..video.pipeline import StreamSettings, VideoStream, available_encoders
+from ..i18n import N_, tr
 from .netutil import interface_for_local_ip, is_allowed_peer
 
 log = logging.getLogger(__name__)
@@ -225,8 +226,8 @@ class ClientSession:
                          i.preferred_compression, self.server.options.codec,
                          bool(available_encoders()))
             if i.width <= 0 or i.height <= 0:
-                raise ProtocolError("cliente não informou resolução")
-            self._set_state("aguardando aprovação")
+                raise ProtocolError(tr("cliente não informou resolução"))
+            self._set_state(N_("aguardando aprovação"))
             if not await self._wait_approval():
                 log.info("cliente %s recusado", self.info.device_name)
                 self._write(build_disconnect(ServerDisconnectReason.GRACEFUL))
@@ -235,7 +236,7 @@ class ClientSession:
             await self._start_display(i.width, i.height)
             self._write(build_visibility(True))
             await self.writer.drain()
-            self._set_state("transmitindo")
+            self._set_state(N_("transmitindo"))
             self._tasks.append(asyncio.create_task(self._ping_loop()))
             self._tasks.append(asyncio.create_task(self._flow_watchdog()))
             await self._receive_loop()
@@ -246,14 +247,15 @@ class ClientSession:
             log.warning("cliente %s não se identificou a tempo", self.info.peer)
         except ProtocolError as e:
             log.warning("erro de protocolo com %s: %s", self.info.peer, e)
-            self.server.notify("error", f"Erro de protocolo com {self.info.peer}: {e}")
+            self.server.notify("error", tr("Erro de protocolo com {aparelho}: {erro}",
+                                                 aparelho=self.info.peer, erro=e))
         except DisplayError as e:
             log.error("falha ao criar a tela: %s", e)
-            self.server.notify("error", f"Não foi possível criar a tela: {e}")
+            self.server.notify("error", tr("Não foi possível criar a tela: {erro}", erro=e))
             self._write(build_disconnect(ServerDisconnectReason.UNSPECIFIED))
         except Exception as e:  # noqa: BLE001
             log.exception("erro inesperado na sessão %s", self.info.peer)
-            self.server.notify("error", f"Erro inesperado: {e}")
+            self.server.notify("error", tr("Erro inesperado: {erro}", erro=e))
         finally:
             await self.close()
 
@@ -277,7 +279,7 @@ class ClientSession:
         """O cliente abre uma conexão de áudio separada; áudio não é suportado,
         então a conexão fica aberta e ociosa até o cliente fechá-la."""
         log.info("conexão de áudio de %s aceita (áudio não suportado, ociosa)", self.info.peer)
-        self.info.state = "áudio (sem suporte)"
+        self.info.state = N_("áudio (sem suporte)")
         while True:
             await self._read_packet()
 
@@ -388,7 +390,8 @@ class ClientSession:
             self._sync_geometry()
             self._restart_stream()
             return
-        self.server.notify("error", f"Falha no vídeo de {self.info.device_name}: {text}")
+        self.server.notify("error", tr("Falha no vídeo de {aparelho}: {erro}",
+                                             aparelho=self.info.device_name, erro=text))
         self._write(build_disconnect(ServerDisconnectReason.ENCODING_FAILED))
         self.writer.close()
 
@@ -398,10 +401,11 @@ class ClientSession:
         if self.closed or self.display is None or self.display.kind != "extend":
             return
         from ..display.mirror_x11 import MirrorX11Backend
-        msg = (f"Monitor físico {monitor} conectado na mesma placa de vídeo: para não deixá-lo "
-               f"sem sinal, a tela de {self.info.device_name} passou a espelhar a tela principal. "
-               f"Para estender junto com um monitor físico, ligue-o na porta HDMI do notebook "
-               f"(placa NVIDIA) ou use a sessão Wayland.")
+        msg = tr("Monitor físico {monitor} conectado na mesma placa de vídeo: para não deixá-lo "
+                 "sem sinal, a tela de {aparelho} passou a espelhar a tela principal. "
+                 "Para estender junto com um monitor físico, ligue-o na porta HDMI do notebook "
+                 "(placa NVIDIA) ou use a sessão Wayland.",
+                 monitor=monitor, aparelho=self.info.device_name)
         log.warning(msg)
         self.server.notify("error", msg)
         fps = self.target_fps
@@ -640,14 +644,14 @@ class ClientSession:
         if paused == self.paused:
             return
         self.paused = paused
-        log.info("cliente %s %s a transmissão", self.info.device_name,
-                 "pausou" if paused else "retomou")
+        log.info("cliente %s pausou a transmissão" if paused else "cliente %s retomou a transmissão",
+                 self.info.device_name)
         self.queue.clear()
         self.inflight = 0
         self.waiting_keyframe = True
         if not paused and self.stream:
             self.stream.request_keyframe()
-        self._set_state("pausado" if paused else "transmitindo")
+        self._set_state(N_("pausado") if paused else N_("transmitindo"))
 
     async def _flow_watchdog(self) -> None:
         """Com o portão fechado nenhum quadro novo chega; verifica travamentos aqui.
@@ -724,7 +728,7 @@ class ClientSession:
             else:
                 await self.display.close()
             self.display = None
-        self.info.state = "desconectado"
+        self.info.state = N_("desconectado")
         self.server.session_closed(self)
 
 

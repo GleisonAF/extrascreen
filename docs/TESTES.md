@@ -13,13 +13,14 @@ Python 3.12, GStreamer 1.24, GTK 4.14, libadwaita 1.5, Secure Boot ativo.
 scripts/test.sh
 ```
 
-São 51 testes, sem precisar de aparelho:
+São 74 testes, sem precisar de aparelho:
 
 | Arquivo | O que cobre |
 |---|---|
 | `test_protocol.py` | mensagens, cabeçalhos inválidos, anúncio de descoberta, eventos de entrada |
 | `test_session.py` | sessão completa com cliente de teste, H.264 e JPEG, controle de fluxo, reconexão, política de endereços |
 | `test_usb.py` | modo acessório do Android com aparelho simulado: vídeo íntegro, app fechado e reaberto, cabo retirado e religado, falta de permissão |
+| `test_i18n.py` | traduções completas, escolha do idioma do sistema, orientações de erro em cada idioma |
 | `test_gestures.py` | toque convertido em clique, arrasto, clique direito e rolagem |
 | `test_registry.py` | escolha entre estender e espelhar |
 
@@ -36,6 +37,12 @@ São 51 testes, sem precisar de aparelho:
 
 No emulador do Android 14, o app encontra o servidor e conecta, mas o decodificador de
 vídeo do emulador não entrega quadros.
+
+### Idiomas (0.2.0)
+
+As três abas foram abertas nos quatro idiomas, com troca ao vivo e um serviço simulado. A troca
+também foi conferida no serviço real, em um barramento D-Bus separado. As traduções **não foram
+revisadas por falantes nativos**.
 
 ## 3. Ainda não testado
 
@@ -63,4 +70,5 @@ Testou algum destes casos? Abra uma *issue* contando o resultado.
 | "Estender" recusava o aparelho sem saída livre | não caía no espelho | 0.1.10 |
 | Toque ignorado no Wayland | ordem errada dos parâmetros enviados ao GNOME | 0.1.11 |
 | Cursor invisível no Wayland | o GNOME esconde o cursor durante o toque nativo | 0.1.12 |
+| Um segundo TelaExtra removia a tela em uso do primeiro (X11) | a tela era tratada como sobra de uma execução antiga | 0.2.0 |
 | Cabo USB do Android não conectava | modo acessório não implementado | 0.1.13 e 0.1.14 |

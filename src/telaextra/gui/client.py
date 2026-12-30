@@ -11,6 +11,8 @@ from pathlib import Path
 
 from gi.repository import Gio, GLib
 
+from ..i18n import tr
+
 BUS_NAME = "br.telaextra.Server1"
 OBJ_PATH = "/br/telaextra/Server1"
 IFACE = "br.telaextra.Server1"
@@ -43,7 +45,7 @@ class ServiceClient:
                 return
             except GLib.Error:
                 continue
-        raise RuntimeError("não foi possível iniciar o serviço TelaExtra")
+        raise RuntimeError(tr("não foi possível iniciar o serviço TelaExtra"))
 
     def call(self, method: str, sig: str | None = None, *args, timeout: int = 15000):
         params = GLib.Variant(f"({sig})", args) if sig else None

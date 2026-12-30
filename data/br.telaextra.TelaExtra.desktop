@@ -1,12 +1,21 @@
 [Desktop Entry]
 Type=Application
 Name=TelaExtra
-GenericName=Monitor adicional
-Comment=Use um celular ou tablet como tela adicional (compatível com o app spacedesk)
+GenericName=Additional monitor
+GenericName[pt]=Monitor adicional
+GenericName[es]=Monitor adicional
+GenericName[zh_CN]=额外显示器
+Comment=Use a phone or tablet as an additional screen (compatible with the spacedesk app)
+Comment[pt]=Use um celular ou tablet como tela adicional (compatível com o app spacedesk)
+Comment[es]=Usa un móvil o una tableta como pantalla adicional (compatible con la app spacedesk)
+Comment[zh_CN]=将手机或平板用作额外屏幕（兼容 spacedesk 应用）
 Exec=telaextra
 Icon=br.telaextra.TelaExtra
 Terminal=false
 Categories=Utility;
-Keywords=monitor;tela;segunda tela;spacedesk;tablet;celular;display;
+Keywords=monitor;screen;second screen;display;spacedesk;tablet;phone;
+Keywords[pt]=monitor;tela;segunda tela;spacedesk;tablet;celular;display;
+Keywords[es]=monitor;pantalla;segunda pantalla;spacedesk;tableta;móvil;
+Keywords[zh_CN]=显示器;屏幕;副屏;扩展屏;spacedesk;平板;手机;
 StartupNotify=true
 X-GNOME-UsesNotifications=true
