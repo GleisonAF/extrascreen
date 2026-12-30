@@ -19,8 +19,8 @@ TelaExtra é um servidor independente para Linux que conversa com os **apps ofic
 spacedesk** para Android e iPhone/iPad.
 
 <div align="center">
-<img src="docs/imagens/inicio.png" width="410" alt="Aba Início, com o servidor ligado e um tablet conectado pelo cabo USB">
-<img src="docs/imagens/opcoes.png" width="410" alt="Aba Opções, com a comparação dos perfis de imagem">
+<img src="docs/imagens/inicio.png" width="48%" alt="Aba Início, com o servidor ligado e um tablet conectado pelo cabo USB">
+<img src="docs/imagens/opcoes.png" width="48%" alt="Aba Opções, com a comparação dos perfis de imagem">
 <br><sub>Interface real, com dados de exemplo.</sub>
 </div>
 
