@@ -1,0 +1,129 @@
+#!/usr/bin/python3 -IE
+"""Helper privilegiado do TelaExtra (executado via pkexec).
+
+Faz apenas três coisas, sempre com parâmetros validados:
+  * forçar como "conectado" um conector DRM que está desconectado
+    (cria uma saída de vídeo sem monitor físico, usada como tela estendida);
+  * devolver esse conector à detecção automática;
+  * liberar/remover no ufw a porta do servidor só para uma rede privada.
+"""
+
+import ipaddress
+import json
+import os
+import re
+import subprocess
+import sys
+
+DRM = "/sys/class/drm"
+NAME_RE = re.compile(r"^card[0-9]{1,2}-(HDMI-A|HDMI-B|DP|DVI-D|DVI-I|VGA)-[0-9]{1,2}$")
+PORT = "28252"
+UFW_COMMENT = "telaextra"
+
+
+def die(msg, code=2):
+    print(json.dumps({"ok": False, "error": msg}))
+    sys.exit(code)
+
+
+def connector_path(name):
+    if not NAME_RE.match(name or ""):
+        die(f"nome de conector inválido: {name!r}")
+    path = os.path.join(DRM, name)
+    if not os.path.isfile(os.path.join(path, "status")):
+        die(f"conector inexistente: {name}")
+    return path
+
+
+def read(path):
+    with open(path) as f:
+        return f.read().strip()
+
+
+def write(path, value):
+    with open(path, "w") as f:
+        f.write(value)
+
+
+def cmd_list():
+    out = []
+    for n in sorted(os.listdir(DRM)):
+        if NAME_RE.match(n):
+            p = os.path.join(DRM, n)
+            out.append({"name": n, "status": read(os.path.join(p, "status")),
+                        "enabled": read(os.path.join(p, "enabled"))})
+    print(json.dumps({"ok": True, "connectors": out}))
+
+
+def cmd_on(name):
+    p = connector_path(name)
+    status = read(os.path.join(p, "status"))
+    edid = os.path.join(p, "edid")
+    try:
+        with open(edid, "rb") as f:  # no sysfs, getsize() sempre informa 0
+            has_monitor = len(f.read()) > 0
+    except OSError:
+        has_monitor = False
+    if status == "connected" and has_monitor:
+        die(f"{name} tem um monitor físico conectado; não será alterado")
+    write(os.path.join(p, "status"), "on")
+    print(json.dumps({"ok": True, "status": read(os.path.join(p, "status"))}))
+
+
+def cmd_detect(name):
+    p = connector_path(name)
+    write(os.path.join(p, "status"), "detect")
+    print(json.dumps({"ok": True, "status": read(os.path.join(p, "status"))}))
+
+
+def private_net(cidr):
+    try:
+        net = ipaddress.ip_network(cidr, strict=False)
+    except ValueError:
+        die(f"rede inválida: {cidr!r}")
+    if net.version != 4 or not net.is_private or net.prefixlen < 8:
+        die(f"só redes privadas IPv4 são aceitas: {cidr}")
+    return str(net)
+
+
+def ufw(*args):
+    return subprocess.run(["/usr/sbin/ufw", *args], capture_output=True, text=True,
+                          check=False, timeout=30)
+
+
+def cmd_firewall_open(cidr):
+    net = private_net(cidr)
+    results = []
+    for proto in ("tcp", "udp"):
+        r = ufw("allow", "from", net, "to", "any", "port", PORT, "proto", proto,
+                "comment", UFW_COMMENT)
+        results.append(r.stdout.strip() or r.stderr.strip())
+    print(json.dumps({"ok": True, "result": results}))
+
+
+def cmd_firewall_close(cidr):
+    net = private_net(cidr)
+    for proto in ("tcp", "udp"):
+        ufw("delete", "allow", "from", net, "to", "any", "port", PORT, "proto", proto)
+    print(json.dumps({"ok": True}))
+
+
+def main(argv):
+    if os.geteuid() != 0:
+        die("o helper precisa ser executado como root (pkexec)")
+    if not argv:
+        die("uso: vdisplay-helper list | on CONECTOR | detect CONECTOR | "
+            "firewall-open REDE | firewall-close REDE")
+    cmd, args = argv[0], argv[1:]
+    table = {"list": (cmd_list, 0), "on": (cmd_on, 1), "detect": (cmd_detect, 1),
+             "firewall-open": (cmd_firewall_open, 1), "firewall-close": (cmd_firewall_close, 1)}
+    if cmd not in table or len(args) != table[cmd][1]:
+        die(f"comando inválido: {' '.join(argv)}")
+    try:
+        table[cmd][0](*args)
+    except OSError as e:
+        die(f"{type(e).__name__}: {e}", 1)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

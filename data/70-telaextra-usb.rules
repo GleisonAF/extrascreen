@@ -1,0 +1,5 @@
+# TelaExtra: aparelhos Android em modo acessório (Android Open Accessory), usados como
+# tela pelo cabo USB. Só o usuário da sessão gráfica recebe acesso.
+ACTION!="remove", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="18d1", ATTR{idProduct}=="2d0[0145]", TAG+="uaccess"
+# antes de virar acessório: aparelho só com a depuração USB (o MTP já é liberado pelo sistema)
+ACTION!="remove", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ENV{ID_USB_INTERFACES}=="*:ff4201:*", TAG+="uaccess"

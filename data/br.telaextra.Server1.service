@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=br.telaextra.Server1
+Exec=/usr/bin/telaextra-server --service
+SystemdService=telaextra.service

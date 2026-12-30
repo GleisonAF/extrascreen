@@ -1,0 +1,22 @@
+Package: telaextra
+Version: @VERSION@
+Architecture: all
+Maintainer: GleisonAF <104165127+GleisonAF@users.noreply.github.com>
+Section: video
+Priority: optional
+Depends: python3 (>= 3.10), python3-gi, gir1.2-glib-2.0, gir1.2-gtk-4.0, gir1.2-adw-1 (>= 1.5), gir1.2-graphene-1.0, gir1.2-gstreamer-1.0, gstreamer1.0-plugins-base, gstreamer1.0-plugins-good, gstreamer1.0-pipewire, x11-xserver-utils, xcvt, libxtst6, libx11-6, libxrandr2, pkexec, iproute2
+Recommends: gstreamer1.0-plugins-ugly, gstreamer1.0-vaapi, ufw
+Installed-Size: @SIZE@
+Homepage: https://github.com/GleisonAF/telaextra
+Description: use um celular ou tablet como monitor adicional (compatível com spacedesk)
+ Servidor de monitor remoto para Linux que conversa com os aplicativos
+ oficiais do spacedesk para Android e iOS/iPadOS. Cria uma tela adicional
+ (monitor virtual do GNOME no Wayland, ou saída de vídeo livre no X11) ou
+ espelha um monitor existente, com vídeo H.264 acelerado por hardware,
+ descoberta automática na rede local, toque e teclado do aparelho.
+ .
+ Todas as dependências obrigatórias já vêm no Ubuntu 24.04. Sem os codecs
+ recomendados (gstreamer1.0-plugins-ugly/vaapi) o vídeo é enviado em JPEG; o
+ programa oferece instalá-los com um clique.
+ .
+ Projeto independente, sem vínculo com a datronicsoft.

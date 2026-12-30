@@ -1,0 +1,17 @@
+#!/bin/sh
+set -e
+PORT=28252
+NETS="10.0.0.0/8 172.16.0.0/12 192.168.0.0/16"
+if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
+    if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+        gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor || true
+    fi
+    if command -v ufw >/dev/null 2>&1; then
+        for net in $NETS; do
+            for proto in tcp udp; do
+                ufw delete allow from "$net" to any port "$PORT" proto "$proto" >/dev/null 2>&1 || true
+            done
+        done
+    fi
+fi
+exit 0

@@ -1,0 +1,36 @@
+name: Relatar um problema
+description: Algo não funciona como deveria
+labels: [bug]
+body:
+  - type: textarea
+    id: descricao
+    attributes:
+      label: O que aconteceu?
+      description: Conte o que você fez, o que esperava e o que apareceu.
+    validations: {required: true}
+  - type: input
+    id: versao
+    attributes: {label: Versão do TelaExtra, placeholder: "0.1.15"}
+    validations: {required: true}
+  - type: input
+    id: sistema
+    attributes: {label: Sistema e placa de vídeo, placeholder: "Ubuntu 24.04, Intel UHD 630"}
+    validations: {required: true}
+  - type: dropdown
+    id: sessao
+    attributes: {label: Sessão, options: [Wayland, X11, Não sei]}
+    validations: {required: true}
+  - type: input
+    id: aparelho
+    attributes: {label: Aparelho e versão do app spacedesk, placeholder: "Galaxy Tab A9+, Android 16, app 2.1.38"}
+    validations: {required: true}
+  - type: dropdown
+    id: conexao
+    attributes: {label: Conexão, options: [Wi-Fi, Cabo USB, Navegador]}
+    validations: {required: true}
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: "Saída de `journalctl --user -u telaextra -n 100`. Remova nomes e endereços que não queira publicar."
+      render: text

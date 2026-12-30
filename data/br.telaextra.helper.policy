@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>TelaExtra</vendor>
+  <action id="br.telaextra.helper">
+    <description>Criar tela adicional e liberar a porta do TelaExtra</description>
+    <description xml:lang="pt_BR">Criar tela adicional e liberar a porta do TelaExtra</description>
+    <message xml:lang="pt_BR">O TelaExtra precisa ativar uma saída de vídeo livre ou ajustar o firewall</message>
+    <message>TelaExtra needs to enable a free video output or adjust the firewall</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/telaextra/vdisplay-helper</annotate>
+  </action>
+  <action id="br.telaextra.install-codecs">
+    <description>Instalar codecs de vídeo H.264 para o TelaExtra</description>
+    <description xml:lang="pt_BR">Instalar codecs de vídeo H.264 para o TelaExtra</description>
+    <message xml:lang="pt_BR">Autentique-se para instalar os codecs de vídeo (gstreamer1.0-plugins-ugly e gstreamer1.0-vaapi)</message>
+    <message>Authenticate to install the H.264 video codecs</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/telaextra/install-codecs</annotate>
+  </action>
+  <action id="br.telaextra.install-update">
+    <description>Atualizar o TelaExtra a partir de um arquivo .deb</description>
+    <description xml:lang="pt_BR">Atualizar o TelaExtra a partir de um arquivo .deb</description>
+    <message xml:lang="pt_BR">Autentique-se para instalar a atualização do TelaExtra</message>
+    <message>Authenticate to install the TelaExtra update</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/telaextra/install-update</annotate>
+  </action>
+</policyconfig>

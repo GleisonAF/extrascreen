@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Pacotes gerados
+/build/
+/dist/
+
+# Nunca publicar arquivos de terceiros usados na análise
+*.apk
+*.xapk
+*.msi

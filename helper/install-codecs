@@ -1,0 +1,23 @@
+#!/bin/sh
+# Instala os codecs H.264 recomendados para o TelaExtra (executado via pkexec).
+# A lista de pacotes é fixa: nenhum argumento é aceito.
+set -u
+PKGS="gstreamer1.0-plugins-ugly gstreamer1.0-vaapi"
+if [ "$(id -u)" -ne 0 ]; then
+    echo '{"ok": false, "error": "precisa ser executado como root (pkexec)"}'
+    exit 2
+fi
+export DEBIAN_FRONTEND=noninteractive
+LOG=$(mktemp)
+if ! apt-get install -y --no-install-recommends $PKGS >"$LOG" 2>&1; then
+    # lista de pacotes desatualizada ou sem o repositório universe: atualiza e tenta de novo
+    apt-get update >>"$LOG" 2>&1 || true
+    if ! apt-get install -y --no-install-recommends $PKGS >>"$LOG" 2>&1; then
+        MSG=$(tail -n 3 "$LOG" | tr '\n"\\' '   ')
+        rm -f "$LOG"
+        echo "{\"ok\": false, \"error\": \"$MSG\"}"
+        exit 1
+    fi
+fi
+rm -f "$LOG"
+echo '{"ok": true}'
