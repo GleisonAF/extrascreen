@@ -61,8 +61,12 @@ def stop_old_service(timeout_s: float = 10.0) -> bool:
                                  Gio.DBusCallFlags.NONE, 3000, None).unpack()[0]
         if not running():
             return False
-        bus.call_sync(OLD_BUS_NAME, OLD_OBJ_PATH, OLD_BUS_NAME, "Quit", None, None,
-                      Gio.DBusCallFlags.NO_AUTO_START, 5000, None)
+        try:
+            bus.call_sync(OLD_BUS_NAME, OLD_OBJ_PATH, OLD_BUS_NAME, "Quit", None, None,
+                          Gio.DBusCallFlags.NO_AUTO_START, 5000, None)
+        except GLib.Error as e:
+            # o serviço pode sair antes de responder; o que vale é o nome ficar livre
+            log.debug("Quit: %s", e.message)
         end = time.monotonic() + timeout_s
         while running():
             if time.monotonic() > end:

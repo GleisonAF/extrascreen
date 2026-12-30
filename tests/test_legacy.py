@@ -83,6 +83,9 @@ loop = GLib.MainLoop()
 xml = "<node><interface name='br.telaextra.Server1'><method name='Quit'/></interface></node>"
 bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
 def call(c, s, p, i, m, a, inv):
+    if len(sys.argv) > 1:
+        loop.quit()                      # sai sem responder, como o serviço real pode fazer
+        return
     inv.return_value(None)
     GLib.timeout_add(300, loop.quit)
 bus.register_object("/br/telaextra/Server1", Gio.DBusNodeInfo.new_for_xml(xml).interfaces[0], call, None, None)
@@ -94,10 +97,11 @@ STOP = '''
 import subprocess, sys
 from extrascreen import legacy
 assert legacy.stop_old_service() is False           # nada em execução
-p = subprocess.Popen([sys.executable, "-c", sys.argv[1]], stdout=subprocess.PIPE)
-assert p.stdout.readline().strip() == b"ok"
-assert legacy.stop_old_service() is True
-assert p.wait(5) == 0
+for extra in ([], ["sem-resposta"]):
+    p = subprocess.Popen([sys.executable, "-c", sys.argv[1], *extra], stdout=subprocess.PIPE)
+    assert p.stdout.readline().strip() == b"ok"
+    assert legacy.stop_old_service() is True
+    assert p.wait(5) == 0
 print("encerrado")
 '''
 
